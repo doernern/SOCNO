@@ -16,6 +16,7 @@
     <Prefix name="rdfs" IRI="http://www.w3.org/2000/01/rdf-schema#"/>
     <Prefix name="skos" IRI="http://www.w3.org/2004/02/skos/core#"/>
     <Prefix name="sosa" IRI="http://www.w3.org/ns/sosa/"/>
+    <Prefix name="schema" IRI="http://schema.org/"/>
     <Import>http://www.w3.org/ns/sosa/</Import>
     <Import>http://www.w3.org/ns/ssn/</Import>
     <Annotation>
@@ -79,7 +80,7 @@
         <Literal>https://www.w3id.org/SOCNO</Literal>
     </Annotation>
     <Annotation>
-        <AnnotationProperty IRI="http://schema.org/codeRepository"/>
+        <AnnotationProperty abbreviatedIRI="schema:codeRepository"/>
         <IRI>https://github.com/doernern/SOCNO/</IRI>
     </Annotation>
     <Annotation>
@@ -94,6 +95,9 @@
         <AnnotationProperty abbreviatedIRI="skos:altLabel"/>
         <Literal xml:lang="en">Smart Ocean Communication and Networking Ontology</Literal>
     </Annotation>
+    <Declaration>
+        <Class abbreviatedIRI="schema:Vehicle"/>
+    </Declaration>
     <Declaration>
         <Class IRI="http://xmlns.com/foaf/0.1/Person"/>
     </Declaration>
@@ -803,7 +807,7 @@
         <AnnotationProperty IRI="http://purl.org/dc/terms/subject"/>
     </Declaration>
     <Declaration>
-        <AnnotationProperty IRI="http://schema.org/codeRepository"/>
+        <AnnotationProperty abbreviatedIRI="schema:codeRepository"/>
     </Declaration>
     <Declaration>
         <AnnotationProperty abbreviatedIRI="skos:altLabel"/>
@@ -817,6 +821,10 @@
     <Declaration>
         <Datatype abbreviatedIRI="xsd:date"/>
     </Declaration>
+    <EquivalentClasses>
+        <Class abbreviatedIRI="schema:Vehicle"/>
+        <Class IRI="#Vehicle"/>
+    </EquivalentClasses>
     <EquivalentClasses>
         <Class abbreviatedIRI="sosa:Platform"/>
         <Class IRI="#Platform"/>

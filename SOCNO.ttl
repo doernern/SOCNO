@@ -7,6 +7,7 @@
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix schema: <http://schema.org/> .
 @base <https://www.w3id.org/SOCNO#> .
 
 <https://www.w3id.org/SOCNO> rdf:type owl:Ontology ;
@@ -28,7 +29,7 @@
                               <http://purl.org/dc/terms/title> "SOCNO Ontology"@en ;
                               <http://purl.org/vocab/vann/preferredNamespacePrefix> "socno"@en ;
                               <http://purl.org/vocab/vann/preferredNamespaceUri> "https://www.w3id.org/SOCNO" ;
-                              <http://schema.org/codeRepository> <https://github.com/doernern/SOCNO/> ;
+                              schema:codeRepository <https://github.com/doernern/SOCNO/> ;
                               rdfs:label "SOCNO"@en ;
                               owl:versionInfo "1.0"@en ;
                               skos:altLabel "Smart Ocean Communication and Networking Ontology"@en .
@@ -58,7 +59,7 @@
 
 
 ###  http://schema.org/codeRepository
-<http://schema.org/codeRepository> rdf:type owl:AnnotationProperty .
+schema:codeRepository rdf:type owl:AnnotationProperty .
 
 
 ###  http://www.w3.org/2004/02/skos/core#altLabel
@@ -71,6 +72,14 @@ skos:altLabel rdf:type owl:AnnotationProperty .
 
 ###  http://xmlns.com/foaf/0.1/mbox
 <http://xmlns.com/foaf/0.1/mbox> rdf:type owl:AnnotationProperty .
+
+
+#################################################################
+#    Datatypes
+#################################################################
+
+###  http://www.w3.org/2001/XMLSchema#date
+xsd:date rdf:type rdfs:Datatype .
 
 
 #################################################################
@@ -484,6 +493,11 @@ ssn:hasSubSystem owl:equivalentProperty :hasSubsystem .
 #################################################################
 #    Classes
 #################################################################
+
+###  http://schema.org/Vehicle
+schema:Vehicle rdf:type owl:Class ;
+               owl:equivalentClass :Vehicle .
+
 
 ###  http://www.w3.org/ns/sosa/Platform
 sosa:Platform owl:equivalentClass :Platform .
