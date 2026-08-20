@@ -86,10 +86,6 @@ xsd:date rdf:type rdfs:Datatype .
 #    Object Properties
 #################################################################
 
-###  http://www.w3.org/ns/ssn/hasSubSystem
-ssn:hasSubSystem owl:equivalentProperty :hasSubsystem .
-
-
 ###  https://www.w3id.org/SOCNO#aggregatesDataFrom
 :aggregatesDataFrom rdf:type owl:ObjectProperty ;
                     rdfs:domain :NetworkNode ;
@@ -124,8 +120,7 @@ ssn:hasSubSystem owl:equivalentProperty :hasSubsystem .
 
 
 ###  https://www.w3id.org/SOCNO#communicatesWith
-:communicatesWith rdf:type owl:ObjectProperty ,
-                           owl:SymmetricProperty ;
+:communicatesWith rdf:type owl:ObjectProperty ;
                   rdfs:domain :NetworkNode ;
                   rdfs:range :NetworkNode ;
                   rdfs:comment "Relates two network nodes that directly or logically exchange information."@en ;
@@ -174,23 +169,11 @@ ssn:hasSubSystem owl:equivalentProperty :hasSubsystem .
 
 ###  https://www.w3id.org/SOCNO#hasCommunicationInterface
 :hasCommunicationInterface rdf:type owl:ObjectProperty ;
-                           rdfs:subPropertyOf sosa:hosts ,
-                                              :hasCommunicationSystem ;
-                           owl:inverseOf :isCommunicationInterfaceOf ;
-                           rdfs:domain :Platform ;
-                           rdfs:range :CommunicationInterface ;
-                           rdfs:comment "Relates an individual platform to a communication interface that it hosts."@en ;
-                           rdfs:label "has communication interface"@en .
-
-
-###  https://www.w3id.org/SOCNO#hasCommunicationSubsystem
-:hasCommunicationSubsystem rdf:type owl:ObjectProperty ;
                            rdfs:subPropertyOf ssn:hasSubSystem ;
-                           owl:inverseOf :isCommunicationSubsystemOf ;
+                           owl:inverseOf :isCommunicationInterfaceOf ;
                            rdfs:domain :CommunicationSystem ;
                            rdfs:range :CommunicationInterface ;
-                           rdfs:comment "Relates a communication system to a communication interface or subsystem that it contains."@en ;
-                           rdfs:label "has communication subsystem"@en .
+                           rdfs:label "has communication interface"@en .
 
 
 ###  https://www.w3id.org/SOCNO#hasCommunicationSystem
@@ -221,6 +204,13 @@ ssn:hasSubSystem owl:equivalentProperty :hasSubsystem .
                   rdfs:label "has control system"@en .
 
 
+###  https://www.w3id.org/SOCNO#hasLink
+:hasLink rdf:type owl:ObjectProperty ;
+         owl:inverseOf :isLinkOfNetwork ;
+         rdfs:domain :CommunicationNetwork ;
+         rdfs:range :CommunicationLink .
+
+
 ###  https://www.w3id.org/SOCNO#hasMember
 :hasMember rdf:type owl:ObjectProperty ;
            owl:inverseOf :isMemberOf ;
@@ -229,14 +219,19 @@ ssn:hasSubSystem owl:equivalentProperty :hasSubsystem .
            rdfs:label "has member"@en .
 
 
+###  https://www.w3id.org/SOCNO#hasNetwork
+:hasNetwork rdf:type owl:ObjectProperty ;
+            rdfs:domain :CommunicationEcosystem ;
+            rdfs:range :CommunicationNetwork ;
+            rdfs:label "has network"@en .
+
+
 ###  https://www.w3id.org/SOCNO#hasNetworkNode
 :hasNetworkNode rdf:type owl:ObjectProperty ;
-                rdfs:subPropertyOf sosa:hosts ,
-                                   :hasCommunicationSystem ;
                 owl:inverseOf :isNetworkNodeOfPlatform ;
                 rdfs:domain :Platform ;
                 rdfs:range :NetworkNode ;
-                rdfs:comment "Relates an individual platform to a logical network node hosted by that platform."@en ;
+                rdfs:comment "Relates a physical platform to a logical network node associated with that platform."@en ;
                 rdfs:label "has network node"@en .
 
 
@@ -260,12 +255,12 @@ ssn:hasSubSystem owl:equivalentProperty :hasSubsystem .
          rdfs:label "has node"@en .
 
 
-###  https://www.w3id.org/SOCNO#hasReceivingSystem
-:hasReceivingSystem rdf:type owl:ObjectProperty ;
-                    rdfs:domain :CommunicationLink ;
-                    rdfs:range :CommunicationSystem ;
-                    rdfs:comment "Relates a communication link to a communication system acting as a receiver for that link."@en ;
-                    rdfs:label "has receiving system"@en .
+###  https://www.w3id.org/SOCNO#hasReceivingInterface
+:hasReceivingInterface rdf:type owl:ObjectProperty ;
+                       rdfs:domain :CommunicationLink ;
+                       rdfs:range :CommunicationInterface ;
+                       rdfs:comment "Relates a communication link to a communication interface acting as a receiver for that link."@en ;
+                       rdfs:label "has receiving interface"@en .
 
 
 ###  https://www.w3id.org/SOCNO#hasRoleAssignment
@@ -276,38 +271,28 @@ ssn:hasSubSystem owl:equivalentProperty :hasSubsystem .
                    rdfs:label "has role assignment"@en .
 
 
-###  https://www.w3id.org/SOCNO#hasSubsystem
-:hasSubsystem rdf:type owl:ObjectProperty ;
+###  https://www.w3id.org/SOCNO#hasSubSystem
+:hasSubSystem rdf:type owl:ObjectProperty ;
+              rdfs:subPropertyOf ssn:hasSubSystem ;
               owl:inverseOf :isSubsystemOf ;
               rdfs:domain ssn:System ;
               rdfs:range ssn:System ;
               rdfs:label "has subsystem"@en .
 
 
-###  https://www.w3id.org/SOCNO#hasTransmittingSystem
-:hasTransmittingSystem rdf:type owl:ObjectProperty ;
-                       rdfs:domain :CommunicationLink ;
-                       rdfs:range :CommunicationSystem ;
-                       rdfs:comment "Relates a communication link to a communication system acting as a transmitter for that link."@en ;
-                       rdfs:label "has transmitting system"@en .
+###  https://www.w3id.org/SOCNO#hasTransmittingInterface
+:hasTransmittingInterface rdf:type owl:ObjectProperty ;
+                          rdfs:domain :CommunicationLink ;
+                          rdfs:range :CommunicationInterface ;
+                          rdfs:comment "Relates a communication link to a communication interface acting as a transmitter for that link."@en ;
+                          rdfs:label "has transmitting interface"@en .
 
 
 ###  https://www.w3id.org/SOCNO#isCommunicationInterfaceOf
 :isCommunicationInterfaceOf rdf:type owl:ObjectProperty ;
-                            rdfs:subPropertyOf sosa:isHostedBy ,
-                                               :isCommunicationSystemOf ;
-                            rdfs:domain :CommunicationInterface ;
-                            rdfs:range :Platform ;
-                            rdfs:comment "Relates a communication interface to the individual platform that hosts it."@en ;
-                            rdfs:label "is communication interface of"@en .
-
-
-###  https://www.w3id.org/SOCNO#isCommunicationSubsystemOf
-:isCommunicationSubsystemOf rdf:type owl:ObjectProperty ;
                             rdfs:domain :CommunicationInterface ;
                             rdfs:range :CommunicationSystem ;
-                            rdfs:comment "Relates a communication interface to the communication system of which it is a subsystem."@en ;
-                            rdfs:label "is communication subsystem of"@en .
+                            rdfs:label "is communication interface of"@en .
 
 
 ###  https://www.w3id.org/SOCNO#isCommunicationSystemOf
@@ -335,6 +320,12 @@ ssn:hasSubSystem owl:equivalentProperty :hasSubsystem .
                    rdfs:label "is control system of"@en .
 
 
+###  https://www.w3id.org/SOCNO#isLinkOfNetwork
+:isLinkOfNetwork rdf:type owl:ObjectProperty ;
+                 rdfs:domain :CommunicationLink ;
+                 rdfs:range :CommunicationNetwork .
+
+
 ###  https://www.w3id.org/SOCNO#isMemberOf
 :isMemberOf rdf:type owl:ObjectProperty ;
             rdfs:domain :Platform ;
@@ -344,11 +335,9 @@ ssn:hasSubSystem owl:equivalentProperty :hasSubsystem .
 
 ###  https://www.w3id.org/SOCNO#isNetworkNodeOfPlatform
 :isNetworkNodeOfPlatform rdf:type owl:ObjectProperty ;
-                         rdfs:subPropertyOf sosa:isHostedBy ,
-                                            :isCommunicationSystemOf ;
                          rdfs:domain :NetworkNode ;
                          rdfs:range :Platform ;
-                         rdfs:comment "Relates a logical network node to the physical platform that hosts it."@en ;
+                         rdfs:comment "Relates a logical network node to the physical platform with which it is associated."@en ;
                          rdfs:label "is network node of platform"@en .
 
 
@@ -421,6 +410,13 @@ ssn:hasSubSystem owl:equivalentProperty :hasSubsystem .
                rdfs:label "role in network"@en .
 
 
+###  https://www.w3id.org/SOCNO#supportsCommunicationDomain
+:supportsCommunicationDomain rdf:type owl:ObjectProperty ;
+                             rdfs:domain :CommunicationChannel ;
+                             rdfs:range :OperatingDomain ;
+                             rdfs:label "supports communication domain"@en .
+
+
 ###  https://www.w3id.org/SOCNO#supportsCommunicationTechnology
 :supportsCommunicationTechnology rdf:type owl:ObjectProperty ;
                                  rdfs:domain :CommunicationInterface ;
@@ -475,11 +471,19 @@ ssn:hasSubSystem owl:equivalentProperty :hasSubsystem .
                          rdfs:label "uses communication medium"@en .
 
 
+###  https://www.w3id.org/SOCNO#usesCommunicationSystem
+:usesCommunicationSystem rdf:type owl:ObjectProperty ;
+                         rdfs:domain :NetworkNode ;
+                         rdfs:range :CommunicationSystem ;
+                         rdfs:comment "Relates a logical network node to a communication system that enables its communication."@en ;
+                         rdfs:label "uses communication system"@en .
+
+
 ###  https://www.w3id.org/SOCNO#usesCommunicationTechnology
 :usesCommunicationTechnology rdf:type owl:ObjectProperty ;
-                             rdfs:domain :CommunicationEntity ;
+                             rdfs:domain :CommunicationLink ;
                              rdfs:range :CommunicationTechnology ;
-                             rdfs:comment "Relates a communication entity to a technology that it uses or realizes."@en ;
+                             rdfs:comment "Relates a communication link to the communication technology used for information transfer."@en ;
                              rdfs:label "uses communication technology"@en .
 
 
@@ -490,17 +494,23 @@ ssn:hasSubSystem owl:equivalentProperty :hasSubsystem .
                  rdfs:label "uses control mode"@en .
 
 
+###  https://www.w3id.org/SOCNO#usesNetworkTechnology
+:usesNetworkTechnology rdf:type owl:ObjectProperty ;
+                       rdfs:domain :CommunicationNetwork ;
+                       rdfs:range :CommunicationTechnology ;
+                       owl:propertyChainAxiom ( :hasLink
+                                                :usesCommunicationTechnology
+                                              ) ;
+                       rdfs:comment "Relates a communication network to a communication technology used by at least one of its communication links."@en ;
+                       rdfs:label "uses network technology"@en .
+
+
 #################################################################
 #    Classes
 #################################################################
 
 ###  http://schema.org/Vehicle
-schema:Vehicle rdf:type owl:Class ;
-               owl:equivalentClass :Vehicle .
-
-
-###  http://www.w3.org/ns/sosa/Platform
-sosa:Platform owl:equivalentClass :Platform .
+schema:Vehicle rdf:type owl:Class .
 
 
 ###  http://xmlns.com/foaf/0.1/Person
@@ -537,11 +547,14 @@ sosa:Platform owl:equivalentClass :Platform .
 
 ###  https://www.w3id.org/SOCNO#AcousticCommunicationTechnology
 :AcousticCommunicationTechnology rdf:type owl:Class ;
-                                 rdfs:subClassOf :WirelessCommunicationTechnology ,
-                                                 [ rdf:type owl:Restriction ;
-                                                   owl:onProperty :usesChannelType ;
-                                                   owl:someValuesFrom :AcousticCommunicationChannel
-                                                 ] ;
+                                 owl:equivalentClass [ owl:intersectionOf ( :WirelessCommunicationTechnology
+                                                                            [ rdf:type owl:Restriction ;
+                                                                              owl:onProperty :usesChannelType ;
+                                                                              owl:someValuesFrom :AcousticCommunicationChannel
+                                                                            ]
+                                                                          ) ;
+                                                       rdf:type owl:Class
+                                                     ] ;
                                  rdfs:label "Acoustic communication technology"@en .
 
 
@@ -549,17 +562,13 @@ sosa:Platform owl:equivalentClass :Platform .
 :ActuatorNode rdf:type owl:Class ;
               owl:equivalentClass [ owl:intersectionOf ( :NetworkNode
                                                          [ rdf:type owl:Restriction ;
-                                                           owl:onProperty ssn:hasSubSystem ;
-                                                           owl:someValuesFrom sosa:Actuator
-                                                         ]
-                                                         [ rdf:type owl:Restriction ;
                                                            owl:onProperty :hasNetworkRole ;
                                                            owl:hasValue :ActuatorRole
                                                          ]
                                                        ) ;
                                     rdf:type owl:Class
                                   ] ;
-              rdfs:comment "A network node that contains at least one SOSA actuator and performs the actuator network role."@en ;
+              rdfs:comment "A network node that performs the actuator network role."@en ;
               rdfs:label "Actuator node"@en .
 
 
@@ -617,16 +626,19 @@ sosa:Platform owl:equivalentClass :Platform .
 
 ###  https://www.w3id.org/SOCNO#BionicSwarm
 :BionicSwarm rdf:type owl:Class ;
-             rdfs:subClassOf :Swarm ,
-                             [ rdf:type owl:Restriction ;
-                               owl:onProperty :hasMember ;
-                               owl:allValuesFrom :BionicPlatform
-                             ] ,
-                             [ rdf:type owl:Restriction ;
-                               owl:onProperty :hasMember ;
-                               owl:minQualifiedCardinality "2"^^xsd:nonNegativeInteger ;
-                               owl:onClass :BionicPlatform
-                             ] ;
+             owl:equivalentClass [ owl:intersectionOf ( :Swarm
+                                                        [ rdf:type owl:Restriction ;
+                                                          owl:onProperty :hasMember ;
+                                                          owl:allValuesFrom :BionicPlatform
+                                                        ]
+                                                        [ rdf:type owl:Restriction ;
+                                                          owl:onProperty :hasMember ;
+                                                          owl:minQualifiedCardinality "2"^^xsd:nonNegativeInteger ;
+                                                          owl:onClass :BionicPlatform
+                                                        ]
+                                                      ) ;
+                                   rdf:type owl:Class
+                                 ] ;
              rdfs:label "Bionic platform swarm"@en .
 
 
@@ -670,19 +682,28 @@ sosa:Platform owl:equivalentClass :Platform .
 
 ###  https://www.w3id.org/SOCNO#CommunicationChannel
 :CommunicationChannel rdf:type owl:Class ;
+                      rdfs:subClassOf :CommunicationEntity ;
                       rdfs:comment "A physical or logical transmission channel used by communication entities. Channel types are refined in the communication-technologies module."@en ;
                       rdfs:label "Communication channel"@en .
 
 
+###  https://www.w3id.org/SOCNO#CommunicationEcosystem
+:CommunicationEcosystem rdf:type owl:Class ;
+                        rdfs:subClassOf :CommunicationEntity ;
+                        rdfs:comment "An ecosystem comprising communication networks, platforms, systems, and related communication infrastructure."@en ;
+                        rdfs:label "Communication ecosystem"@en .
+
+
 ###  https://www.w3id.org/SOCNO#CommunicationEntity
 :CommunicationEntity rdf:type owl:Class ;
-                     rdfs:comment "An entity that participates in, realizes, or organizes communication, such as a communication system, network, or link."@en ;
+                     rdfs:comment "An entity or conceptual element involved in the realization, organization, or characterization of communication, including communication systems, networks, links, channels, technologies, media, and communication ecosystems."@en ;
                      rdfs:label "Communication entity"@en .
 
 
 ###  https://www.w3id.org/SOCNO#CommunicationInterface
 :CommunicationInterface rdf:type owl:Class ;
-                        rdfs:subClassOf :CommunicationSystem ;
+                        rdfs:subClassOf ssn:System ,
+                                        :CommunicationEntity ;
                         rdfs:comment "A communication system component that provides access to one or more communication technologies."@en ;
                         rdfs:label "Communication interface"@en .
 
@@ -690,12 +711,13 @@ sosa:Platform owl:equivalentClass :Platform .
 ###  https://www.w3id.org/SOCNO#CommunicationLink
 :CommunicationLink rdf:type owl:Class ;
                    rdfs:subClassOf :CommunicationEntity ;
-                   rdfs:comment "A communication entity representing information transfer between transmitting and receiving communication systems using one or more technologies and channels."@en ;
+                   rdfs:comment "A communication entity representing information transfer between transmitting and receiving communication interfaces using one or more communication technologies and channels."@en ;
                    rdfs:label "Communication link"@en .
 
 
 ###  https://www.w3id.org/SOCNO#CommunicationMedium
 :CommunicationMedium rdf:type owl:Class ;
+                     rdfs:subClassOf :CommunicationEntity ;
                      rdfs:comment "A material or environmental medium through which a communication signal propagates."@en ;
                      rdfs:label "Communication medium"@en .
 
@@ -722,6 +744,7 @@ sosa:Platform owl:equivalentClass :Platform .
 
 ###  https://www.w3id.org/SOCNO#CommunicationTechnology
 :CommunicationTechnology rdf:type owl:Class ;
+                         rdfs:subClassOf :CommunicationEntity ;
                          rdfs:comment "A technical method or technology family used to realize communication."@en ;
                          rdfs:label "Communication technology"@en .
 
@@ -733,8 +756,11 @@ sosa:Platform owl:equivalentClass :Platform .
 
 ###  https://www.w3id.org/SOCNO#ControlStation
 :ControlStation rdf:type owl:Class ;
-                rdfs:subClassOf :Controller ,
-                                :Station ;
+                owl:equivalentClass [ owl:intersectionOf ( :Controller
+                                                           :Station
+                                                         ) ;
+                                      rdf:type owl:Class
+                                    ] ;
                 rdfs:label "Control station"@en .
 
 
@@ -765,21 +791,27 @@ sosa:Platform owl:equivalentClass :Platform .
 
 ###  https://www.w3id.org/SOCNO#CopperCableCommunicationChannel
 :CopperCableCommunicationChannel rdf:type owl:Class ;
-                                 rdfs:subClassOf :WiredCommunicationChannel ,
-                                                 [ rdf:type owl:Restriction ;
-                                                   owl:onProperty :usesCommunicationMedium ;
-                                                   owl:someValuesFrom :CopperConductorMedium
-                                                 ] ;
+                                 owl:equivalentClass [ owl:intersectionOf ( :WiredCommunicationChannel
+                                                                            [ rdf:type owl:Restriction ;
+                                                                              owl:onProperty :usesCommunicationMedium ;
+                                                                              owl:someValuesFrom :CopperConductorMedium
+                                                                            ]
+                                                                          ) ;
+                                                       rdf:type owl:Class
+                                                     ] ;
                                  rdfs:label "Copper cable communication channel"@en .
 
 
 ###  https://www.w3id.org/SOCNO#CopperCableCommunicationTechnology
 :CopperCableCommunicationTechnology rdf:type owl:Class ;
-                                    rdfs:subClassOf :WiredCommunicationTechnology ,
-                                                    [ rdf:type owl:Restriction ;
-                                                      owl:onProperty :usesChannelType ;
-                                                      owl:someValuesFrom :CopperCableCommunicationChannel
-                                                    ] ;
+                                    owl:equivalentClass [ owl:intersectionOf ( :WiredCommunicationTechnology
+                                                                               [ rdf:type owl:Restriction ;
+                                                                                 owl:onProperty :usesChannelType ;
+                                                                                 owl:someValuesFrom :CopperCableCommunicationChannel
+                                                                               ]
+                                                                             ) ;
+                                                          rdf:type owl:Class
+                                                        ] ;
                                     rdfs:label "Copper cable communication technology"@en .
 
 
@@ -810,11 +842,14 @@ sosa:Platform owl:equivalentClass :Platform .
 
 ###  https://www.w3id.org/SOCNO#FiberOpticCommunicationTechnology
 :FiberOpticCommunicationTechnology rdf:type owl:Class ;
-                                   rdfs:subClassOf :WiredCommunicationTechnology ,
-                                                   [ rdf:type owl:Restriction ;
-                                                     owl:onProperty :usesChannelType ;
-                                                     owl:someValuesFrom :OpticalFiberCommunicationChannel
-                                                   ] ;
+                                   owl:equivalentClass [ owl:intersectionOf ( :WiredCommunicationTechnology
+                                                                              [ rdf:type owl:Restriction ;
+                                                                                owl:onProperty :usesChannelType ;
+                                                                                owl:someValuesFrom :OpticalFiberCommunicationChannel
+                                                                              ]
+                                                                            ) ;
+                                                         rdf:type owl:Class
+                                                       ] ;
                                    rdfs:label "Fiber-optic communication technology"@en .
 
 
@@ -859,8 +894,11 @@ sosa:Platform owl:equivalentClass :Platform .
 
 ###  https://www.w3id.org/SOCNO#HOV
 :HOV rdf:type owl:Class ;
-     rdfs:subClassOf :MannedVehicle ,
-                     :UnderwaterVehicle ;
+     owl:equivalentClass [ owl:intersectionOf ( :MannedVehicle
+                                                :UnderwaterVehicle
+                                              ) ;
+                           rdf:type owl:Class
+                         ] ;
      rdfs:label "Human-occupied vehicle"@en ;
      skos:altLabel "HOV"@en .
 
@@ -889,20 +927,33 @@ sosa:Platform owl:equivalentClass :Platform .
                                                                               ) ;
                                                            rdf:type owl:Class
                                                          ] ;
-                                     rdfs:comment "An underwater communication system that uses at least two communication technologies, for example acoustic and optical communication."@en ;
+                                     rdfs:comment "An underwater communication system capable of supporting multiple communication technologies through one or more communication interfaces."@en ;
                                      rdfs:label "Hybrid underwater communication system"@en .
 
 
 ###  https://www.w3id.org/SOCNO#HybridUnderwaterCommunicationTechnology
 :HybridUnderwaterCommunicationTechnology rdf:type owl:Class ;
-                                         rdfs:subClassOf :UnderwaterCommunicationTechnology ,
-                                                         [ rdf:type owl:Restriction ;
-                                                           owl:onProperty :usesChannelType ;
-                                                           owl:minQualifiedCardinality "2"^^xsd:nonNegativeInteger ;
-                                                           owl:onClass :CommunicationChannel
-                                                         ] ;
+                                         owl:equivalentClass [ owl:intersectionOf ( :UnderwaterCommunicationTechnology
+                                                                                    [ rdf:type owl:Restriction ;
+                                                                                      owl:onProperty :usesChannelType ;
+                                                                                      owl:minQualifiedCardinality "2"^^xsd:nonNegativeInteger ;
+                                                                                      owl:onClass :CommunicationChannel
+                                                                                    ]
+                                                                                  ) ;
+                                                               rdf:type owl:Class
+                                                             ] ;
                                          rdfs:comment "An underwater communication technology configuration that combines at least two channel types or communication modalities."@en ;
                                          rdfs:label "Hybrid underwater communication technology"@en .
+
+
+###  https://www.w3id.org/SOCNO#HybridUnderwaterSensorNetwork
+:HybridUnderwaterSensorNetwork rdf:type owl:Class ;
+                               owl:equivalentClass [ owl:intersectionOf ( :UnderwaterWiredSensorNetwork
+                                                                          :UnderwaterWirelessSensorNetwork
+                                                                        ) ;
+                                                     rdf:type owl:Class
+                                                   ] ;
+                               rdfs:label "Hybrid underwater sensor network"@en .
 
 
 ###  https://www.w3id.org/SOCNO#HybridVehicle
@@ -920,42 +971,29 @@ sosa:Platform owl:equivalentClass :Platform .
 
 ###  https://www.w3id.org/SOCNO#InfraredCommunicationTechnology
 :InfraredCommunicationTechnology rdf:type owl:Class ;
-                                 rdfs:subClassOf :OpticalWirelessCommunicationTechnology ,
-                                                 [ rdf:type owl:Restriction ;
-                                                   owl:onProperty :usesChannelType ;
-                                                   owl:someValuesFrom :InfraredCommunicationChannel
-                                                 ] ;
+                                 owl:equivalentClass [ owl:intersectionOf ( :OpticalWirelessCommunicationTechnology
+                                                                            [ rdf:type owl:Restriction ;
+                                                                              owl:onProperty :usesChannelType ;
+                                                                              owl:someValuesFrom :InfraredCommunicationChannel
+                                                                            ]
+                                                                          ) ;
+                                                       rdf:type owl:Class
+                                                     ] ;
                                  rdfs:label "Infrared communication technology"@en ;
                                  skos:altLabel "IR communication"@en .
 
 
 ###  https://www.w3id.org/SOCNO#InternetOfUnderwaterThings
 :InternetOfUnderwaterThings rdf:type owl:Class ;
-                            owl:equivalentClass [ owl:intersectionOf ( :SmartOceanCommunicationNetwork
-                                                                       :UnderwaterCommunicationNetwork
-                                                                       [ rdf:type owl:Restriction ;
-                                                                         owl:onProperty :hasNode ;
-                                                                         owl:someValuesFrom :GatewayNode
-                                                                       ]
-                                                                       [ rdf:type owl:Restriction ;
-                                                                         owl:onProperty :hasNode ;
-                                                                         owl:someValuesFrom :SensorNode
-                                                                       ]
-                                                                       [ rdf:type owl:Restriction ;
-                                                                         owl:onProperty :usesCommunicationTechnology ;
-                                                                         owl:someValuesFrom :UnderwaterCommunicationTechnology
-                                                                       ]
-                                                                       [ rdf:type owl:Restriction ;
-                                                                         owl:onProperty :hasNode ;
-                                                                         owl:minQualifiedCardinality "2"^^xsd:nonNegativeInteger ;
-                                                                         owl:onClass :NetworkNode
-                                                                       ]
-                                                                     ) ;
-                                                  rdf:type owl:Class
-                                                ] ;
+                            rdfs:subClassOf :CommunicationEcosystem ,
+                                            [ rdf:type owl:Restriction ;
+                                              owl:onProperty :hasNetwork ;
+                                              owl:someValuesFrom :UnderwaterCommunicationNetwork
+                                            ] ;
                             rdfs:comment "A heterogeneous smart-ocean communication ecosystem that connects underwater things, sensing or actuation nodes, vehicles, and gateways through underwater communication technologies and external network infrastructure."@en ;
                             rdfs:label "Internet of Underwater Things"@en ;
                             skos:altLabel "IoUT"@en ,
+                                          "Subsea Internet of Things"@en ,
                                           "UIoT"@en ,
                                           "Underwater Internet of Things"@en .
 
@@ -969,11 +1007,14 @@ sosa:Platform owl:equivalentClass :Platform .
 
 ###  https://www.w3id.org/SOCNO#LandBasedStation
 :LandBasedStation rdf:type owl:Class ;
-                  rdfs:subClassOf :Station ,
-                                  [ rdf:type owl:Restriction ;
-                                    owl:onProperty :supportsOperatingDomain ;
-                                    owl:hasValue :LandDomain
-                                  ] ;
+                  owl:equivalentClass [ owl:intersectionOf ( :Station
+                                                             [ rdf:type owl:Restriction ;
+                                                               owl:onProperty :supportsOperatingDomain ;
+                                                               owl:hasValue :LandDomain
+                                                             ]
+                                                           ) ;
+                                        rdf:type owl:Class
+                                      ] ;
                   rdfs:label "Land-based station"@en .
 
 
@@ -986,11 +1027,14 @@ sosa:Platform owl:equivalentClass :Platform .
 
 ###  https://www.w3id.org/SOCNO#MagneticInductionCommunicationTechnology
 :MagneticInductionCommunicationTechnology rdf:type owl:Class ;
-                                          rdfs:subClassOf :WirelessCommunicationTechnology ,
-                                                          [ rdf:type owl:Restriction ;
-                                                            owl:onProperty :usesChannelType ;
-                                                            owl:someValuesFrom :MagneticInductionCommunicationChannel
-                                                          ] ;
+                                          owl:equivalentClass [ owl:intersectionOf ( :WirelessCommunicationTechnology
+                                                                                     [ rdf:type owl:Restriction ;
+                                                                                       owl:onProperty :usesChannelType ;
+                                                                                       owl:someValuesFrom :MagneticInductionCommunicationChannel
+                                                                                     ]
+                                                                                   ) ;
+                                                                rdf:type owl:Class
+                                                              ] ;
                                           rdfs:label "Magnetic induction communication technology"@en ;
                                           skos:altLabel "MI communication"@en .
 
@@ -1015,23 +1059,18 @@ sosa:Platform owl:equivalentClass :Platform .
 
 ###  https://www.w3id.org/SOCNO#MotorizedVessel
 :MotorizedVessel rdf:type owl:Class ;
-                 rdfs:subClassOf :MotorizedVehicle ,
-                                 :Vessel ;
+                 owl:equivalentClass [ owl:intersectionOf ( :MotorizedVehicle
+                                                            :Vessel
+                                                          ) ;
+                                       rdf:type owl:Class
+                                     ] ;
                  rdfs:label "Motorized vessel"@en .
 
 
 ###  https://www.w3id.org/SOCNO#MultiTechnologyCommunicationSystem
 :MultiTechnologyCommunicationSystem rdf:type owl:Class ;
-                                    owl:equivalentClass [ owl:intersectionOf ( :CommunicationSystem
-                                                                               [ rdf:type owl:Restriction ;
-                                                                                 owl:onProperty :usesCommunicationTechnology ;
-                                                                                 owl:minQualifiedCardinality "2"^^xsd:nonNegativeInteger ;
-                                                                                 owl:onClass :CommunicationTechnology
-                                                                               ]
-                                                                             ) ;
-                                                          rdf:type owl:Class
-                                                        ] ;
-                                    rdfs:comment "A communication system that uses at least two communication technologies."@en ;
+                                    rdfs:subClassOf :CommunicationSystem ;
+                                    rdfs:comment "A communication system capable of supporting multiple communication technologies through one or more communication interfaces."@en ;
                                     rdfs:label "Multi-technology communication system"@en .
 
 
@@ -1045,14 +1084,18 @@ sosa:Platform owl:equivalentClass :Platform .
                                                                  ) ;
                                               rdf:type owl:Class
                                             ] ;
-                        rdfs:comment "An individual platform that hosts at least one logical network node."@en ;
+                        rdfs:comment "A platform that is associated with at least one logical network node."@en ;
                         rdfs:label "Network-enabled platform"@en .
 
 
 ###  https://www.w3id.org/SOCNO#NetworkNode
 :NetworkNode rdf:type owl:Class ;
-             rdfs:subClassOf :CommunicationSystem ;
-             rdfs:comment "A logical communication system that participates as a node in one or more communication networks. A physical platform may host one or more network nodes."@en ;
+             rdfs:subClassOf :CommunicationEntity ,
+                             [ rdf:type owl:Restriction ;
+                               owl:onProperty :usesCommunicationSystem ;
+                               owl:someValuesFrom :CommunicationSystem
+                             ] ;
+             rdfs:comment "A logical entity that participates as a node in one or more communication networks."@en ;
              rdfs:label "Network node"@en .
 
 
@@ -1064,6 +1107,21 @@ sosa:Platform owl:equivalentClass :Platform .
 
 ###  https://www.w3id.org/SOCNO#NetworkRoleAssignment
 :NetworkRoleAssignment rdf:type owl:Class ;
+                       rdfs:subClassOf [ rdf:type owl:Restriction ;
+                                         owl:onProperty :assignedNode ;
+                                         owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                         owl:onClass :NetworkNode
+                                       ] ,
+                                       [ rdf:type owl:Restriction ;
+                                         owl:onProperty :assignedRole ;
+                                         owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                         owl:onClass :NetworkRole
+                                       ] ,
+                                       [ rdf:type owl:Restriction ;
+                                         owl:onProperty :roleInNetwork ;
+                                         owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                         owl:onClass :CommunicationNetwork
+                                       ] ;
                        rdfs:comment "A contextual assignment connecting a network node, a network role, and the communication network in which the role is performed."@en ;
                        rdfs:label "Network role assignment"@en .
 
@@ -1081,11 +1139,14 @@ sosa:Platform owl:equivalentClass :Platform .
 
 ###  https://www.w3id.org/SOCNO#OpticalFiberCommunicationChannel
 :OpticalFiberCommunicationChannel rdf:type owl:Class ;
-                                  rdfs:subClassOf :WiredCommunicationChannel ,
-                                                  [ rdf:type owl:Restriction ;
-                                                    owl:onProperty :usesCommunicationMedium ;
-                                                    owl:someValuesFrom :OpticalFiberMedium
-                                                  ] ;
+                                  owl:equivalentClass [ owl:intersectionOf ( :WiredCommunicationChannel
+                                                                             [ rdf:type owl:Restriction ;
+                                                                               owl:onProperty :usesCommunicationMedium ;
+                                                                               owl:someValuesFrom :OpticalFiberMedium
+                                                                             ]
+                                                                           ) ;
+                                                        rdf:type owl:Class
+                                                      ] ;
                                   rdfs:label "Optical fiber communication channel"@en .
 
 
@@ -1097,17 +1158,21 @@ sosa:Platform owl:equivalentClass :Platform .
 
 ###  https://www.w3id.org/SOCNO#OpticalWirelessCommunicationTechnology
 :OpticalWirelessCommunicationTechnology rdf:type owl:Class ;
-                                        rdfs:subClassOf :WirelessCommunicationTechnology ,
-                                                        [ rdf:type owl:Restriction ;
-                                                          owl:onProperty :usesChannelType ;
-                                                          owl:someValuesFrom :OpticalCommunicationChannel
-                                                        ] ;
+                                        owl:equivalentClass [ owl:intersectionOf ( :WirelessCommunicationTechnology
+                                                                                   [ rdf:type owl:Restriction ;
+                                                                                     owl:onProperty :usesChannelType ;
+                                                                                     owl:someValuesFrom :OpticalCommunicationChannel
+                                                                                   ]
+                                                                                 ) ;
+                                                              rdf:type owl:Class
+                                                            ] ;
                                         rdfs:label "Optical wireless communication technology"@en ;
                                         skos:altLabel "OWC"@en .
 
 
 ###  https://www.w3id.org/SOCNO#Platform
 :Platform rdf:type owl:Class ;
+          rdfs:subClassOf sosa:Platform ;
           rdfs:label "Platform"@en .
 
 
@@ -1136,16 +1201,11 @@ sosa:Platform owl:equivalentClass :Platform .
 
 ###  https://www.w3id.org/SOCNO#ROV-AUV
 :ROV-AUV rdf:type owl:Class ;
-         rdfs:subClassOf :HUV ,
-                         :UUV ,
-                         [ rdf:type owl:Restriction ;
-                           owl:onProperty :supportsControlMode ;
-                           owl:hasValue :AutonomousControlMode
-                         ] ,
-                         [ rdf:type owl:Restriction ;
-                           owl:onProperty :supportsControlMode ;
-                           owl:hasValue :RemoteOperationMode
-                         ] ;
+         owl:equivalentClass [ owl:intersectionOf ( :AUV
+                                                    :ROV
+                                                  ) ;
+                               rdf:type owl:Class
+                             ] ;
          rdfs:label "Remotely operated vehicle-autonomous underwater vehicle hybrid"@en ;
          skos:altLabel "ROV-AUV"@en .
 
@@ -1159,11 +1219,14 @@ sosa:Platform owl:equivalentClass :Platform .
 
 ###  https://www.w3id.org/SOCNO#RadioFrequencyCommunicationTechnology
 :RadioFrequencyCommunicationTechnology rdf:type owl:Class ;
-                                       rdfs:subClassOf :WirelessCommunicationTechnology ,
-                                                       [ rdf:type owl:Restriction ;
-                                                         owl:onProperty :usesChannelType ;
-                                                         owl:someValuesFrom :RadioFrequencyCommunicationChannel
-                                                       ] ;
+                                       owl:equivalentClass [ owl:intersectionOf ( :WirelessCommunicationTechnology
+                                                                                  [ rdf:type owl:Restriction ;
+                                                                                    owl:onProperty :usesChannelType ;
+                                                                                    owl:someValuesFrom :RadioFrequencyCommunicationChannel
+                                                                                  ]
+                                                                                ) ;
+                                                             rdf:type owl:Class
+                                                           ] ;
                                        rdfs:label "Radio-frequency communication technology"@en ;
                                        skos:altLabel "RF communication"@en .
 
@@ -1292,17 +1355,13 @@ sosa:Platform owl:equivalentClass :Platform .
 :SensorNode rdf:type owl:Class ;
             owl:equivalentClass [ owl:intersectionOf ( :NetworkNode
                                                        [ rdf:type owl:Restriction ;
-                                                         owl:onProperty ssn:hasSubSystem ;
-                                                         owl:someValuesFrom sosa:Sensor
-                                                       ]
-                                                       [ rdf:type owl:Restriction ;
                                                          owl:onProperty :hasNetworkRole ;
                                                          owl:hasValue :SensorRole
                                                        ]
                                                      ) ;
                                   rdf:type owl:Class
                                 ] ;
-            rdfs:comment "A network node that contains at least one SOSA sensor and performs the sensor network role."@en ;
+            rdfs:comment "A network node that performs the sensor network role."@en ;
             rdfs:label "Sensor node"@en .
 
 
@@ -1323,13 +1382,6 @@ sosa:Platform owl:equivalentClass :Platform .
                                 rdf:type owl:Class
                               ] ;
           rdfs:label "Sink node"@en .
-
-
-###  https://www.w3id.org/SOCNO#SmartOceanCommunicationNetwork
-:SmartOceanCommunicationNetwork rdf:type owl:Class ;
-                                rdfs:subClassOf :CommunicationNetwork ;
-                                rdfs:comment "A communication network used to connect sensing, actuation, control, robotic, or information systems in marine, surface, coastal, seafloor, or underwater environments."@en ;
-                                rdfs:label "Smart ocean communication network"@en .
 
 
 ###  https://www.w3id.org/SOCNO#SourceNode
@@ -1353,28 +1405,38 @@ sosa:Platform owl:equivalentClass :Platform .
 
 ###  https://www.w3id.org/SOCNO#SubmergedBuoy
 :SubmergedBuoy rdf:type owl:Class ;
-               rdfs:subClassOf :Buoy ,
-                               [ rdf:type owl:Restriction ;
-                                 owl:onProperty :supportsOperatingDomain ;
-                                 owl:hasValue :UnderwaterDomain
-                               ] ;
-               rdfs:label "Submerged buoy"@en .
+               owl:equivalentClass [ owl:intersectionOf ( :Buoy
+                                                          [ rdf:type owl:Restriction ;
+                                                            owl:onProperty :supportsOperatingDomain ;
+                                                            owl:hasValue :UnderwaterDomain
+                                                          ]
+                                                        ) ;
+                                     rdf:type owl:Class
+                                   ] ;
+               rdfs:label "Submerged buoy"@en ;
+               skos:altLabel "Underwater Buoy"@en .
 
 
 ###  https://www.w3id.org/SOCNO#SurfaceBuoy
 :SurfaceBuoy rdf:type owl:Class ;
-             rdfs:subClassOf :Buoy ,
-                             [ rdf:type owl:Restriction ;
-                               owl:onProperty :supportsOperatingDomain ;
-                               owl:hasValue :SurfaceDomain
-                             ] ;
+             owl:equivalentClass [ owl:intersectionOf ( :Buoy
+                                                        [ rdf:type owl:Restriction ;
+                                                          owl:onProperty :supportsOperatingDomain ;
+                                                          owl:hasValue :SurfaceDomain
+                                                        ]
+                                                      ) ;
+                                   rdf:type owl:Class
+                                 ] ;
              rdfs:label "Surface buoy"@en .
 
 
 ###  https://www.w3id.org/SOCNO#SurfaceGlider
 :SurfaceGlider rdf:type owl:Class ;
-               rdfs:subClassOf :ASV ,
-                               :Glider ;
+               owl:equivalentClass [ owl:intersectionOf ( :ASV
+                                                          :Glider
+                                                        ) ;
+                                     rdf:type owl:Class
+                                   ] ;
                rdfs:label "Surface glider"@en .
 
 
@@ -1404,8 +1466,11 @@ sosa:Platform owl:equivalentClass :Platform .
 
 ###  https://www.w3id.org/SOCNO#Transceiver
 :Transceiver rdf:type owl:Class ;
-             rdfs:subClassOf :Receiver ,
-                             :Transmitter ;
+             owl:equivalentClass [ owl:intersectionOf ( :Receiver
+                                                        :Transmitter
+                                                      ) ;
+                                   rdf:type owl:Class
+                                 ] ;
              rdfs:label "Communication transceiver"@en .
 
 
@@ -1429,36 +1494,33 @@ sosa:Platform owl:equivalentClass :Platform .
 
 ###  https://www.w3id.org/SOCNO#UAV-AUV
 :UAV-AUV rdf:type owl:Class ;
-         rdfs:subClassOf :AutonomousVehicle ,
-                         :HUV ,
-                         :HybridVehicle ,
-                         :RobotVehicle ,
-                         :UnmannedVehicle ,
-                         [ rdf:type owl:Restriction ;
-                           owl:onProperty :supportsOperatingDomain ;
-                           owl:hasValue :AerialDomain
-                         ] ,
-                         [ rdf:type owl:Restriction ;
-                           owl:onProperty :supportsOperatingDomain ;
-                           owl:hasValue :UnderwaterDomain
-                         ] ;
+         owl:equivalentClass [ owl:intersectionOf ( :AUV
+                                                    :UAV
+                                                  ) ;
+                               rdf:type owl:Class
+                             ] ;
          rdfs:label "Unmanned aerial vehicle-autonomous underwater vehicle hybrid"@en ;
          skos:altLabel "UAV-AUV"@en .
 
 
 ###  https://www.w3id.org/SOCNO#UBR
 :UBR rdf:type owl:Class ;
-     rdfs:subClassOf :RobotVehicle ,
-                     :UBV ;
+     owl:equivalentClass [ owl:intersectionOf ( :RobotVehicle
+                                                :UBV
+                                              ) ;
+                           rdf:type owl:Class
+                         ] ;
      rdfs:label "Underwater bionic robot"@en ;
      skos:altLabel "UBR"@en .
 
 
 ###  https://www.w3id.org/SOCNO#UBV
 :UBV rdf:type owl:Class ;
-     rdfs:subClassOf :BionicVehicle ,
-                     :UnderwaterVehicle ,
-                     :UnmannedVehicle ;
+     owl:equivalentClass [ owl:intersectionOf ( :BionicVehicle
+                                                :UnderwaterVehicle
+                                              ) ;
+                           rdf:type owl:Class
+                         ] ;
      rdfs:label "Underwater bionic vehicle"@en ;
      skos:altLabel "UBV"@en .
 
@@ -1489,41 +1551,57 @@ sosa:Platform owl:equivalentClass :Platform .
 
 ###  https://www.w3id.org/SOCNO#UUVS
 :UUVS rdf:type owl:Class ;
-      rdfs:subClassOf :Swarm ,
-                      [ rdf:type owl:Restriction ;
-                        owl:onProperty :hasMember ;
-                        owl:allValuesFrom :UUV
-                      ] ,
-                      [ rdf:type owl:Restriction ;
-                        owl:onProperty :hasMember ;
-                        owl:minQualifiedCardinality "2"^^xsd:nonNegativeInteger ;
-                        owl:onClass :UUV
-                      ] ;
+      owl:equivalentClass [ owl:intersectionOf ( :Swarm
+                                                 [ rdf:type owl:Restriction ;
+                                                   owl:onProperty :hasMember ;
+                                                   owl:allValuesFrom :UUV
+                                                 ]
+                                                 [ rdf:type owl:Restriction ;
+                                                   owl:onProperty :hasMember ;
+                                                   owl:minQualifiedCardinality "2"^^xsd:nonNegativeInteger ;
+                                                   owl:onClass :UUV
+                                                 ]
+                                               ) ;
+                            rdf:type owl:Class
+                          ] ;
       rdfs:label "Unmanned underwater vehicle swarm"@en ;
       skos:altLabel "UUVS"@en .
 
 
 ###  https://www.w3id.org/SOCNO#UnderwaterAcousticCommunicationChannel
 :UnderwaterAcousticCommunicationChannel rdf:type owl:Class ;
-                                        rdfs:subClassOf :AcousticCommunicationChannel ,
-                                                        :UnderwaterWirelessCommunicationChannel ;
+                                        owl:equivalentClass [ owl:intersectionOf ( :AcousticCommunicationChannel
+                                                                                   :UnderwaterWirelessCommunicationChannel
+                                                                                 ) ;
+                                                              rdf:type owl:Class
+                                                            ] ;
                                         rdfs:label "Underwater acoustic communication channel"@en .
 
 
 ###  https://www.w3id.org/SOCNO#UnderwaterAcousticSensorNetwork
 :UnderwaterAcousticSensorNetwork rdf:type owl:Class ;
-                                 rdfs:subClassOf :UnderwaterWirelessSensorNetwork ,
-                                                 [ rdf:type owl:Restriction ;
-                                                   owl:onProperty :usesCommunicationTechnology ;
-                                                   owl:someValuesFrom :UnderwaterWirelessAcousticCommunicationTechnology
-                                                 ] ;
+                                 owl:equivalentClass [ owl:intersectionOf ( :UnderwaterWirelessSensorNetwork
+                                                                            [ rdf:type owl:Restriction ;
+                                                                              owl:onProperty :usesNetworkTechnology ;
+                                                                              owl:someValuesFrom :UnderwaterWirelessAcousticCommunicationTechnology
+                                                                            ]
+                                                                          ) ;
+                                                       rdf:type owl:Class
+                                                     ] ;
                                  rdfs:label "Underwater acoustic sensor network"@en ;
                                  skos:altLabel "UASN"@en .
 
 
 ###  https://www.w3id.org/SOCNO#UnderwaterCommunicationChannel
 :UnderwaterCommunicationChannel rdf:type owl:Class ;
-                                rdfs:subClassOf :CommunicationChannel ;
+                                owl:equivalentClass [ owl:intersectionOf ( :CommunicationChannel
+                                                                           [ rdf:type owl:Restriction ;
+                                                                             owl:onProperty :supportsCommunicationDomain ;
+                                                                             owl:hasValue :UnderwaterDomain
+                                                                           ]
+                                                                         ) ;
+                                                      rdf:type owl:Class
+                                                    ] ;
                                 rdfs:label "Underwater communication channel"@en .
 
 
@@ -1545,8 +1623,11 @@ sosa:Platform owl:equivalentClass :Platform .
 :UnderwaterCommunicationSystem rdf:type owl:Class ;
                                owl:equivalentClass [ owl:intersectionOf ( :CommunicationSystem
                                                                           [ rdf:type owl:Restriction ;
-                                                                            owl:onProperty :usesCommunicationTechnology ;
-                                                                            owl:someValuesFrom :UnderwaterCommunicationTechnology
+                                                                            owl:onProperty :hasCommunicationInterface ;
+                                                                            owl:someValuesFrom [ rdf:type owl:Restriction ;
+                                                                                                 owl:onProperty :supportsCommunicationTechnology ;
+                                                                                                 owl:someValuesFrom :UnderwaterCommunicationTechnology
+                                                                                               ]
                                                                           ]
                                                                         ) ;
                                                      rdf:type owl:Class
@@ -1557,30 +1638,53 @@ sosa:Platform owl:equivalentClass :Platform .
 
 ###  https://www.w3id.org/SOCNO#UnderwaterCommunicationTechnology
 :UnderwaterCommunicationTechnology rdf:type owl:Class ;
-                                   rdfs:subClassOf :CommunicationTechnology ,
-                                                   [ rdf:type owl:Restriction ;
-                                                     owl:onProperty :usesChannelType ;
-                                                     owl:someValuesFrom :UnderwaterCommunicationChannel
-                                                   ] ;
+                                   owl:equivalentClass [ owl:intersectionOf ( :CommunicationTechnology
+                                                                              [ rdf:type owl:Restriction ;
+                                                                                owl:onProperty :usesChannelType ;
+                                                                                owl:someValuesFrom :UnderwaterCommunicationChannel
+                                                                              ]
+                                                                            ) ;
+                                                         rdf:type owl:Class
+                                                       ] ;
                                    rdfs:label "Underwater communication technology"@en .
 
 
 ###  https://www.w3id.org/SOCNO#UnderwaterCopperCableCommunicationChannel
 :UnderwaterCopperCableCommunicationChannel rdf:type owl:Class ;
-                                           rdfs:subClassOf :CopperCableCommunicationChannel ,
-                                                           :UnderwaterWiredCommunicationChannel ;
+                                           owl:equivalentClass [ owl:intersectionOf ( :CopperCableCommunicationChannel
+                                                                                      :UnderwaterWiredCommunicationChannel
+                                                                                    ) ;
+                                                                 rdf:type owl:Class
+                                                               ] ;
                                            rdfs:label "Underwater copper cable communication channel"@en .
 
 
 ###  https://www.w3id.org/SOCNO#UnderwaterCopperCableCommunicationTechnology
 :UnderwaterCopperCableCommunicationTechnology rdf:type owl:Class ;
-                                              rdfs:subClassOf :CopperCableCommunicationTechnology ,
-                                                              :UnderwaterWiredCommunicationTechnology ,
-                                                              [ rdf:type owl:Restriction ;
-                                                                owl:onProperty :usesChannelType ;
-                                                                owl:someValuesFrom :UnderwaterCopperCableCommunicationChannel
-                                                              ] ;
+                                              owl:equivalentClass [ owl:intersectionOf ( :CopperCableCommunicationTechnology
+                                                                                         :UnderwaterWiredCommunicationTechnology
+                                                                                         [ rdf:type owl:Restriction ;
+                                                                                           owl:onProperty :usesChannelType ;
+                                                                                           owl:someValuesFrom :UnderwaterCopperCableCommunicationChannel
+                                                                                         ]
+                                                                                       ) ;
+                                                                    rdf:type owl:Class
+                                                                  ] ;
                                               rdfs:label "Underwater copper cable communication technology"@en .
+
+
+###  https://www.w3id.org/SOCNO#UnderwaterCopperCableSensorNetwork
+:UnderwaterCopperCableSensorNetwork rdf:type owl:Class ;
+                                    owl:equivalentClass [ owl:intersectionOf ( :UnderwaterWiredSensorNetwork
+                                                                               [ rdf:type owl:Restriction ;
+                                                                                 owl:onProperty :usesNetworkTechnology ;
+                                                                                 owl:someValuesFrom :UnderwaterCopperCableCommunicationTechnology
+                                                                               ]
+                                                                             ) ;
+                                                          rdf:type owl:Class
+                                                        ] ;
+                                    rdfs:comment "An underwater wired sensor network that uses at least one underwater copper cable communication technology."@en ;
+                                    rdfs:label "Underwater copper cable sensor network"@en .
 
 
 ###  https://www.w3id.org/SOCNO#UnderwaterDockingStation
@@ -1591,131 +1695,187 @@ sosa:Platform owl:equivalentClass :Platform .
 
 ###  https://www.w3id.org/SOCNO#UnderwaterFiberOpticCommunicationTechnology
 :UnderwaterFiberOpticCommunicationTechnology rdf:type owl:Class ;
-                                             rdfs:subClassOf :FiberOpticCommunicationTechnology ,
-                                                             :UnderwaterWiredCommunicationTechnology ,
-                                                             [ rdf:type owl:Restriction ;
-                                                               owl:onProperty :usesChannelType ;
-                                                               owl:someValuesFrom :UnderwaterOpticalFiberCommunicationChannel
-                                                             ] ;
+                                             owl:equivalentClass [ owl:intersectionOf ( :FiberOpticCommunicationTechnology
+                                                                                        :UnderwaterWiredCommunicationTechnology
+                                                                                        [ rdf:type owl:Restriction ;
+                                                                                          owl:onProperty :usesChannelType ;
+                                                                                          owl:someValuesFrom :UnderwaterOpticalFiberCommunicationChannel
+                                                                                        ]
+                                                                                      ) ;
+                                                                   rdf:type owl:Class
+                                                                 ] ;
                                              rdfs:label "Underwater fiber-optic communication technology"@en .
+
+
+###  https://www.w3id.org/SOCNO#UnderwaterFiberOpticSensorNetwork
+:UnderwaterFiberOpticSensorNetwork rdf:type owl:Class ;
+                                   owl:equivalentClass [ owl:intersectionOf ( :UnderwaterWiredSensorNetwork
+                                                                              [ rdf:type owl:Restriction ;
+                                                                                owl:onProperty :usesNetworkTechnology ;
+                                                                                owl:someValuesFrom :UnderwaterFiberOpticCommunicationTechnology
+                                                                              ]
+                                                                            ) ;
+                                                         rdf:type owl:Class
+                                                       ] ;
+                                   rdfs:comment "An underwater wired sensor network that uses at least one underwater fiber optic communication technology."@en ;
+                                   rdfs:label "Underwater fiber optic sensor network"@en .
 
 
 ###  https://www.w3id.org/SOCNO#UnderwaterGlider
 :UnderwaterGlider rdf:type owl:Class ;
-                  rdfs:subClassOf :AUV ,
-                                  :Glider ;
+                  owl:equivalentClass [ owl:intersectionOf ( :AUV
+                                                             :Glider
+                                                           ) ;
+                                        rdf:type owl:Class
+                                      ] ;
                   rdfs:label "Underwater glider"@en .
 
 
 ###  https://www.w3id.org/SOCNO#UnderwaterInfraredCommunicationChannel
 :UnderwaterInfraredCommunicationChannel rdf:type owl:Class ;
-                                        rdfs:subClassOf :InfraredCommunicationChannel ,
-                                                        :UnderwaterOpticalCommunicationChannel ;
+                                        owl:equivalentClass [ owl:intersectionOf ( :InfraredCommunicationChannel
+                                                                                   :UnderwaterOpticalCommunicationChannel
+                                                                                 ) ;
+                                                              rdf:type owl:Class
+                                                            ] ;
                                         rdfs:label "Underwater infrared communication channel"@en .
 
 
 ###  https://www.w3id.org/SOCNO#UnderwaterInfraredCommunicationTechnology
 :UnderwaterInfraredCommunicationTechnology rdf:type owl:Class ;
-                                           rdfs:subClassOf :InfraredCommunicationTechnology ,
-                                                           :UnderwaterWirelessOpticalCommunicationTechnology ,
-                                                           [ rdf:type owl:Restriction ;
-                                                             owl:onProperty :usesChannelType ;
-                                                             owl:someValuesFrom :UnderwaterInfraredCommunicationChannel
-                                                           ] ;
+                                           owl:equivalentClass [ owl:intersectionOf ( :InfraredCommunicationTechnology
+                                                                                      :UnderwaterWirelessCommunicationTechnology
+                                                                                      [ rdf:type owl:Restriction ;
+                                                                                        owl:onProperty :usesChannelType ;
+                                                                                        owl:someValuesFrom :UnderwaterInfraredCommunicationChannel
+                                                                                      ]
+                                                                                    ) ;
+                                                                 rdf:type owl:Class
+                                                               ] ;
                                            rdfs:label "Underwater infrared communication technology"@en ;
                                            skos:altLabel "Underwater IR communication"@en .
 
 
 ###  https://www.w3id.org/SOCNO#UnderwaterInfraredSensorNetwork
 :UnderwaterInfraredSensorNetwork rdf:type owl:Class ;
-                                 rdfs:subClassOf :UnderwaterOpticalWirelessSensorNetwork ,
-                                                 [ rdf:type owl:Restriction ;
-                                                   owl:onProperty :usesCommunicationTechnology ;
-                                                   owl:someValuesFrom :UnderwaterInfraredCommunicationTechnology
-                                                 ] ;
+                                 owl:equivalentClass [ owl:intersectionOf ( :UnderwaterOpticalWirelessSensorNetwork
+                                                                            [ rdf:type owl:Restriction ;
+                                                                              owl:onProperty :usesNetworkTechnology ;
+                                                                              owl:someValuesFrom :UnderwaterInfraredCommunicationTechnology
+                                                                            ]
+                                                                          ) ;
+                                                       rdf:type owl:Class
+                                                     ] ;
                                  rdfs:label "Underwater infrared sensor network"@en .
 
 
 ###  https://www.w3id.org/SOCNO#UnderwaterMagneticInductionCommunicationChannel
 :UnderwaterMagneticInductionCommunicationChannel rdf:type owl:Class ;
-                                                 rdfs:subClassOf :MagneticInductionCommunicationChannel ,
-                                                                 :UnderwaterWirelessCommunicationChannel ;
+                                                 owl:equivalentClass [ owl:intersectionOf ( :MagneticInductionCommunicationChannel
+                                                                                            :UnderwaterWirelessCommunicationChannel
+                                                                                          ) ;
+                                                                       rdf:type owl:Class
+                                                                     ] ;
                                                  rdfs:label "Underwater magnetic induction communication channel"@en .
 
 
 ###  https://www.w3id.org/SOCNO#UnderwaterMagneticInductionCommunicationTechnology
 :UnderwaterMagneticInductionCommunicationTechnology rdf:type owl:Class ;
-                                                    rdfs:subClassOf :MagneticInductionCommunicationTechnology ,
-                                                                    :UnderwaterWirelessCommunicationTechnology ,
-                                                                    [ rdf:type owl:Restriction ;
-                                                                      owl:onProperty :usesChannelType ;
-                                                                      owl:someValuesFrom :UnderwaterMagneticInductionCommunicationChannel
-                                                                    ] ;
+                                                    owl:equivalentClass [ owl:intersectionOf ( :MagneticInductionCommunicationTechnology
+                                                                                               :UnderwaterWirelessCommunicationTechnology
+                                                                                               [ rdf:type owl:Restriction ;
+                                                                                                 owl:onProperty :usesChannelType ;
+                                                                                                 owl:someValuesFrom :UnderwaterMagneticInductionCommunicationChannel
+                                                                                               ]
+                                                                                             ) ;
+                                                                          rdf:type owl:Class
+                                                                        ] ;
                                                     rdfs:label "Underwater magnetic induction communication technology"@en ;
                                                     skos:altLabel "Underwater MI communication"@en .
 
 
 ###  https://www.w3id.org/SOCNO#UnderwaterMagneticInductionSensorNetwork
 :UnderwaterMagneticInductionSensorNetwork rdf:type owl:Class ;
-                                          rdfs:subClassOf :UnderwaterWirelessSensorNetwork ,
-                                                          [ rdf:type owl:Restriction ;
-                                                            owl:onProperty :usesCommunicationTechnology ;
-                                                            owl:someValuesFrom :UnderwaterMagneticInductionCommunicationTechnology
-                                                          ] ;
+                                          owl:equivalentClass [ owl:intersectionOf ( :UnderwaterWirelessSensorNetwork
+                                                                                     [ rdf:type owl:Restriction ;
+                                                                                       owl:onProperty :usesNetworkTechnology ;
+                                                                                       owl:someValuesFrom :UnderwaterMagneticInductionCommunicationTechnology
+                                                                                     ]
+                                                                                   ) ;
+                                                                rdf:type owl:Class
+                                                              ] ;
                                           rdfs:label "Underwater magnetic induction sensor network"@en .
 
 
 ###  https://www.w3id.org/SOCNO#UnderwaterOpticalCommunicationChannel
 :UnderwaterOpticalCommunicationChannel rdf:type owl:Class ;
-                                       rdfs:subClassOf :OpticalCommunicationChannel ,
-                                                       :UnderwaterWirelessCommunicationChannel ;
+                                       owl:equivalentClass [ owl:intersectionOf ( :OpticalCommunicationChannel
+                                                                                  :UnderwaterWirelessCommunicationChannel
+                                                                                ) ;
+                                                             rdf:type owl:Class
+                                                           ] ;
                                        rdfs:label "Underwater optical communication channel"@en .
 
 
 ###  https://www.w3id.org/SOCNO#UnderwaterOpticalFiberCommunicationChannel
 :UnderwaterOpticalFiberCommunicationChannel rdf:type owl:Class ;
-                                            rdfs:subClassOf :OpticalFiberCommunicationChannel ,
-                                                            :UnderwaterWiredCommunicationChannel ;
+                                            owl:equivalentClass [ owl:intersectionOf ( :OpticalFiberCommunicationChannel
+                                                                                       :UnderwaterWiredCommunicationChannel
+                                                                                     ) ;
+                                                                  rdf:type owl:Class
+                                                                ] ;
                                             rdfs:label "Underwater optical fiber communication channel"@en .
 
 
 ###  https://www.w3id.org/SOCNO#UnderwaterOpticalWirelessSensorNetwork
 :UnderwaterOpticalWirelessSensorNetwork rdf:type owl:Class ;
-                                        rdfs:subClassOf :UnderwaterWirelessSensorNetwork ,
-                                                        [ rdf:type owl:Restriction ;
-                                                          owl:onProperty :usesCommunicationTechnology ;
-                                                          owl:someValuesFrom :UnderwaterWirelessOpticalCommunicationTechnology
-                                                        ] ;
+                                        owl:equivalentClass [ owl:intersectionOf ( :UnderwaterWirelessSensorNetwork
+                                                                                   [ rdf:type owl:Restriction ;
+                                                                                     owl:onProperty :usesNetworkTechnology ;
+                                                                                     owl:someValuesFrom :UnderwaterWirelessOpticalCommunicationTechnology
+                                                                                   ]
+                                                                                 ) ;
+                                                              rdf:type owl:Class
+                                                            ] ;
                                         rdfs:label "Underwater optical wireless sensor network"@en ;
                                         skos:altLabel "UOWSN"@en .
 
 
 ###  https://www.w3id.org/SOCNO#UnderwaterRadioFrequencyCommunicationChannel
 :UnderwaterRadioFrequencyCommunicationChannel rdf:type owl:Class ;
-                                              rdfs:subClassOf :RadioFrequencyCommunicationChannel ,
-                                                              :UnderwaterWirelessCommunicationChannel ;
+                                              owl:equivalentClass [ owl:intersectionOf ( :RadioFrequencyCommunicationChannel
+                                                                                         :UnderwaterWirelessCommunicationChannel
+                                                                                       ) ;
+                                                                    rdf:type owl:Class
+                                                                  ] ;
                                               rdfs:label "Underwater radio-frequency communication channel"@en .
 
 
 ###  https://www.w3id.org/SOCNO#UnderwaterRadioFrequencyCommunicationTechnology
 :UnderwaterRadioFrequencyCommunicationTechnology rdf:type owl:Class ;
-                                                 rdfs:subClassOf :RadioFrequencyCommunicationTechnology ,
-                                                                 :UnderwaterWirelessCommunicationTechnology ,
-                                                                 [ rdf:type owl:Restriction ;
-                                                                   owl:onProperty :usesChannelType ;
-                                                                   owl:someValuesFrom :UnderwaterRadioFrequencyCommunicationChannel
-                                                                 ] ;
+                                                 owl:equivalentClass [ owl:intersectionOf ( :RadioFrequencyCommunicationTechnology
+                                                                                            :UnderwaterWirelessCommunicationTechnology
+                                                                                            [ rdf:type owl:Restriction ;
+                                                                                              owl:onProperty :usesChannelType ;
+                                                                                              owl:someValuesFrom :UnderwaterRadioFrequencyCommunicationChannel
+                                                                                            ]
+                                                                                          ) ;
+                                                                       rdf:type owl:Class
+                                                                     ] ;
                                                  rdfs:label "Underwater radio-frequency communication technology"@en ;
                                                  skos:altLabel "Underwater RF communication"@en .
 
 
 ###  https://www.w3id.org/SOCNO#UnderwaterRadioFrequencySensorNetwork
 :UnderwaterRadioFrequencySensorNetwork rdf:type owl:Class ;
-                                       rdfs:subClassOf :UnderwaterWirelessSensorNetwork ,
-                                                       [ rdf:type owl:Restriction ;
-                                                         owl:onProperty :usesCommunicationTechnology ;
-                                                         owl:someValuesFrom :UnderwaterRadioFrequencyCommunicationTechnology
-                                                       ] ;
+                                       owl:equivalentClass [ owl:intersectionOf ( :UnderwaterWirelessSensorNetwork
+                                                                                  [ rdf:type owl:Restriction ;
+                                                                                    owl:onProperty :usesNetworkTechnology ;
+                                                                                    owl:someValuesFrom :UnderwaterRadioFrequencyCommunicationTechnology
+                                                                                  ]
+                                                                                ) ;
+                                                             rdf:type owl:Class
+                                                           ] ;
                                        rdfs:label "Underwater radio-frequency sensor network"@en .
 
 
@@ -1727,11 +1887,14 @@ sosa:Platform owl:equivalentClass :Platform .
 
 ###  https://www.w3id.org/SOCNO#UnderwaterStation
 :UnderwaterStation rdf:type owl:Class ;
-                   rdfs:subClassOf :Station ,
-                                   [ rdf:type owl:Restriction ;
-                                     owl:onProperty :supportsOperatingDomain ;
-                                     owl:hasValue :UnderwaterDomain
-                                   ] ;
+                   owl:equivalentClass [ owl:intersectionOf ( :Station
+                                                              [ rdf:type owl:Restriction ;
+                                                                owl:onProperty :supportsOperatingDomain ;
+                                                                owl:hasValue :UnderwaterDomain
+                                                              ]
+                                                            ) ;
+                                         rdf:type owl:Class
+                                       ] ;
                    rdfs:label "Underwater station"@en .
 
 
@@ -1750,44 +1913,63 @@ sosa:Platform owl:equivalentClass :Platform .
 
 ###  https://www.w3id.org/SOCNO#UnderwaterVisibleLightCommunicationChannel
 :UnderwaterVisibleLightCommunicationChannel rdf:type owl:Class ;
-                                            rdfs:subClassOf :UnderwaterOpticalCommunicationChannel ,
-                                                            :VisibleLightCommunicationChannel ;
+                                            owl:equivalentClass [ owl:intersectionOf ( :UnderwaterOpticalCommunicationChannel
+                                                                                       :VisibleLightCommunicationChannel
+                                                                                     ) ;
+                                                                  rdf:type owl:Class
+                                                                ] ;
                                             rdfs:label "Underwater visible light communication channel"@en .
 
 
 ###  https://www.w3id.org/SOCNO#UnderwaterVisibleLightCommunicationTechnology
 :UnderwaterVisibleLightCommunicationTechnology rdf:type owl:Class ;
-                                               rdfs:subClassOf :UnderwaterWirelessOpticalCommunicationTechnology ,
-                                                               :VisibleLightCommunicationTechnology ,
-                                                               [ rdf:type owl:Restriction ;
-                                                                 owl:onProperty :usesChannelType ;
-                                                                 owl:someValuesFrom :UnderwaterVisibleLightCommunicationChannel
-                                                               ] ;
+                                               owl:equivalentClass [ owl:intersectionOf ( :UnderwaterWirelessOpticalCommunicationTechnology
+                                                                                          :VisibleLightCommunicationTechnology
+                                                                                          [ rdf:type owl:Restriction ;
+                                                                                            owl:onProperty :usesChannelType ;
+                                                                                            owl:someValuesFrom :UnderwaterVisibleLightCommunicationChannel
+                                                                                          ]
+                                                                                        ) ;
+                                                                     rdf:type owl:Class
+                                                                   ] ;
                                                rdfs:label "Underwater visible light communication technology"@en ;
                                                skos:altLabel "Underwater VLC"@en .
 
 
 ###  https://www.w3id.org/SOCNO#UnderwaterVisibleLightSensorNetwork
 :UnderwaterVisibleLightSensorNetwork rdf:type owl:Class ;
-                                     rdfs:subClassOf :UnderwaterOpticalWirelessSensorNetwork ,
-                                                     [ rdf:type owl:Restriction ;
-                                                       owl:onProperty :usesCommunicationTechnology ;
-                                                       owl:someValuesFrom :UnderwaterVisibleLightCommunicationTechnology
-                                                     ] ;
+                                     owl:equivalentClass [ owl:intersectionOf ( :UnderwaterOpticalWirelessSensorNetwork
+                                                                                [ rdf:type owl:Restriction ;
+                                                                                  owl:onProperty :usesNetworkTechnology ;
+                                                                                  owl:someValuesFrom :UnderwaterVisibleLightCommunicationTechnology
+                                                                                ]
+                                                                              ) ;
+                                                           rdf:type owl:Class
+                                                         ] ;
                                      rdfs:label "Underwater visible light sensor network"@en .
 
 
 ###  https://www.w3id.org/SOCNO#UnderwaterWiredCommunicationChannel
 :UnderwaterWiredCommunicationChannel rdf:type owl:Class ;
-                                     rdfs:subClassOf :UnderwaterCommunicationChannel ,
-                                                     :WiredCommunicationChannel ;
+                                     owl:equivalentClass [ owl:intersectionOf ( :UnderwaterCommunicationChannel
+                                                                                :WiredCommunicationChannel
+                                                                                [ rdf:type owl:Restriction ;
+                                                                                  owl:onProperty :usesCommunicationMedium ;
+                                                                                  owl:someValuesFrom :CableMedium
+                                                                                ]
+                                                                              ) ;
+                                                           rdf:type owl:Class
+                                                         ] ;
                                      rdfs:label "Underwater wired communication channel"@en .
 
 
 ###  https://www.w3id.org/SOCNO#UnderwaterWiredCommunicationTechnology
 :UnderwaterWiredCommunicationTechnology rdf:type owl:Class ;
-                                        rdfs:subClassOf :UnderwaterCommunicationTechnology ,
-                                                        :WiredCommunicationTechnology ;
+                                        owl:equivalentClass [ owl:intersectionOf ( :UnderwaterCommunicationTechnology
+                                                                                   :WiredCommunicationTechnology
+                                                                                 ) ;
+                                                              rdf:type owl:Class
+                                                            ] ;
                                         rdfs:label "Underwater wired communication technology"@en .
 
 
@@ -1796,7 +1978,7 @@ sosa:Platform owl:equivalentClass :Platform .
                               owl:equivalentClass [ owl:intersectionOf ( :UnderwaterCommunicationNetwork
                                                                          :WiredSensorNetwork
                                                                          [ rdf:type owl:Restriction ;
-                                                                           owl:onProperty :usesCommunicationTechnology ;
+                                                                           owl:onProperty :usesNetworkTechnology ;
                                                                            owl:someValuesFrom :UnderwaterWiredCommunicationTechnology
                                                                          ]
                                                                        ) ;
@@ -1810,8 +1992,11 @@ sosa:Platform owl:equivalentClass :Platform .
 :UnderwaterWirelessAcousticCommunicationSystem rdf:type owl:Class ;
                                                owl:equivalentClass [ owl:intersectionOf ( :CommunicationSystem
                                                                                           [ rdf:type owl:Restriction ;
-                                                                                            owl:onProperty :usesCommunicationTechnology ;
-                                                                                            owl:someValuesFrom :UnderwaterWirelessAcousticCommunicationTechnology
+                                                                                            owl:onProperty :hasCommunicationInterface ;
+                                                                                            owl:someValuesFrom [ rdf:type owl:Restriction ;
+                                                                                                                 owl:onProperty :supportsCommunicationTechnology ;
+                                                                                                                 owl:someValuesFrom :UnderwaterWirelessAcousticCommunicationTechnology
+                                                                                                               ]
                                                                                           ]
                                                                                         ) ;
                                                                      rdf:type owl:Class
@@ -1822,6 +2007,15 @@ sosa:Platform owl:equivalentClass :Platform .
 
 ###  https://www.w3id.org/SOCNO#UnderwaterWirelessAcousticCommunicationTechnology
 :UnderwaterWirelessAcousticCommunicationTechnology rdf:type owl:Class ;
+                                                   owl:equivalentClass [ owl:intersectionOf ( :AcousticCommunicationTechnology
+                                                                                              :UnderwaterWirelessCommunicationTechnology
+                                                                                              [ rdf:type owl:Restriction ;
+                                                                                                owl:onProperty :usesChannelType ;
+                                                                                                owl:someValuesFrom :UnderwaterAcousticCommunicationChannel
+                                                                                              ]
+                                                                                            ) ;
+                                                                         rdf:type owl:Class
+                                                                       ] ;
                                                    rdfs:subClassOf :AcousticCommunicationTechnology ,
                                                                    :UnderwaterWirelessCommunicationTechnology ,
                                                                    [ rdf:type owl:Restriction ;
@@ -1836,19 +2030,25 @@ sosa:Platform owl:equivalentClass :Platform .
 
 ###  https://www.w3id.org/SOCNO#UnderwaterWirelessCommunicationChannel
 :UnderwaterWirelessCommunicationChannel rdf:type owl:Class ;
-                                        rdfs:subClassOf :UnderwaterCommunicationChannel ,
-                                                        :WirelessCommunicationChannel ,
-                                                        [ rdf:type owl:Restriction ;
-                                                          owl:onProperty :usesCommunicationMedium ;
-                                                          owl:someValuesFrom :WaterMedium
-                                                        ] ;
+                                        owl:equivalentClass [ owl:intersectionOf ( :UnderwaterCommunicationChannel
+                                                                                   :WirelessCommunicationChannel
+                                                                                   [ rdf:type owl:Restriction ;
+                                                                                     owl:onProperty :usesCommunicationMedium ;
+                                                                                     owl:someValuesFrom :WaterMedium
+                                                                                   ]
+                                                                                 ) ;
+                                                              rdf:type owl:Class
+                                                            ] ;
                                         rdfs:label "Underwater wireless communication channel"@en .
 
 
 ###  https://www.w3id.org/SOCNO#UnderwaterWirelessCommunicationTechnology
 :UnderwaterWirelessCommunicationTechnology rdf:type owl:Class ;
-                                           rdfs:subClassOf :UnderwaterCommunicationTechnology ,
-                                                           :WirelessCommunicationTechnology ;
+                                           owl:equivalentClass [ owl:intersectionOf ( :UnderwaterCommunicationTechnology
+                                                                                      :WirelessCommunicationTechnology
+                                                                                    ) ;
+                                                                 rdf:type owl:Class
+                                                               ] ;
                                            rdfs:label "Underwater wireless communication technology"@en ;
                                            skos:altLabel "UWC"@en .
 
@@ -1857,8 +2057,11 @@ sosa:Platform owl:equivalentClass :Platform .
 :UnderwaterWirelessOpticalCommunicationSystem rdf:type owl:Class ;
                                               owl:equivalentClass [ owl:intersectionOf ( :CommunicationSystem
                                                                                          [ rdf:type owl:Restriction ;
-                                                                                           owl:onProperty :usesCommunicationTechnology ;
-                                                                                           owl:someValuesFrom :UnderwaterWirelessOpticalCommunicationTechnology
+                                                                                           owl:onProperty :hasCommunicationInterface ;
+                                                                                           owl:someValuesFrom [ rdf:type owl:Restriction ;
+                                                                                                                owl:onProperty :supportsCommunicationTechnology ;
+                                                                                                                owl:someValuesFrom :UnderwaterWirelessOpticalCommunicationTechnology
+                                                                                                              ]
                                                                                          ]
                                                                                        ) ;
                                                                     rdf:type owl:Class
@@ -1870,12 +2073,15 @@ sosa:Platform owl:equivalentClass :Platform .
 
 ###  https://www.w3id.org/SOCNO#UnderwaterWirelessOpticalCommunicationTechnology
 :UnderwaterWirelessOpticalCommunicationTechnology rdf:type owl:Class ;
-                                                  rdfs:subClassOf :OpticalWirelessCommunicationTechnology ,
-                                                                  :UnderwaterWirelessCommunicationTechnology ,
-                                                                  [ rdf:type owl:Restriction ;
-                                                                    owl:onProperty :usesChannelType ;
-                                                                    owl:someValuesFrom :UnderwaterOpticalCommunicationChannel
-                                                                  ] ;
+                                                  owl:equivalentClass [ owl:intersectionOf ( :OpticalWirelessCommunicationTechnology
+                                                                                             :UnderwaterWirelessCommunicationTechnology
+                                                                                             [ rdf:type owl:Restriction ;
+                                                                                               owl:onProperty :usesChannelType ;
+                                                                                               owl:someValuesFrom :UnderwaterOpticalCommunicationChannel
+                                                                                             ]
+                                                                                           ) ;
+                                                                        rdf:type owl:Class
+                                                                      ] ;
                                                   rdfs:comment "A technology family that communicates wirelessly underwater using optical radiation."@en ;
                                                   rdfs:label "Underwater wireless optical communication technology"@en ;
                                                   skos:altLabel "UOWC"@en ,
@@ -1887,7 +2093,7 @@ sosa:Platform owl:equivalentClass :Platform .
                                  owl:equivalentClass [ owl:intersectionOf ( :UnderwaterCommunicationNetwork
                                                                             :WirelessSensorNetwork
                                                                             [ rdf:type owl:Restriction ;
-                                                                              owl:onProperty :usesCommunicationTechnology ;
+                                                                              owl:onProperty :usesNetworkTechnology ;
                                                                               owl:someValuesFrom :UnderwaterWirelessCommunicationTechnology
                                                                             ]
                                                                           ) ;
@@ -1913,14 +2119,18 @@ sosa:Platform owl:equivalentClass :Platform .
 
 ###  https://www.w3id.org/SOCNO#UnmotorizedVessel
 :UnmotorizedVessel rdf:type owl:Class ;
-                   rdfs:subClassOf :UnmotorizedVehicle ,
-                                   :Vessel ;
+                   owl:equivalentClass [ owl:intersectionOf ( :UnmotorizedVehicle
+                                                              :Vessel
+                                                            ) ;
+                                         rdf:type owl:Class
+                                       ] ;
                    rdfs:label "Unmotorized vessel"@en .
 
 
 ###  https://www.w3id.org/SOCNO#Vehicle
 :Vehicle rdf:type owl:Class ;
-         rdfs:subClassOf :Platform ;
+         rdfs:subClassOf schema:Vehicle ,
+                         :Platform ;
          rdfs:label "Vehicle"@en .
 
 
@@ -1944,11 +2154,14 @@ sosa:Platform owl:equivalentClass :Platform .
 
 ###  https://www.w3id.org/SOCNO#VisibleLightCommunicationTechnology
 :VisibleLightCommunicationTechnology rdf:type owl:Class ;
-                                     rdfs:subClassOf :OpticalWirelessCommunicationTechnology ,
-                                                     [ rdf:type owl:Restriction ;
-                                                       owl:onProperty :usesChannelType ;
-                                                       owl:someValuesFrom :VisibleLightCommunicationChannel
-                                                     ] ;
+                                     owl:equivalentClass [ owl:intersectionOf ( :OpticalWirelessCommunicationTechnology
+                                                                                [ rdf:type owl:Restriction ;
+                                                                                  owl:onProperty :usesChannelType ;
+                                                                                  owl:someValuesFrom :VisibleLightCommunicationChannel
+                                                                                ]
+                                                                              ) ;
+                                                           rdf:type owl:Class
+                                                         ] ;
                                      rdfs:label "Visible light communication technology"@en ;
                                      skos:altLabel "VLC"@en .
 
@@ -1967,11 +2180,14 @@ sosa:Platform owl:equivalentClass :Platform .
 
 ###  https://www.w3id.org/SOCNO#WiredCommunicationTechnology
 :WiredCommunicationTechnology rdf:type owl:Class ;
-                              rdfs:subClassOf :CommunicationTechnology ,
-                                              [ rdf:type owl:Restriction ;
-                                                owl:onProperty :usesChannelType ;
-                                                owl:someValuesFrom :WiredCommunicationChannel
-                                              ] ;
+                              owl:equivalentClass [ owl:intersectionOf ( :CommunicationTechnology
+                                                                         [ rdf:type owl:Restriction ;
+                                                                           owl:onProperty :usesChannelType ;
+                                                                           owl:someValuesFrom :WiredCommunicationChannel
+                                                                         ]
+                                                                       ) ;
+                                                    rdf:type owl:Class
+                                                  ] ;
                               rdfs:label "Wired communication technology"@en .
 
 
@@ -1983,7 +2199,7 @@ sosa:Platform owl:equivalentClass :Platform .
                                                                  owl:someValuesFrom :SensorNode
                                                                ]
                                                                [ rdf:type owl:Restriction ;
-                                                                 owl:onProperty :usesCommunicationTechnology ;
+                                                                 owl:onProperty :usesNetworkTechnology ;
                                                                  owl:someValuesFrom :WiredCommunicationTechnology
                                                                ]
                                                              ) ;
@@ -2001,11 +2217,14 @@ sosa:Platform owl:equivalentClass :Platform .
 
 ###  https://www.w3id.org/SOCNO#WirelessCommunicationTechnology
 :WirelessCommunicationTechnology rdf:type owl:Class ;
-                                 rdfs:subClassOf :CommunicationTechnology ,
-                                                 [ rdf:type owl:Restriction ;
-                                                   owl:onProperty :usesChannelType ;
-                                                   owl:someValuesFrom :WirelessCommunicationChannel
-                                                 ] ;
+                                 owl:equivalentClass [ owl:intersectionOf ( :CommunicationTechnology
+                                                                            [ rdf:type owl:Restriction ;
+                                                                              owl:onProperty :usesChannelType ;
+                                                                              owl:someValuesFrom :WirelessCommunicationChannel
+                                                                            ]
+                                                                          ) ;
+                                                       rdf:type owl:Class
+                                                     ] ;
                                  rdfs:label "Wireless communication technology"@en .
 
 
@@ -2017,7 +2236,7 @@ sosa:Platform owl:equivalentClass :Platform .
                                                                     owl:someValuesFrom :SensorNode
                                                                   ]
                                                                   [ rdf:type owl:Restriction ;
-                                                                    owl:onProperty :usesCommunicationTechnology ;
+                                                                    owl:onProperty :usesNetworkTechnology ;
                                                                     owl:someValuesFrom :WirelessCommunicationTechnology
                                                                   ]
                                                                 ) ;
@@ -2177,6 +2396,53 @@ sosa:Platform owl:equivalentClass :Platform .
 :UnderwaterDomain rdf:type owl:NamedIndividual ,
                            :OperatingDomain ;
                   rdfs:label "Underwater operating domain"@en .
+
+
+#################################################################
+#    General axioms
+#################################################################
+
+[ rdf:type owl:AllDisjointClasses ;
+  owl:members ( :CommunicationChannel
+                :CommunicationMedium
+                :CommunicationTechnology
+              )
+] .
+
+
+[ rdf:type owl:AllDifferent ;
+  owl:distinctMembers ( :ActuatorRole
+                        :ClusterHeadRole
+                        :CoordinatorRole
+                        :EdgeProcessingRole
+                        :GatewayRole
+                        :RelayRole
+                        :RepeaterRole
+                        :RouterRole
+                        :SensorRole
+                        :SinkRole
+                        :SourceRole
+                      )
+] .
+
+
+[ rdf:type owl:AllDifferent ;
+  owl:distinctMembers ( :AerialDomain
+                        :LandDomain
+                        :SeafloorDomain
+                        :SurfaceDomain
+                        :UnderwaterDomain
+                      )
+] .
+
+
+[ rdf:type owl:AllDifferent ;
+  owl:distinctMembers ( :AutomatedControlMode
+                        :AutonomousControlMode
+                        :ManualControlMode
+                        :RemoteOperationMode
+                      )
+] .
 
 
 ###  Generated by the OWL API (version 4.5.29.2024-05-13T12:11:03Z) https://github.com/owlcs/owlapi

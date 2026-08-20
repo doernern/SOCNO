@@ -133,14 +133,6 @@
     
 
 
-    <!-- http://www.w3.org/ns/ssn/hasSubSystem -->
-
-    <rdf:Description rdf:about="http://www.w3.org/ns/ssn/hasSubSystem">
-        <owl:equivalentProperty rdf:resource="https://www.w3id.org/SOCNO#hasSubsystem"/>
-    </rdf:Description>
-    
-
-
     <!-- https://www.w3id.org/SOCNO#aggregatesDataFrom -->
 
     <owl:ObjectProperty rdf:about="https://www.w3id.org/SOCNO#aggregatesDataFrom">
@@ -189,7 +181,6 @@
     <!-- https://www.w3id.org/SOCNO#communicatesWith -->
 
     <owl:ObjectProperty rdf:about="https://www.w3id.org/SOCNO#communicatesWith">
-        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#SymmetricProperty"/>
         <rdfs:domain rdf:resource="https://www.w3id.org/SOCNO#NetworkNode"/>
         <rdfs:range rdf:resource="https://www.w3id.org/SOCNO#NetworkNode"/>
         <rdfs:comment xml:lang="en">Relates two network nodes that directly or logically exchange information.</rdfs:comment>
@@ -256,26 +247,11 @@
     <!-- https://www.w3id.org/SOCNO#hasCommunicationInterface -->
 
     <owl:ObjectProperty rdf:about="https://www.w3id.org/SOCNO#hasCommunicationInterface">
-        <rdfs:subPropertyOf rdf:resource="http://www.w3.org/ns/sosa/hosts"/>
-        <rdfs:subPropertyOf rdf:resource="https://www.w3id.org/SOCNO#hasCommunicationSystem"/>
-        <owl:inverseOf rdf:resource="https://www.w3id.org/SOCNO#isCommunicationInterfaceOf"/>
-        <rdfs:domain rdf:resource="https://www.w3id.org/SOCNO#Platform"/>
-        <rdfs:range rdf:resource="https://www.w3id.org/SOCNO#CommunicationInterface"/>
-        <rdfs:comment xml:lang="en">Relates an individual platform to a communication interface that it hosts.</rdfs:comment>
-        <rdfs:label xml:lang="en">has communication interface</rdfs:label>
-    </owl:ObjectProperty>
-    
-
-
-    <!-- https://www.w3id.org/SOCNO#hasCommunicationSubsystem -->
-
-    <owl:ObjectProperty rdf:about="https://www.w3id.org/SOCNO#hasCommunicationSubsystem">
         <rdfs:subPropertyOf rdf:resource="http://www.w3.org/ns/ssn/hasSubSystem"/>
-        <owl:inverseOf rdf:resource="https://www.w3id.org/SOCNO#isCommunicationSubsystemOf"/>
+        <owl:inverseOf rdf:resource="https://www.w3id.org/SOCNO#isCommunicationInterfaceOf"/>
         <rdfs:domain rdf:resource="https://www.w3id.org/SOCNO#CommunicationSystem"/>
         <rdfs:range rdf:resource="https://www.w3id.org/SOCNO#CommunicationInterface"/>
-        <rdfs:comment xml:lang="en">Relates a communication system to a communication interface or subsystem that it contains.</rdfs:comment>
-        <rdfs:label xml:lang="en">has communication subsystem</rdfs:label>
+        <rdfs:label xml:lang="en">has communication interface</rdfs:label>
     </owl:ObjectProperty>
     
 
@@ -317,6 +293,16 @@
     
 
 
+    <!-- https://www.w3id.org/SOCNO#hasLink -->
+
+    <owl:ObjectProperty rdf:about="https://www.w3id.org/SOCNO#hasLink">
+        <owl:inverseOf rdf:resource="https://www.w3id.org/SOCNO#isLinkOfNetwork"/>
+        <rdfs:domain rdf:resource="https://www.w3id.org/SOCNO#CommunicationNetwork"/>
+        <rdfs:range rdf:resource="https://www.w3id.org/SOCNO#CommunicationLink"/>
+    </owl:ObjectProperty>
+    
+
+
     <!-- https://www.w3id.org/SOCNO#hasMember -->
 
     <owl:ObjectProperty rdf:about="https://www.w3id.org/SOCNO#hasMember">
@@ -328,15 +314,23 @@
     
 
 
+    <!-- https://www.w3id.org/SOCNO#hasNetwork -->
+
+    <owl:ObjectProperty rdf:about="https://www.w3id.org/SOCNO#hasNetwork">
+        <rdfs:domain rdf:resource="https://www.w3id.org/SOCNO#CommunicationEcosystem"/>
+        <rdfs:range rdf:resource="https://www.w3id.org/SOCNO#CommunicationNetwork"/>
+        <rdfs:label xml:lang="en">has network</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
     <!-- https://www.w3id.org/SOCNO#hasNetworkNode -->
 
     <owl:ObjectProperty rdf:about="https://www.w3id.org/SOCNO#hasNetworkNode">
-        <rdfs:subPropertyOf rdf:resource="http://www.w3.org/ns/sosa/hosts"/>
-        <rdfs:subPropertyOf rdf:resource="https://www.w3id.org/SOCNO#hasCommunicationSystem"/>
         <owl:inverseOf rdf:resource="https://www.w3id.org/SOCNO#isNetworkNodeOfPlatform"/>
         <rdfs:domain rdf:resource="https://www.w3id.org/SOCNO#Platform"/>
         <rdfs:range rdf:resource="https://www.w3id.org/SOCNO#NetworkNode"/>
-        <rdfs:comment xml:lang="en">Relates an individual platform to a logical network node hosted by that platform.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Relates a physical platform to a logical network node associated with that platform.</rdfs:comment>
         <rdfs:label xml:lang="en">has network node</rdfs:label>
     </owl:ObjectProperty>
     
@@ -369,13 +363,13 @@
     
 
 
-    <!-- https://www.w3id.org/SOCNO#hasReceivingSystem -->
+    <!-- https://www.w3id.org/SOCNO#hasReceivingInterface -->
 
-    <owl:ObjectProperty rdf:about="https://www.w3id.org/SOCNO#hasReceivingSystem">
+    <owl:ObjectProperty rdf:about="https://www.w3id.org/SOCNO#hasReceivingInterface">
         <rdfs:domain rdf:resource="https://www.w3id.org/SOCNO#CommunicationLink"/>
-        <rdfs:range rdf:resource="https://www.w3id.org/SOCNO#CommunicationSystem"/>
-        <rdfs:comment xml:lang="en">Relates a communication link to a communication system acting as a receiver for that link.</rdfs:comment>
-        <rdfs:label xml:lang="en">has receiving system</rdfs:label>
+        <rdfs:range rdf:resource="https://www.w3id.org/SOCNO#CommunicationInterface"/>
+        <rdfs:comment xml:lang="en">Relates a communication link to a communication interface acting as a receiver for that link.</rdfs:comment>
+        <rdfs:label xml:lang="en">has receiving interface</rdfs:label>
     </owl:ObjectProperty>
     
 
@@ -391,9 +385,10 @@
     
 
 
-    <!-- https://www.w3id.org/SOCNO#hasSubsystem -->
+    <!-- https://www.w3id.org/SOCNO#hasSubSystem -->
 
-    <owl:ObjectProperty rdf:about="https://www.w3id.org/SOCNO#hasSubsystem">
+    <owl:ObjectProperty rdf:about="https://www.w3id.org/SOCNO#hasSubSystem">
+        <rdfs:subPropertyOf rdf:resource="http://www.w3.org/ns/ssn/hasSubSystem"/>
         <owl:inverseOf rdf:resource="https://www.w3id.org/SOCNO#isSubsystemOf"/>
         <rdfs:domain rdf:resource="http://www.w3.org/ns/ssn/System"/>
         <rdfs:range rdf:resource="http://www.w3.org/ns/ssn/System"/>
@@ -402,13 +397,13 @@
     
 
 
-    <!-- https://www.w3id.org/SOCNO#hasTransmittingSystem -->
+    <!-- https://www.w3id.org/SOCNO#hasTransmittingInterface -->
 
-    <owl:ObjectProperty rdf:about="https://www.w3id.org/SOCNO#hasTransmittingSystem">
+    <owl:ObjectProperty rdf:about="https://www.w3id.org/SOCNO#hasTransmittingInterface">
         <rdfs:domain rdf:resource="https://www.w3id.org/SOCNO#CommunicationLink"/>
-        <rdfs:range rdf:resource="https://www.w3id.org/SOCNO#CommunicationSystem"/>
-        <rdfs:comment xml:lang="en">Relates a communication link to a communication system acting as a transmitter for that link.</rdfs:comment>
-        <rdfs:label xml:lang="en">has transmitting system</rdfs:label>
+        <rdfs:range rdf:resource="https://www.w3id.org/SOCNO#CommunicationInterface"/>
+        <rdfs:comment xml:lang="en">Relates a communication link to a communication interface acting as a transmitter for that link.</rdfs:comment>
+        <rdfs:label xml:lang="en">has transmitting interface</rdfs:label>
     </owl:ObjectProperty>
     
 
@@ -416,23 +411,9 @@
     <!-- https://www.w3id.org/SOCNO#isCommunicationInterfaceOf -->
 
     <owl:ObjectProperty rdf:about="https://www.w3id.org/SOCNO#isCommunicationInterfaceOf">
-        <rdfs:subPropertyOf rdf:resource="http://www.w3.org/ns/sosa/isHostedBy"/>
-        <rdfs:subPropertyOf rdf:resource="https://www.w3id.org/SOCNO#isCommunicationSystemOf"/>
-        <rdfs:domain rdf:resource="https://www.w3id.org/SOCNO#CommunicationInterface"/>
-        <rdfs:range rdf:resource="https://www.w3id.org/SOCNO#Platform"/>
-        <rdfs:comment xml:lang="en">Relates a communication interface to the individual platform that hosts it.</rdfs:comment>
-        <rdfs:label xml:lang="en">is communication interface of</rdfs:label>
-    </owl:ObjectProperty>
-    
-
-
-    <!-- https://www.w3id.org/SOCNO#isCommunicationSubsystemOf -->
-
-    <owl:ObjectProperty rdf:about="https://www.w3id.org/SOCNO#isCommunicationSubsystemOf">
         <rdfs:domain rdf:resource="https://www.w3id.org/SOCNO#CommunicationInterface"/>
         <rdfs:range rdf:resource="https://www.w3id.org/SOCNO#CommunicationSystem"/>
-        <rdfs:comment xml:lang="en">Relates a communication interface to the communication system of which it is a subsystem.</rdfs:comment>
-        <rdfs:label xml:lang="en">is communication subsystem of</rdfs:label>
+        <rdfs:label xml:lang="en">is communication interface of</rdfs:label>
     </owl:ObjectProperty>
     
 
@@ -471,6 +452,15 @@
     
 
 
+    <!-- https://www.w3id.org/SOCNO#isLinkOfNetwork -->
+
+    <owl:ObjectProperty rdf:about="https://www.w3id.org/SOCNO#isLinkOfNetwork">
+        <rdfs:domain rdf:resource="https://www.w3id.org/SOCNO#CommunicationLink"/>
+        <rdfs:range rdf:resource="https://www.w3id.org/SOCNO#CommunicationNetwork"/>
+    </owl:ObjectProperty>
+    
+
+
     <!-- https://www.w3id.org/SOCNO#isMemberOf -->
 
     <owl:ObjectProperty rdf:about="https://www.w3id.org/SOCNO#isMemberOf">
@@ -484,11 +474,9 @@
     <!-- https://www.w3id.org/SOCNO#isNetworkNodeOfPlatform -->
 
     <owl:ObjectProperty rdf:about="https://www.w3id.org/SOCNO#isNetworkNodeOfPlatform">
-        <rdfs:subPropertyOf rdf:resource="http://www.w3.org/ns/sosa/isHostedBy"/>
-        <rdfs:subPropertyOf rdf:resource="https://www.w3id.org/SOCNO#isCommunicationSystemOf"/>
         <rdfs:domain rdf:resource="https://www.w3id.org/SOCNO#NetworkNode"/>
         <rdfs:range rdf:resource="https://www.w3id.org/SOCNO#Platform"/>
-        <rdfs:comment xml:lang="en">Relates a logical network node to the physical platform that hosts it.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Relates a logical network node to the physical platform with which it is associated.</rdfs:comment>
         <rdfs:label xml:lang="en">is network node of platform</rdfs:label>
     </owl:ObjectProperty>
     
@@ -590,6 +578,16 @@
     
 
 
+    <!-- https://www.w3id.org/SOCNO#supportsCommunicationDomain -->
+
+    <owl:ObjectProperty rdf:about="https://www.w3id.org/SOCNO#supportsCommunicationDomain">
+        <rdfs:domain rdf:resource="https://www.w3id.org/SOCNO#CommunicationChannel"/>
+        <rdfs:range rdf:resource="https://www.w3id.org/SOCNO#OperatingDomain"/>
+        <rdfs:label xml:lang="en">supports communication domain</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
     <!-- https://www.w3id.org/SOCNO#supportsCommunicationTechnology -->
 
     <owl:ObjectProperty rdf:about="https://www.w3id.org/SOCNO#supportsCommunicationTechnology">
@@ -665,12 +663,23 @@
     
 
 
+    <!-- https://www.w3id.org/SOCNO#usesCommunicationSystem -->
+
+    <owl:ObjectProperty rdf:about="https://www.w3id.org/SOCNO#usesCommunicationSystem">
+        <rdfs:domain rdf:resource="https://www.w3id.org/SOCNO#NetworkNode"/>
+        <rdfs:range rdf:resource="https://www.w3id.org/SOCNO#CommunicationSystem"/>
+        <rdfs:comment xml:lang="en">Relates a logical network node to a communication system that enables its communication.</rdfs:comment>
+        <rdfs:label xml:lang="en">uses communication system</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
     <!-- https://www.w3id.org/SOCNO#usesCommunicationTechnology -->
 
     <owl:ObjectProperty rdf:about="https://www.w3id.org/SOCNO#usesCommunicationTechnology">
-        <rdfs:domain rdf:resource="https://www.w3id.org/SOCNO#CommunicationEntity"/>
+        <rdfs:domain rdf:resource="https://www.w3id.org/SOCNO#CommunicationLink"/>
         <rdfs:range rdf:resource="https://www.w3id.org/SOCNO#CommunicationTechnology"/>
-        <rdfs:comment xml:lang="en">Relates a communication entity to a technology that it uses or realizes.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Relates a communication link to the communication technology used for information transfer.</rdfs:comment>
         <rdfs:label xml:lang="en">uses communication technology</rdfs:label>
     </owl:ObjectProperty>
     
@@ -682,6 +691,21 @@
         <rdfs:domain rdf:resource="https://www.w3id.org/SOCNO#VehicleOperation"/>
         <rdfs:range rdf:resource="https://www.w3id.org/SOCNO#ControlMode"/>
         <rdfs:label xml:lang="en">uses control mode</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://www.w3id.org/SOCNO#usesNetworkTechnology -->
+
+    <owl:ObjectProperty rdf:about="https://www.w3id.org/SOCNO#usesNetworkTechnology">
+        <rdfs:domain rdf:resource="https://www.w3id.org/SOCNO#CommunicationNetwork"/>
+        <rdfs:range rdf:resource="https://www.w3id.org/SOCNO#CommunicationTechnology"/>
+        <owl:propertyChainAxiom rdf:parseType="Collection">
+            <rdf:Description rdf:about="https://www.w3id.org/SOCNO#hasLink"/>
+            <rdf:Description rdf:about="https://www.w3id.org/SOCNO#usesCommunicationTechnology"/>
+        </owl:propertyChainAxiom>
+        <rdfs:comment xml:lang="en">Relates a communication network to a communication technology used by at least one of its communication links.</rdfs:comment>
+        <rdfs:label xml:lang="en">uses network technology</rdfs:label>
     </owl:ObjectProperty>
     
 
@@ -699,17 +723,7 @@
 
     <!-- http://schema.org/Vehicle -->
 
-    <owl:Class rdf:about="http://schema.org/Vehicle">
-        <owl:equivalentClass rdf:resource="https://www.w3id.org/SOCNO#Vehicle"/>
-    </owl:Class>
-    
-
-
-    <!-- http://www.w3.org/ns/sosa/Platform -->
-
-    <rdf:Description rdf:about="http://www.w3.org/ns/sosa/Platform">
-        <owl:equivalentClass rdf:resource="https://www.w3id.org/SOCNO#Platform"/>
-    </rdf:Description>
+    <owl:Class rdf:about="http://schema.org/Vehicle"/>
     
 
 
@@ -765,13 +779,17 @@
     <!-- https://www.w3id.org/SOCNO#AcousticCommunicationTechnology -->
 
     <owl:Class rdf:about="https://www.w3id.org/SOCNO#AcousticCommunicationTechnology">
-        <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#WirelessCommunicationTechnology"/>
-        <rdfs:subClassOf>
-            <owl:Restriction>
-                <owl:onProperty rdf:resource="https://www.w3id.org/SOCNO#usesChannelType"/>
-                <owl:someValuesFrom rdf:resource="https://www.w3id.org/SOCNO#AcousticCommunicationChannel"/>
-            </owl:Restriction>
-        </rdfs:subClassOf>
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="https://www.w3id.org/SOCNO#WirelessCommunicationTechnology"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="https://www.w3id.org/SOCNO#usesChannelType"/>
+                        <owl:someValuesFrom rdf:resource="https://www.w3id.org/SOCNO#AcousticCommunicationChannel"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
         <rdfs:label xml:lang="en">Acoustic communication technology</rdfs:label>
     </owl:Class>
     
@@ -785,17 +803,13 @@
                 <owl:intersectionOf rdf:parseType="Collection">
                     <rdf:Description rdf:about="https://www.w3id.org/SOCNO#NetworkNode"/>
                     <owl:Restriction>
-                        <owl:onProperty rdf:resource="http://www.w3.org/ns/ssn/hasSubSystem"/>
-                        <owl:someValuesFrom rdf:resource="http://www.w3.org/ns/sosa/Actuator"/>
-                    </owl:Restriction>
-                    <owl:Restriction>
                         <owl:onProperty rdf:resource="https://www.w3id.org/SOCNO#hasNetworkRole"/>
                         <owl:hasValue rdf:resource="https://www.w3id.org/SOCNO#ActuatorRole"/>
                     </owl:Restriction>
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:comment xml:lang="en">A network node that contains at least one SOSA actuator and performs the actuator network role.</rdfs:comment>
+        <rdfs:comment xml:lang="en">A network node that performs the actuator network role.</rdfs:comment>
         <rdfs:label xml:lang="en">Actuator node</rdfs:label>
     </owl:Class>
     
@@ -880,20 +894,22 @@
     <!-- https://www.w3id.org/SOCNO#BionicSwarm -->
 
     <owl:Class rdf:about="https://www.w3id.org/SOCNO#BionicSwarm">
-        <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#Swarm"/>
-        <rdfs:subClassOf>
-            <owl:Restriction>
-                <owl:onProperty rdf:resource="https://www.w3id.org/SOCNO#hasMember"/>
-                <owl:allValuesFrom rdf:resource="https://www.w3id.org/SOCNO#BionicPlatform"/>
-            </owl:Restriction>
-        </rdfs:subClassOf>
-        <rdfs:subClassOf>
-            <owl:Restriction>
-                <owl:onProperty rdf:resource="https://www.w3id.org/SOCNO#hasMember"/>
-                <owl:minQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">2</owl:minQualifiedCardinality>
-                <owl:onClass rdf:resource="https://www.w3id.org/SOCNO#BionicPlatform"/>
-            </owl:Restriction>
-        </rdfs:subClassOf>
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="https://www.w3id.org/SOCNO#Swarm"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="https://www.w3id.org/SOCNO#hasMember"/>
+                        <owl:allValuesFrom rdf:resource="https://www.w3id.org/SOCNO#BionicPlatform"/>
+                    </owl:Restriction>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="https://www.w3id.org/SOCNO#hasMember"/>
+                        <owl:minQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">2</owl:minQualifiedCardinality>
+                        <owl:onClass rdf:resource="https://www.w3id.org/SOCNO#BionicPlatform"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
         <rdfs:label xml:lang="en">Bionic platform swarm</rdfs:label>
     </owl:Class>
     
@@ -958,8 +974,19 @@
     <!-- https://www.w3id.org/SOCNO#CommunicationChannel -->
 
     <owl:Class rdf:about="https://www.w3id.org/SOCNO#CommunicationChannel">
+        <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#CommunicationEntity"/>
         <rdfs:comment xml:lang="en">A physical or logical transmission channel used by communication entities. Channel types are refined in the communication-technologies module.</rdfs:comment>
         <rdfs:label xml:lang="en">Communication channel</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- https://www.w3id.org/SOCNO#CommunicationEcosystem -->
+
+    <owl:Class rdf:about="https://www.w3id.org/SOCNO#CommunicationEcosystem">
+        <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#CommunicationEntity"/>
+        <rdfs:comment xml:lang="en">An ecosystem comprising communication networks, platforms, systems, and related communication infrastructure.</rdfs:comment>
+        <rdfs:label xml:lang="en">Communication ecosystem</rdfs:label>
     </owl:Class>
     
 
@@ -967,7 +994,7 @@
     <!-- https://www.w3id.org/SOCNO#CommunicationEntity -->
 
     <owl:Class rdf:about="https://www.w3id.org/SOCNO#CommunicationEntity">
-        <rdfs:comment xml:lang="en">An entity that participates in, realizes, or organizes communication, such as a communication system, network, or link.</rdfs:comment>
+        <rdfs:comment xml:lang="en">An entity or conceptual element involved in the realization, organization, or characterization of communication, including communication systems, networks, links, channels, technologies, media, and communication ecosystems.</rdfs:comment>
         <rdfs:label xml:lang="en">Communication entity</rdfs:label>
     </owl:Class>
     
@@ -976,7 +1003,8 @@
     <!-- https://www.w3id.org/SOCNO#CommunicationInterface -->
 
     <owl:Class rdf:about="https://www.w3id.org/SOCNO#CommunicationInterface">
-        <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#CommunicationSystem"/>
+        <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/ssn/System"/>
+        <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#CommunicationEntity"/>
         <rdfs:comment xml:lang="en">A communication system component that provides access to one or more communication technologies.</rdfs:comment>
         <rdfs:label xml:lang="en">Communication interface</rdfs:label>
     </owl:Class>
@@ -987,7 +1015,7 @@
 
     <owl:Class rdf:about="https://www.w3id.org/SOCNO#CommunicationLink">
         <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#CommunicationEntity"/>
-        <rdfs:comment xml:lang="en">A communication entity representing information transfer between transmitting and receiving communication systems using one or more technologies and channels.</rdfs:comment>
+        <rdfs:comment xml:lang="en">A communication entity representing information transfer between transmitting and receiving communication interfaces using one or more communication technologies and channels.</rdfs:comment>
         <rdfs:label xml:lang="en">Communication link</rdfs:label>
     </owl:Class>
     
@@ -996,6 +1024,7 @@
     <!-- https://www.w3id.org/SOCNO#CommunicationMedium -->
 
     <owl:Class rdf:about="https://www.w3id.org/SOCNO#CommunicationMedium">
+        <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#CommunicationEntity"/>
         <rdfs:comment xml:lang="en">A material or environmental medium through which a communication signal propagates.</rdfs:comment>
         <rdfs:label xml:lang="en">Communication medium</rdfs:label>
     </owl:Class>
@@ -1033,6 +1062,7 @@
     <!-- https://www.w3id.org/SOCNO#CommunicationTechnology -->
 
     <owl:Class rdf:about="https://www.w3id.org/SOCNO#CommunicationTechnology">
+        <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#CommunicationEntity"/>
         <rdfs:comment xml:lang="en">A technical method or technology family used to realize communication.</rdfs:comment>
         <rdfs:label xml:lang="en">Communication technology</rdfs:label>
     </owl:Class>
@@ -1050,8 +1080,14 @@
     <!-- https://www.w3id.org/SOCNO#ControlStation -->
 
     <owl:Class rdf:about="https://www.w3id.org/SOCNO#ControlStation">
-        <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#Controller"/>
-        <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#Station"/>
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="https://www.w3id.org/SOCNO#Controller"/>
+                    <rdf:Description rdf:about="https://www.w3id.org/SOCNO#Station"/>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
         <rdfs:label xml:lang="en">Control station</rdfs:label>
     </owl:Class>
     
@@ -1097,13 +1133,17 @@
     <!-- https://www.w3id.org/SOCNO#CopperCableCommunicationChannel -->
 
     <owl:Class rdf:about="https://www.w3id.org/SOCNO#CopperCableCommunicationChannel">
-        <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#WiredCommunicationChannel"/>
-        <rdfs:subClassOf>
-            <owl:Restriction>
-                <owl:onProperty rdf:resource="https://www.w3id.org/SOCNO#usesCommunicationMedium"/>
-                <owl:someValuesFrom rdf:resource="https://www.w3id.org/SOCNO#CopperConductorMedium"/>
-            </owl:Restriction>
-        </rdfs:subClassOf>
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="https://www.w3id.org/SOCNO#WiredCommunicationChannel"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="https://www.w3id.org/SOCNO#usesCommunicationMedium"/>
+                        <owl:someValuesFrom rdf:resource="https://www.w3id.org/SOCNO#CopperConductorMedium"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
         <rdfs:label xml:lang="en">Copper cable communication channel</rdfs:label>
     </owl:Class>
     
@@ -1112,13 +1152,17 @@
     <!-- https://www.w3id.org/SOCNO#CopperCableCommunicationTechnology -->
 
     <owl:Class rdf:about="https://www.w3id.org/SOCNO#CopperCableCommunicationTechnology">
-        <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#WiredCommunicationTechnology"/>
-        <rdfs:subClassOf>
-            <owl:Restriction>
-                <owl:onProperty rdf:resource="https://www.w3id.org/SOCNO#usesChannelType"/>
-                <owl:someValuesFrom rdf:resource="https://www.w3id.org/SOCNO#CopperCableCommunicationChannel"/>
-            </owl:Restriction>
-        </rdfs:subClassOf>
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="https://www.w3id.org/SOCNO#WiredCommunicationTechnology"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="https://www.w3id.org/SOCNO#usesChannelType"/>
+                        <owl:someValuesFrom rdf:resource="https://www.w3id.org/SOCNO#CopperCableCommunicationChannel"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
         <rdfs:label xml:lang="en">Copper cable communication technology</rdfs:label>
     </owl:Class>
     
@@ -1164,13 +1208,17 @@
     <!-- https://www.w3id.org/SOCNO#FiberOpticCommunicationTechnology -->
 
     <owl:Class rdf:about="https://www.w3id.org/SOCNO#FiberOpticCommunicationTechnology">
-        <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#WiredCommunicationTechnology"/>
-        <rdfs:subClassOf>
-            <owl:Restriction>
-                <owl:onProperty rdf:resource="https://www.w3id.org/SOCNO#usesChannelType"/>
-                <owl:someValuesFrom rdf:resource="https://www.w3id.org/SOCNO#OpticalFiberCommunicationChannel"/>
-            </owl:Restriction>
-        </rdfs:subClassOf>
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="https://www.w3id.org/SOCNO#WiredCommunicationTechnology"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="https://www.w3id.org/SOCNO#usesChannelType"/>
+                        <owl:someValuesFrom rdf:resource="https://www.w3id.org/SOCNO#OpticalFiberCommunicationChannel"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
         <rdfs:label xml:lang="en">Fiber-optic communication technology</rdfs:label>
     </owl:Class>
     
@@ -1236,8 +1284,14 @@
     <!-- https://www.w3id.org/SOCNO#HOV -->
 
     <owl:Class rdf:about="https://www.w3id.org/SOCNO#HOV">
-        <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#MannedVehicle"/>
-        <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#UnderwaterVehicle"/>
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="https://www.w3id.org/SOCNO#MannedVehicle"/>
+                    <rdf:Description rdf:about="https://www.w3id.org/SOCNO#UnderwaterVehicle"/>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
         <rdfs:label xml:lang="en">Human-occupied vehicle</rdfs:label>
         <skos:altLabel xml:lang="en">HOV</skos:altLabel>
     </owl:Class>
@@ -1281,7 +1335,7 @@
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:comment xml:lang="en">An underwater communication system that uses at least two communication technologies, for example acoustic and optical communication.</rdfs:comment>
+        <rdfs:comment xml:lang="en">An underwater communication system capable of supporting multiple communication technologies through one or more communication interfaces.</rdfs:comment>
         <rdfs:label xml:lang="en">Hybrid underwater communication system</rdfs:label>
     </owl:Class>
     
@@ -1290,16 +1344,36 @@
     <!-- https://www.w3id.org/SOCNO#HybridUnderwaterCommunicationTechnology -->
 
     <owl:Class rdf:about="https://www.w3id.org/SOCNO#HybridUnderwaterCommunicationTechnology">
-        <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#UnderwaterCommunicationTechnology"/>
-        <rdfs:subClassOf>
-            <owl:Restriction>
-                <owl:onProperty rdf:resource="https://www.w3id.org/SOCNO#usesChannelType"/>
-                <owl:minQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">2</owl:minQualifiedCardinality>
-                <owl:onClass rdf:resource="https://www.w3id.org/SOCNO#CommunicationChannel"/>
-            </owl:Restriction>
-        </rdfs:subClassOf>
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="https://www.w3id.org/SOCNO#UnderwaterCommunicationTechnology"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="https://www.w3id.org/SOCNO#usesChannelType"/>
+                        <owl:minQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">2</owl:minQualifiedCardinality>
+                        <owl:onClass rdf:resource="https://www.w3id.org/SOCNO#CommunicationChannel"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
         <rdfs:comment xml:lang="en">An underwater communication technology configuration that combines at least two channel types or communication modalities.</rdfs:comment>
         <rdfs:label xml:lang="en">Hybrid underwater communication technology</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- https://www.w3id.org/SOCNO#HybridUnderwaterSensorNetwork -->
+
+    <owl:Class rdf:about="https://www.w3id.org/SOCNO#HybridUnderwaterSensorNetwork">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="https://www.w3id.org/SOCNO#UnderwaterWiredSensorNetwork"/>
+                    <rdf:Description rdf:about="https://www.w3id.org/SOCNO#UnderwaterWirelessSensorNetwork"/>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:label xml:lang="en">Hybrid underwater sensor network</rdfs:label>
     </owl:Class>
     
 
@@ -1326,13 +1400,17 @@
     <!-- https://www.w3id.org/SOCNO#InfraredCommunicationTechnology -->
 
     <owl:Class rdf:about="https://www.w3id.org/SOCNO#InfraredCommunicationTechnology">
-        <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#OpticalWirelessCommunicationTechnology"/>
-        <rdfs:subClassOf>
-            <owl:Restriction>
-                <owl:onProperty rdf:resource="https://www.w3id.org/SOCNO#usesChannelType"/>
-                <owl:someValuesFrom rdf:resource="https://www.w3id.org/SOCNO#InfraredCommunicationChannel"/>
-            </owl:Restriction>
-        </rdfs:subClassOf>
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="https://www.w3id.org/SOCNO#OpticalWirelessCommunicationTechnology"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="https://www.w3id.org/SOCNO#usesChannelType"/>
+                        <owl:someValuesFrom rdf:resource="https://www.w3id.org/SOCNO#InfraredCommunicationChannel"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
         <rdfs:label xml:lang="en">Infrared communication technology</rdfs:label>
         <skos:altLabel xml:lang="en">IR communication</skos:altLabel>
     </owl:Class>
@@ -1342,34 +1420,17 @@
     <!-- https://www.w3id.org/SOCNO#InternetOfUnderwaterThings -->
 
     <owl:Class rdf:about="https://www.w3id.org/SOCNO#InternetOfUnderwaterThings">
-        <owl:equivalentClass>
-            <owl:Class>
-                <owl:intersectionOf rdf:parseType="Collection">
-                    <rdf:Description rdf:about="https://www.w3id.org/SOCNO#SmartOceanCommunicationNetwork"/>
-                    <rdf:Description rdf:about="https://www.w3id.org/SOCNO#UnderwaterCommunicationNetwork"/>
-                    <owl:Restriction>
-                        <owl:onProperty rdf:resource="https://www.w3id.org/SOCNO#hasNode"/>
-                        <owl:someValuesFrom rdf:resource="https://www.w3id.org/SOCNO#GatewayNode"/>
-                    </owl:Restriction>
-                    <owl:Restriction>
-                        <owl:onProperty rdf:resource="https://www.w3id.org/SOCNO#hasNode"/>
-                        <owl:someValuesFrom rdf:resource="https://www.w3id.org/SOCNO#SensorNode"/>
-                    </owl:Restriction>
-                    <owl:Restriction>
-                        <owl:onProperty rdf:resource="https://www.w3id.org/SOCNO#usesCommunicationTechnology"/>
-                        <owl:someValuesFrom rdf:resource="https://www.w3id.org/SOCNO#UnderwaterCommunicationTechnology"/>
-                    </owl:Restriction>
-                    <owl:Restriction>
-                        <owl:onProperty rdf:resource="https://www.w3id.org/SOCNO#hasNode"/>
-                        <owl:minQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">2</owl:minQualifiedCardinality>
-                        <owl:onClass rdf:resource="https://www.w3id.org/SOCNO#NetworkNode"/>
-                    </owl:Restriction>
-                </owl:intersectionOf>
-            </owl:Class>
-        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#CommunicationEcosystem"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://www.w3id.org/SOCNO#hasNetwork"/>
+                <owl:someValuesFrom rdf:resource="https://www.w3id.org/SOCNO#UnderwaterCommunicationNetwork"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
         <rdfs:comment xml:lang="en">A heterogeneous smart-ocean communication ecosystem that connects underwater things, sensing or actuation nodes, vehicles, and gateways through underwater communication technologies and external network infrastructure.</rdfs:comment>
         <rdfs:label xml:lang="en">Internet of Underwater Things</rdfs:label>
         <skos:altLabel xml:lang="en">IoUT</skos:altLabel>
+        <skos:altLabel xml:lang="en">Subsea Internet of Things</skos:altLabel>
         <skos:altLabel xml:lang="en">UIoT</skos:altLabel>
         <skos:altLabel xml:lang="en">Underwater Internet of Things</skos:altLabel>
     </owl:Class>
@@ -1389,13 +1450,17 @@
     <!-- https://www.w3id.org/SOCNO#LandBasedStation -->
 
     <owl:Class rdf:about="https://www.w3id.org/SOCNO#LandBasedStation">
-        <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#Station"/>
-        <rdfs:subClassOf>
-            <owl:Restriction>
-                <owl:onProperty rdf:resource="https://www.w3id.org/SOCNO#supportsOperatingDomain"/>
-                <owl:hasValue rdf:resource="https://www.w3id.org/SOCNO#LandDomain"/>
-            </owl:Restriction>
-        </rdfs:subClassOf>
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="https://www.w3id.org/SOCNO#Station"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="https://www.w3id.org/SOCNO#supportsOperatingDomain"/>
+                        <owl:hasValue rdf:resource="https://www.w3id.org/SOCNO#LandDomain"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
         <rdfs:label xml:lang="en">Land-based station</rdfs:label>
     </owl:Class>
     
@@ -1414,13 +1479,17 @@
     <!-- https://www.w3id.org/SOCNO#MagneticInductionCommunicationTechnology -->
 
     <owl:Class rdf:about="https://www.w3id.org/SOCNO#MagneticInductionCommunicationTechnology">
-        <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#WirelessCommunicationTechnology"/>
-        <rdfs:subClassOf>
-            <owl:Restriction>
-                <owl:onProperty rdf:resource="https://www.w3id.org/SOCNO#usesChannelType"/>
-                <owl:someValuesFrom rdf:resource="https://www.w3id.org/SOCNO#MagneticInductionCommunicationChannel"/>
-            </owl:Restriction>
-        </rdfs:subClassOf>
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="https://www.w3id.org/SOCNO#WirelessCommunicationTechnology"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="https://www.w3id.org/SOCNO#usesChannelType"/>
+                        <owl:someValuesFrom rdf:resource="https://www.w3id.org/SOCNO#MagneticInductionCommunicationChannel"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
         <rdfs:label xml:lang="en">Magnetic induction communication technology</rdfs:label>
         <skos:altLabel xml:lang="en">MI communication</skos:altLabel>
     </owl:Class>
@@ -1457,8 +1526,14 @@
     <!-- https://www.w3id.org/SOCNO#MotorizedVessel -->
 
     <owl:Class rdf:about="https://www.w3id.org/SOCNO#MotorizedVessel">
-        <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#MotorizedVehicle"/>
-        <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#Vessel"/>
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="https://www.w3id.org/SOCNO#MotorizedVehicle"/>
+                    <rdf:Description rdf:about="https://www.w3id.org/SOCNO#Vessel"/>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
         <rdfs:label xml:lang="en">Motorized vessel</rdfs:label>
     </owl:Class>
     
@@ -1467,19 +1542,8 @@
     <!-- https://www.w3id.org/SOCNO#MultiTechnologyCommunicationSystem -->
 
     <owl:Class rdf:about="https://www.w3id.org/SOCNO#MultiTechnologyCommunicationSystem">
-        <owl:equivalentClass>
-            <owl:Class>
-                <owl:intersectionOf rdf:parseType="Collection">
-                    <rdf:Description rdf:about="https://www.w3id.org/SOCNO#CommunicationSystem"/>
-                    <owl:Restriction>
-                        <owl:onProperty rdf:resource="https://www.w3id.org/SOCNO#usesCommunicationTechnology"/>
-                        <owl:minQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">2</owl:minQualifiedCardinality>
-                        <owl:onClass rdf:resource="https://www.w3id.org/SOCNO#CommunicationTechnology"/>
-                    </owl:Restriction>
-                </owl:intersectionOf>
-            </owl:Class>
-        </owl:equivalentClass>
-        <rdfs:comment xml:lang="en">A communication system that uses at least two communication technologies.</rdfs:comment>
+        <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#CommunicationSystem"/>
+        <rdfs:comment xml:lang="en">A communication system capable of supporting multiple communication technologies through one or more communication interfaces.</rdfs:comment>
         <rdfs:label xml:lang="en">Multi-technology communication system</rdfs:label>
     </owl:Class>
     
@@ -1499,7 +1563,7 @@
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:comment xml:lang="en">An individual platform that hosts at least one logical network node.</rdfs:comment>
+        <rdfs:comment xml:lang="en">A platform that is associated with at least one logical network node.</rdfs:comment>
         <rdfs:label xml:lang="en">Network-enabled platform</rdfs:label>
     </owl:Class>
     
@@ -1508,8 +1572,14 @@
     <!-- https://www.w3id.org/SOCNO#NetworkNode -->
 
     <owl:Class rdf:about="https://www.w3id.org/SOCNO#NetworkNode">
-        <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#CommunicationSystem"/>
-        <rdfs:comment xml:lang="en">A logical communication system that participates as a node in one or more communication networks. A physical platform may host one or more network nodes.</rdfs:comment>
+        <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#CommunicationEntity"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://www.w3id.org/SOCNO#usesCommunicationSystem"/>
+                <owl:someValuesFrom rdf:resource="https://www.w3id.org/SOCNO#CommunicationSystem"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:comment xml:lang="en">A logical entity that participates as a node in one or more communication networks.</rdfs:comment>
         <rdfs:label xml:lang="en">Network node</rdfs:label>
     </owl:Class>
     
@@ -1527,6 +1597,27 @@
     <!-- https://www.w3id.org/SOCNO#NetworkRoleAssignment -->
 
     <owl:Class rdf:about="https://www.w3id.org/SOCNO#NetworkRoleAssignment">
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://www.w3id.org/SOCNO#assignedNode"/>
+                <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+                <owl:onClass rdf:resource="https://www.w3id.org/SOCNO#NetworkNode"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://www.w3id.org/SOCNO#assignedRole"/>
+                <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+                <owl:onClass rdf:resource="https://www.w3id.org/SOCNO#NetworkRole"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://www.w3id.org/SOCNO#roleInNetwork"/>
+                <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+                <owl:onClass rdf:resource="https://www.w3id.org/SOCNO#CommunicationNetwork"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
         <rdfs:comment xml:lang="en">A contextual assignment connecting a network node, a network role, and the communication network in which the role is performed.</rdfs:comment>
         <rdfs:label xml:lang="en">Network role assignment</rdfs:label>
     </owl:Class>
@@ -1553,13 +1644,17 @@
     <!-- https://www.w3id.org/SOCNO#OpticalFiberCommunicationChannel -->
 
     <owl:Class rdf:about="https://www.w3id.org/SOCNO#OpticalFiberCommunicationChannel">
-        <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#WiredCommunicationChannel"/>
-        <rdfs:subClassOf>
-            <owl:Restriction>
-                <owl:onProperty rdf:resource="https://www.w3id.org/SOCNO#usesCommunicationMedium"/>
-                <owl:someValuesFrom rdf:resource="https://www.w3id.org/SOCNO#OpticalFiberMedium"/>
-            </owl:Restriction>
-        </rdfs:subClassOf>
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="https://www.w3id.org/SOCNO#WiredCommunicationChannel"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="https://www.w3id.org/SOCNO#usesCommunicationMedium"/>
+                        <owl:someValuesFrom rdf:resource="https://www.w3id.org/SOCNO#OpticalFiberMedium"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
         <rdfs:label xml:lang="en">Optical fiber communication channel</rdfs:label>
     </owl:Class>
     
@@ -1577,13 +1672,17 @@
     <!-- https://www.w3id.org/SOCNO#OpticalWirelessCommunicationTechnology -->
 
     <owl:Class rdf:about="https://www.w3id.org/SOCNO#OpticalWirelessCommunicationTechnology">
-        <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#WirelessCommunicationTechnology"/>
-        <rdfs:subClassOf>
-            <owl:Restriction>
-                <owl:onProperty rdf:resource="https://www.w3id.org/SOCNO#usesChannelType"/>
-                <owl:someValuesFrom rdf:resource="https://www.w3id.org/SOCNO#OpticalCommunicationChannel"/>
-            </owl:Restriction>
-        </rdfs:subClassOf>
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="https://www.w3id.org/SOCNO#WirelessCommunicationTechnology"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="https://www.w3id.org/SOCNO#usesChannelType"/>
+                        <owl:someValuesFrom rdf:resource="https://www.w3id.org/SOCNO#OpticalCommunicationChannel"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
         <rdfs:label xml:lang="en">Optical wireless communication technology</rdfs:label>
         <skos:altLabel xml:lang="en">OWC</skos:altLabel>
     </owl:Class>
@@ -1593,6 +1692,7 @@
     <!-- https://www.w3id.org/SOCNO#Platform -->
 
     <owl:Class rdf:about="https://www.w3id.org/SOCNO#Platform">
+        <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/sosa/Platform"/>
         <rdfs:label xml:lang="en">Platform</rdfs:label>
     </owl:Class>
     
@@ -1636,20 +1736,14 @@
     <!-- https://www.w3id.org/SOCNO#ROV-AUV -->
 
     <owl:Class rdf:about="https://www.w3id.org/SOCNO#ROV-AUV">
-        <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#HUV"/>
-        <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#UUV"/>
-        <rdfs:subClassOf>
-            <owl:Restriction>
-                <owl:onProperty rdf:resource="https://www.w3id.org/SOCNO#supportsControlMode"/>
-                <owl:hasValue rdf:resource="https://www.w3id.org/SOCNO#AutonomousControlMode"/>
-            </owl:Restriction>
-        </rdfs:subClassOf>
-        <rdfs:subClassOf>
-            <owl:Restriction>
-                <owl:onProperty rdf:resource="https://www.w3id.org/SOCNO#supportsControlMode"/>
-                <owl:hasValue rdf:resource="https://www.w3id.org/SOCNO#RemoteOperationMode"/>
-            </owl:Restriction>
-        </rdfs:subClassOf>
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="https://www.w3id.org/SOCNO#AUV"/>
+                    <rdf:Description rdf:about="https://www.w3id.org/SOCNO#ROV"/>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
         <rdfs:label xml:lang="en">Remotely operated vehicle-autonomous underwater vehicle hybrid</rdfs:label>
         <skos:altLabel xml:lang="en">ROV-AUV</skos:altLabel>
     </owl:Class>
@@ -1669,13 +1763,17 @@
     <!-- https://www.w3id.org/SOCNO#RadioFrequencyCommunicationTechnology -->
 
     <owl:Class rdf:about="https://www.w3id.org/SOCNO#RadioFrequencyCommunicationTechnology">
-        <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#WirelessCommunicationTechnology"/>
-        <rdfs:subClassOf>
-            <owl:Restriction>
-                <owl:onProperty rdf:resource="https://www.w3id.org/SOCNO#usesChannelType"/>
-                <owl:someValuesFrom rdf:resource="https://www.w3id.org/SOCNO#RadioFrequencyCommunicationChannel"/>
-            </owl:Restriction>
-        </rdfs:subClassOf>
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="https://www.w3id.org/SOCNO#WirelessCommunicationTechnology"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="https://www.w3id.org/SOCNO#usesChannelType"/>
+                        <owl:someValuesFrom rdf:resource="https://www.w3id.org/SOCNO#RadioFrequencyCommunicationChannel"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
         <rdfs:label xml:lang="en">Radio-frequency communication technology</rdfs:label>
         <skos:altLabel xml:lang="en">RF communication</skos:altLabel>
     </owl:Class>
@@ -1865,17 +1963,13 @@
                 <owl:intersectionOf rdf:parseType="Collection">
                     <rdf:Description rdf:about="https://www.w3id.org/SOCNO#NetworkNode"/>
                     <owl:Restriction>
-                        <owl:onProperty rdf:resource="http://www.w3.org/ns/ssn/hasSubSystem"/>
-                        <owl:someValuesFrom rdf:resource="http://www.w3.org/ns/sosa/Sensor"/>
-                    </owl:Restriction>
-                    <owl:Restriction>
                         <owl:onProperty rdf:resource="https://www.w3id.org/SOCNO#hasNetworkRole"/>
                         <owl:hasValue rdf:resource="https://www.w3id.org/SOCNO#SensorRole"/>
                     </owl:Restriction>
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:comment xml:lang="en">A network node that contains at least one SOSA sensor and performs the sensor network role.</rdfs:comment>
+        <rdfs:comment xml:lang="en">A network node that performs the sensor network role.</rdfs:comment>
         <rdfs:label xml:lang="en">Sensor node</rdfs:label>
     </owl:Class>
     
@@ -1905,16 +1999,6 @@
             </owl:Class>
         </owl:equivalentClass>
         <rdfs:label xml:lang="en">Sink node</rdfs:label>
-    </owl:Class>
-    
-
-
-    <!-- https://www.w3id.org/SOCNO#SmartOceanCommunicationNetwork -->
-
-    <owl:Class rdf:about="https://www.w3id.org/SOCNO#SmartOceanCommunicationNetwork">
-        <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#CommunicationNetwork"/>
-        <rdfs:comment xml:lang="en">A communication network used to connect sensing, actuation, control, robotic, or information systems in marine, surface, coastal, seafloor, or underwater environments.</rdfs:comment>
-        <rdfs:label xml:lang="en">Smart ocean communication network</rdfs:label>
     </owl:Class>
     
 
@@ -1950,14 +2034,19 @@
     <!-- https://www.w3id.org/SOCNO#SubmergedBuoy -->
 
     <owl:Class rdf:about="https://www.w3id.org/SOCNO#SubmergedBuoy">
-        <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#Buoy"/>
-        <rdfs:subClassOf>
-            <owl:Restriction>
-                <owl:onProperty rdf:resource="https://www.w3id.org/SOCNO#supportsOperatingDomain"/>
-                <owl:hasValue rdf:resource="https://www.w3id.org/SOCNO#UnderwaterDomain"/>
-            </owl:Restriction>
-        </rdfs:subClassOf>
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="https://www.w3id.org/SOCNO#Buoy"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="https://www.w3id.org/SOCNO#supportsOperatingDomain"/>
+                        <owl:hasValue rdf:resource="https://www.w3id.org/SOCNO#UnderwaterDomain"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
         <rdfs:label xml:lang="en">Submerged buoy</rdfs:label>
+        <skos:altLabel xml:lang="en">Underwater Buoy</skos:altLabel>
     </owl:Class>
     
 
@@ -1965,13 +2054,17 @@
     <!-- https://www.w3id.org/SOCNO#SurfaceBuoy -->
 
     <owl:Class rdf:about="https://www.w3id.org/SOCNO#SurfaceBuoy">
-        <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#Buoy"/>
-        <rdfs:subClassOf>
-            <owl:Restriction>
-                <owl:onProperty rdf:resource="https://www.w3id.org/SOCNO#supportsOperatingDomain"/>
-                <owl:hasValue rdf:resource="https://www.w3id.org/SOCNO#SurfaceDomain"/>
-            </owl:Restriction>
-        </rdfs:subClassOf>
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="https://www.w3id.org/SOCNO#Buoy"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="https://www.w3id.org/SOCNO#supportsOperatingDomain"/>
+                        <owl:hasValue rdf:resource="https://www.w3id.org/SOCNO#SurfaceDomain"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
         <rdfs:label xml:lang="en">Surface buoy</rdfs:label>
     </owl:Class>
     
@@ -1980,8 +2073,14 @@
     <!-- https://www.w3id.org/SOCNO#SurfaceGlider -->
 
     <owl:Class rdf:about="https://www.w3id.org/SOCNO#SurfaceGlider">
-        <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#ASV"/>
-        <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#Glider"/>
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="https://www.w3id.org/SOCNO#ASV"/>
+                    <rdf:Description rdf:about="https://www.w3id.org/SOCNO#Glider"/>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
         <rdfs:label xml:lang="en">Surface glider</rdfs:label>
     </owl:Class>
     
@@ -2025,8 +2124,14 @@
     <!-- https://www.w3id.org/SOCNO#Transceiver -->
 
     <owl:Class rdf:about="https://www.w3id.org/SOCNO#Transceiver">
-        <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#Receiver"/>
-        <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#Transmitter"/>
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="https://www.w3id.org/SOCNO#Receiver"/>
+                    <rdf:Description rdf:about="https://www.w3id.org/SOCNO#Transmitter"/>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
         <rdfs:label xml:lang="en">Communication transceiver</rdfs:label>
     </owl:Class>
     
@@ -2062,23 +2167,14 @@
     <!-- https://www.w3id.org/SOCNO#UAV-AUV -->
 
     <owl:Class rdf:about="https://www.w3id.org/SOCNO#UAV-AUV">
-        <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#AutonomousVehicle"/>
-        <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#HUV"/>
-        <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#HybridVehicle"/>
-        <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#RobotVehicle"/>
-        <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#UnmannedVehicle"/>
-        <rdfs:subClassOf>
-            <owl:Restriction>
-                <owl:onProperty rdf:resource="https://www.w3id.org/SOCNO#supportsOperatingDomain"/>
-                <owl:hasValue rdf:resource="https://www.w3id.org/SOCNO#AerialDomain"/>
-            </owl:Restriction>
-        </rdfs:subClassOf>
-        <rdfs:subClassOf>
-            <owl:Restriction>
-                <owl:onProperty rdf:resource="https://www.w3id.org/SOCNO#supportsOperatingDomain"/>
-                <owl:hasValue rdf:resource="https://www.w3id.org/SOCNO#UnderwaterDomain"/>
-            </owl:Restriction>
-        </rdfs:subClassOf>
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="https://www.w3id.org/SOCNO#AUV"/>
+                    <rdf:Description rdf:about="https://www.w3id.org/SOCNO#UAV"/>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
         <rdfs:label xml:lang="en">Unmanned aerial vehicle-autonomous underwater vehicle hybrid</rdfs:label>
         <skos:altLabel xml:lang="en">UAV-AUV</skos:altLabel>
     </owl:Class>
@@ -2088,8 +2184,14 @@
     <!-- https://www.w3id.org/SOCNO#UBR -->
 
     <owl:Class rdf:about="https://www.w3id.org/SOCNO#UBR">
-        <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#RobotVehicle"/>
-        <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#UBV"/>
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="https://www.w3id.org/SOCNO#RobotVehicle"/>
+                    <rdf:Description rdf:about="https://www.w3id.org/SOCNO#UBV"/>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
         <rdfs:label xml:lang="en">Underwater bionic robot</rdfs:label>
         <skos:altLabel xml:lang="en">UBR</skos:altLabel>
     </owl:Class>
@@ -2099,9 +2201,14 @@
     <!-- https://www.w3id.org/SOCNO#UBV -->
 
     <owl:Class rdf:about="https://www.w3id.org/SOCNO#UBV">
-        <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#BionicVehicle"/>
-        <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#UnderwaterVehicle"/>
-        <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#UnmannedVehicle"/>
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="https://www.w3id.org/SOCNO#BionicVehicle"/>
+                    <rdf:Description rdf:about="https://www.w3id.org/SOCNO#UnderwaterVehicle"/>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
         <rdfs:label xml:lang="en">Underwater bionic vehicle</rdfs:label>
         <skos:altLabel xml:lang="en">UBV</skos:altLabel>
     </owl:Class>
@@ -2147,20 +2254,22 @@
     <!-- https://www.w3id.org/SOCNO#UUVS -->
 
     <owl:Class rdf:about="https://www.w3id.org/SOCNO#UUVS">
-        <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#Swarm"/>
-        <rdfs:subClassOf>
-            <owl:Restriction>
-                <owl:onProperty rdf:resource="https://www.w3id.org/SOCNO#hasMember"/>
-                <owl:allValuesFrom rdf:resource="https://www.w3id.org/SOCNO#UUV"/>
-            </owl:Restriction>
-        </rdfs:subClassOf>
-        <rdfs:subClassOf>
-            <owl:Restriction>
-                <owl:onProperty rdf:resource="https://www.w3id.org/SOCNO#hasMember"/>
-                <owl:minQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">2</owl:minQualifiedCardinality>
-                <owl:onClass rdf:resource="https://www.w3id.org/SOCNO#UUV"/>
-            </owl:Restriction>
-        </rdfs:subClassOf>
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="https://www.w3id.org/SOCNO#Swarm"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="https://www.w3id.org/SOCNO#hasMember"/>
+                        <owl:allValuesFrom rdf:resource="https://www.w3id.org/SOCNO#UUV"/>
+                    </owl:Restriction>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="https://www.w3id.org/SOCNO#hasMember"/>
+                        <owl:minQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">2</owl:minQualifiedCardinality>
+                        <owl:onClass rdf:resource="https://www.w3id.org/SOCNO#UUV"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
         <rdfs:label xml:lang="en">Unmanned underwater vehicle swarm</rdfs:label>
         <skos:altLabel xml:lang="en">UUVS</skos:altLabel>
     </owl:Class>
@@ -2170,8 +2279,14 @@
     <!-- https://www.w3id.org/SOCNO#UnderwaterAcousticCommunicationChannel -->
 
     <owl:Class rdf:about="https://www.w3id.org/SOCNO#UnderwaterAcousticCommunicationChannel">
-        <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#AcousticCommunicationChannel"/>
-        <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#UnderwaterWirelessCommunicationChannel"/>
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="https://www.w3id.org/SOCNO#AcousticCommunicationChannel"/>
+                    <rdf:Description rdf:about="https://www.w3id.org/SOCNO#UnderwaterWirelessCommunicationChannel"/>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
         <rdfs:label xml:lang="en">Underwater acoustic communication channel</rdfs:label>
     </owl:Class>
     
@@ -2180,13 +2295,17 @@
     <!-- https://www.w3id.org/SOCNO#UnderwaterAcousticSensorNetwork -->
 
     <owl:Class rdf:about="https://www.w3id.org/SOCNO#UnderwaterAcousticSensorNetwork">
-        <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#UnderwaterWirelessSensorNetwork"/>
-        <rdfs:subClassOf>
-            <owl:Restriction>
-                <owl:onProperty rdf:resource="https://www.w3id.org/SOCNO#usesCommunicationTechnology"/>
-                <owl:someValuesFrom rdf:resource="https://www.w3id.org/SOCNO#UnderwaterWirelessAcousticCommunicationTechnology"/>
-            </owl:Restriction>
-        </rdfs:subClassOf>
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="https://www.w3id.org/SOCNO#UnderwaterWirelessSensorNetwork"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="https://www.w3id.org/SOCNO#usesNetworkTechnology"/>
+                        <owl:someValuesFrom rdf:resource="https://www.w3id.org/SOCNO#UnderwaterWirelessAcousticCommunicationTechnology"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
         <rdfs:label xml:lang="en">Underwater acoustic sensor network</rdfs:label>
         <skos:altLabel xml:lang="en">UASN</skos:altLabel>
     </owl:Class>
@@ -2196,7 +2315,17 @@
     <!-- https://www.w3id.org/SOCNO#UnderwaterCommunicationChannel -->
 
     <owl:Class rdf:about="https://www.w3id.org/SOCNO#UnderwaterCommunicationChannel">
-        <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#CommunicationChannel"/>
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="https://www.w3id.org/SOCNO#CommunicationChannel"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="https://www.w3id.org/SOCNO#supportsCommunicationDomain"/>
+                        <owl:hasValue rdf:resource="https://www.w3id.org/SOCNO#UnderwaterDomain"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
         <rdfs:label xml:lang="en">Underwater communication channel</rdfs:label>
     </owl:Class>
     
@@ -2230,8 +2359,13 @@
                 <owl:intersectionOf rdf:parseType="Collection">
                     <rdf:Description rdf:about="https://www.w3id.org/SOCNO#CommunicationSystem"/>
                     <owl:Restriction>
-                        <owl:onProperty rdf:resource="https://www.w3id.org/SOCNO#usesCommunicationTechnology"/>
-                        <owl:someValuesFrom rdf:resource="https://www.w3id.org/SOCNO#UnderwaterCommunicationTechnology"/>
+                        <owl:onProperty rdf:resource="https://www.w3id.org/SOCNO#hasCommunicationInterface"/>
+                        <owl:someValuesFrom>
+                            <owl:Restriction>
+                                <owl:onProperty rdf:resource="https://www.w3id.org/SOCNO#supportsCommunicationTechnology"/>
+                                <owl:someValuesFrom rdf:resource="https://www.w3id.org/SOCNO#UnderwaterCommunicationTechnology"/>
+                            </owl:Restriction>
+                        </owl:someValuesFrom>
                     </owl:Restriction>
                 </owl:intersectionOf>
             </owl:Class>
@@ -2245,13 +2379,17 @@
     <!-- https://www.w3id.org/SOCNO#UnderwaterCommunicationTechnology -->
 
     <owl:Class rdf:about="https://www.w3id.org/SOCNO#UnderwaterCommunicationTechnology">
-        <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#CommunicationTechnology"/>
-        <rdfs:subClassOf>
-            <owl:Restriction>
-                <owl:onProperty rdf:resource="https://www.w3id.org/SOCNO#usesChannelType"/>
-                <owl:someValuesFrom rdf:resource="https://www.w3id.org/SOCNO#UnderwaterCommunicationChannel"/>
-            </owl:Restriction>
-        </rdfs:subClassOf>
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="https://www.w3id.org/SOCNO#CommunicationTechnology"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="https://www.w3id.org/SOCNO#usesChannelType"/>
+                        <owl:someValuesFrom rdf:resource="https://www.w3id.org/SOCNO#UnderwaterCommunicationChannel"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
         <rdfs:label xml:lang="en">Underwater communication technology</rdfs:label>
     </owl:Class>
     
@@ -2260,8 +2398,14 @@
     <!-- https://www.w3id.org/SOCNO#UnderwaterCopperCableCommunicationChannel -->
 
     <owl:Class rdf:about="https://www.w3id.org/SOCNO#UnderwaterCopperCableCommunicationChannel">
-        <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#CopperCableCommunicationChannel"/>
-        <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#UnderwaterWiredCommunicationChannel"/>
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="https://www.w3id.org/SOCNO#CopperCableCommunicationChannel"/>
+                    <rdf:Description rdf:about="https://www.w3id.org/SOCNO#UnderwaterWiredCommunicationChannel"/>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
         <rdfs:label xml:lang="en">Underwater copper cable communication channel</rdfs:label>
     </owl:Class>
     
@@ -2270,15 +2414,39 @@
     <!-- https://www.w3id.org/SOCNO#UnderwaterCopperCableCommunicationTechnology -->
 
     <owl:Class rdf:about="https://www.w3id.org/SOCNO#UnderwaterCopperCableCommunicationTechnology">
-        <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#CopperCableCommunicationTechnology"/>
-        <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#UnderwaterWiredCommunicationTechnology"/>
-        <rdfs:subClassOf>
-            <owl:Restriction>
-                <owl:onProperty rdf:resource="https://www.w3id.org/SOCNO#usesChannelType"/>
-                <owl:someValuesFrom rdf:resource="https://www.w3id.org/SOCNO#UnderwaterCopperCableCommunicationChannel"/>
-            </owl:Restriction>
-        </rdfs:subClassOf>
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="https://www.w3id.org/SOCNO#CopperCableCommunicationTechnology"/>
+                    <rdf:Description rdf:about="https://www.w3id.org/SOCNO#UnderwaterWiredCommunicationTechnology"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="https://www.w3id.org/SOCNO#usesChannelType"/>
+                        <owl:someValuesFrom rdf:resource="https://www.w3id.org/SOCNO#UnderwaterCopperCableCommunicationChannel"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
         <rdfs:label xml:lang="en">Underwater copper cable communication technology</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- https://www.w3id.org/SOCNO#UnderwaterCopperCableSensorNetwork -->
+
+    <owl:Class rdf:about="https://www.w3id.org/SOCNO#UnderwaterCopperCableSensorNetwork">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="https://www.w3id.org/SOCNO#UnderwaterWiredSensorNetwork"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="https://www.w3id.org/SOCNO#usesNetworkTechnology"/>
+                        <owl:someValuesFrom rdf:resource="https://www.w3id.org/SOCNO#UnderwaterCopperCableCommunicationTechnology"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:comment xml:lang="en">An underwater wired sensor network that uses at least one underwater copper cable communication technology.</rdfs:comment>
+        <rdfs:label xml:lang="en">Underwater copper cable sensor network</rdfs:label>
     </owl:Class>
     
 
@@ -2295,15 +2463,39 @@
     <!-- https://www.w3id.org/SOCNO#UnderwaterFiberOpticCommunicationTechnology -->
 
     <owl:Class rdf:about="https://www.w3id.org/SOCNO#UnderwaterFiberOpticCommunicationTechnology">
-        <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#FiberOpticCommunicationTechnology"/>
-        <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#UnderwaterWiredCommunicationTechnology"/>
-        <rdfs:subClassOf>
-            <owl:Restriction>
-                <owl:onProperty rdf:resource="https://www.w3id.org/SOCNO#usesChannelType"/>
-                <owl:someValuesFrom rdf:resource="https://www.w3id.org/SOCNO#UnderwaterOpticalFiberCommunicationChannel"/>
-            </owl:Restriction>
-        </rdfs:subClassOf>
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="https://www.w3id.org/SOCNO#FiberOpticCommunicationTechnology"/>
+                    <rdf:Description rdf:about="https://www.w3id.org/SOCNO#UnderwaterWiredCommunicationTechnology"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="https://www.w3id.org/SOCNO#usesChannelType"/>
+                        <owl:someValuesFrom rdf:resource="https://www.w3id.org/SOCNO#UnderwaterOpticalFiberCommunicationChannel"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
         <rdfs:label xml:lang="en">Underwater fiber-optic communication technology</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- https://www.w3id.org/SOCNO#UnderwaterFiberOpticSensorNetwork -->
+
+    <owl:Class rdf:about="https://www.w3id.org/SOCNO#UnderwaterFiberOpticSensorNetwork">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="https://www.w3id.org/SOCNO#UnderwaterWiredSensorNetwork"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="https://www.w3id.org/SOCNO#usesNetworkTechnology"/>
+                        <owl:someValuesFrom rdf:resource="https://www.w3id.org/SOCNO#UnderwaterFiberOpticCommunicationTechnology"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:comment xml:lang="en">An underwater wired sensor network that uses at least one underwater fiber optic communication technology.</rdfs:comment>
+        <rdfs:label xml:lang="en">Underwater fiber optic sensor network</rdfs:label>
     </owl:Class>
     
 
@@ -2311,8 +2503,14 @@
     <!-- https://www.w3id.org/SOCNO#UnderwaterGlider -->
 
     <owl:Class rdf:about="https://www.w3id.org/SOCNO#UnderwaterGlider">
-        <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#AUV"/>
-        <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#Glider"/>
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="https://www.w3id.org/SOCNO#AUV"/>
+                    <rdf:Description rdf:about="https://www.w3id.org/SOCNO#Glider"/>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
         <rdfs:label xml:lang="en">Underwater glider</rdfs:label>
     </owl:Class>
     
@@ -2321,8 +2519,14 @@
     <!-- https://www.w3id.org/SOCNO#UnderwaterInfraredCommunicationChannel -->
 
     <owl:Class rdf:about="https://www.w3id.org/SOCNO#UnderwaterInfraredCommunicationChannel">
-        <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#InfraredCommunicationChannel"/>
-        <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#UnderwaterOpticalCommunicationChannel"/>
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="https://www.w3id.org/SOCNO#InfraredCommunicationChannel"/>
+                    <rdf:Description rdf:about="https://www.w3id.org/SOCNO#UnderwaterOpticalCommunicationChannel"/>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
         <rdfs:label xml:lang="en">Underwater infrared communication channel</rdfs:label>
     </owl:Class>
     
@@ -2331,14 +2535,18 @@
     <!-- https://www.w3id.org/SOCNO#UnderwaterInfraredCommunicationTechnology -->
 
     <owl:Class rdf:about="https://www.w3id.org/SOCNO#UnderwaterInfraredCommunicationTechnology">
-        <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#InfraredCommunicationTechnology"/>
-        <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#UnderwaterWirelessOpticalCommunicationTechnology"/>
-        <rdfs:subClassOf>
-            <owl:Restriction>
-                <owl:onProperty rdf:resource="https://www.w3id.org/SOCNO#usesChannelType"/>
-                <owl:someValuesFrom rdf:resource="https://www.w3id.org/SOCNO#UnderwaterInfraredCommunicationChannel"/>
-            </owl:Restriction>
-        </rdfs:subClassOf>
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="https://www.w3id.org/SOCNO#InfraredCommunicationTechnology"/>
+                    <rdf:Description rdf:about="https://www.w3id.org/SOCNO#UnderwaterWirelessCommunicationTechnology"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="https://www.w3id.org/SOCNO#usesChannelType"/>
+                        <owl:someValuesFrom rdf:resource="https://www.w3id.org/SOCNO#UnderwaterInfraredCommunicationChannel"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
         <rdfs:label xml:lang="en">Underwater infrared communication technology</rdfs:label>
         <skos:altLabel xml:lang="en">Underwater IR communication</skos:altLabel>
     </owl:Class>
@@ -2348,13 +2556,17 @@
     <!-- https://www.w3id.org/SOCNO#UnderwaterInfraredSensorNetwork -->
 
     <owl:Class rdf:about="https://www.w3id.org/SOCNO#UnderwaterInfraredSensorNetwork">
-        <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#UnderwaterOpticalWirelessSensorNetwork"/>
-        <rdfs:subClassOf>
-            <owl:Restriction>
-                <owl:onProperty rdf:resource="https://www.w3id.org/SOCNO#usesCommunicationTechnology"/>
-                <owl:someValuesFrom rdf:resource="https://www.w3id.org/SOCNO#UnderwaterInfraredCommunicationTechnology"/>
-            </owl:Restriction>
-        </rdfs:subClassOf>
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="https://www.w3id.org/SOCNO#UnderwaterOpticalWirelessSensorNetwork"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="https://www.w3id.org/SOCNO#usesNetworkTechnology"/>
+                        <owl:someValuesFrom rdf:resource="https://www.w3id.org/SOCNO#UnderwaterInfraredCommunicationTechnology"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
         <rdfs:label xml:lang="en">Underwater infrared sensor network</rdfs:label>
     </owl:Class>
     
@@ -2363,8 +2575,14 @@
     <!-- https://www.w3id.org/SOCNO#UnderwaterMagneticInductionCommunicationChannel -->
 
     <owl:Class rdf:about="https://www.w3id.org/SOCNO#UnderwaterMagneticInductionCommunicationChannel">
-        <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#MagneticInductionCommunicationChannel"/>
-        <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#UnderwaterWirelessCommunicationChannel"/>
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="https://www.w3id.org/SOCNO#MagneticInductionCommunicationChannel"/>
+                    <rdf:Description rdf:about="https://www.w3id.org/SOCNO#UnderwaterWirelessCommunicationChannel"/>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
         <rdfs:label xml:lang="en">Underwater magnetic induction communication channel</rdfs:label>
     </owl:Class>
     
@@ -2373,14 +2591,18 @@
     <!-- https://www.w3id.org/SOCNO#UnderwaterMagneticInductionCommunicationTechnology -->
 
     <owl:Class rdf:about="https://www.w3id.org/SOCNO#UnderwaterMagneticInductionCommunicationTechnology">
-        <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#MagneticInductionCommunicationTechnology"/>
-        <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#UnderwaterWirelessCommunicationTechnology"/>
-        <rdfs:subClassOf>
-            <owl:Restriction>
-                <owl:onProperty rdf:resource="https://www.w3id.org/SOCNO#usesChannelType"/>
-                <owl:someValuesFrom rdf:resource="https://www.w3id.org/SOCNO#UnderwaterMagneticInductionCommunicationChannel"/>
-            </owl:Restriction>
-        </rdfs:subClassOf>
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="https://www.w3id.org/SOCNO#MagneticInductionCommunicationTechnology"/>
+                    <rdf:Description rdf:about="https://www.w3id.org/SOCNO#UnderwaterWirelessCommunicationTechnology"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="https://www.w3id.org/SOCNO#usesChannelType"/>
+                        <owl:someValuesFrom rdf:resource="https://www.w3id.org/SOCNO#UnderwaterMagneticInductionCommunicationChannel"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
         <rdfs:label xml:lang="en">Underwater magnetic induction communication technology</rdfs:label>
         <skos:altLabel xml:lang="en">Underwater MI communication</skos:altLabel>
     </owl:Class>
@@ -2390,13 +2612,17 @@
     <!-- https://www.w3id.org/SOCNO#UnderwaterMagneticInductionSensorNetwork -->
 
     <owl:Class rdf:about="https://www.w3id.org/SOCNO#UnderwaterMagneticInductionSensorNetwork">
-        <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#UnderwaterWirelessSensorNetwork"/>
-        <rdfs:subClassOf>
-            <owl:Restriction>
-                <owl:onProperty rdf:resource="https://www.w3id.org/SOCNO#usesCommunicationTechnology"/>
-                <owl:someValuesFrom rdf:resource="https://www.w3id.org/SOCNO#UnderwaterMagneticInductionCommunicationTechnology"/>
-            </owl:Restriction>
-        </rdfs:subClassOf>
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="https://www.w3id.org/SOCNO#UnderwaterWirelessSensorNetwork"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="https://www.w3id.org/SOCNO#usesNetworkTechnology"/>
+                        <owl:someValuesFrom rdf:resource="https://www.w3id.org/SOCNO#UnderwaterMagneticInductionCommunicationTechnology"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
         <rdfs:label xml:lang="en">Underwater magnetic induction sensor network</rdfs:label>
     </owl:Class>
     
@@ -2405,8 +2631,14 @@
     <!-- https://www.w3id.org/SOCNO#UnderwaterOpticalCommunicationChannel -->
 
     <owl:Class rdf:about="https://www.w3id.org/SOCNO#UnderwaterOpticalCommunicationChannel">
-        <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#OpticalCommunicationChannel"/>
-        <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#UnderwaterWirelessCommunicationChannel"/>
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="https://www.w3id.org/SOCNO#OpticalCommunicationChannel"/>
+                    <rdf:Description rdf:about="https://www.w3id.org/SOCNO#UnderwaterWirelessCommunicationChannel"/>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
         <rdfs:label xml:lang="en">Underwater optical communication channel</rdfs:label>
     </owl:Class>
     
@@ -2415,8 +2647,14 @@
     <!-- https://www.w3id.org/SOCNO#UnderwaterOpticalFiberCommunicationChannel -->
 
     <owl:Class rdf:about="https://www.w3id.org/SOCNO#UnderwaterOpticalFiberCommunicationChannel">
-        <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#OpticalFiberCommunicationChannel"/>
-        <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#UnderwaterWiredCommunicationChannel"/>
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="https://www.w3id.org/SOCNO#OpticalFiberCommunicationChannel"/>
+                    <rdf:Description rdf:about="https://www.w3id.org/SOCNO#UnderwaterWiredCommunicationChannel"/>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
         <rdfs:label xml:lang="en">Underwater optical fiber communication channel</rdfs:label>
     </owl:Class>
     
@@ -2425,13 +2663,17 @@
     <!-- https://www.w3id.org/SOCNO#UnderwaterOpticalWirelessSensorNetwork -->
 
     <owl:Class rdf:about="https://www.w3id.org/SOCNO#UnderwaterOpticalWirelessSensorNetwork">
-        <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#UnderwaterWirelessSensorNetwork"/>
-        <rdfs:subClassOf>
-            <owl:Restriction>
-                <owl:onProperty rdf:resource="https://www.w3id.org/SOCNO#usesCommunicationTechnology"/>
-                <owl:someValuesFrom rdf:resource="https://www.w3id.org/SOCNO#UnderwaterWirelessOpticalCommunicationTechnology"/>
-            </owl:Restriction>
-        </rdfs:subClassOf>
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="https://www.w3id.org/SOCNO#UnderwaterWirelessSensorNetwork"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="https://www.w3id.org/SOCNO#usesNetworkTechnology"/>
+                        <owl:someValuesFrom rdf:resource="https://www.w3id.org/SOCNO#UnderwaterWirelessOpticalCommunicationTechnology"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
         <rdfs:label xml:lang="en">Underwater optical wireless sensor network</rdfs:label>
         <skos:altLabel xml:lang="en">UOWSN</skos:altLabel>
     </owl:Class>
@@ -2441,8 +2683,14 @@
     <!-- https://www.w3id.org/SOCNO#UnderwaterRadioFrequencyCommunicationChannel -->
 
     <owl:Class rdf:about="https://www.w3id.org/SOCNO#UnderwaterRadioFrequencyCommunicationChannel">
-        <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#RadioFrequencyCommunicationChannel"/>
-        <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#UnderwaterWirelessCommunicationChannel"/>
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="https://www.w3id.org/SOCNO#RadioFrequencyCommunicationChannel"/>
+                    <rdf:Description rdf:about="https://www.w3id.org/SOCNO#UnderwaterWirelessCommunicationChannel"/>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
         <rdfs:label xml:lang="en">Underwater radio-frequency communication channel</rdfs:label>
     </owl:Class>
     
@@ -2451,14 +2699,18 @@
     <!-- https://www.w3id.org/SOCNO#UnderwaterRadioFrequencyCommunicationTechnology -->
 
     <owl:Class rdf:about="https://www.w3id.org/SOCNO#UnderwaterRadioFrequencyCommunicationTechnology">
-        <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#RadioFrequencyCommunicationTechnology"/>
-        <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#UnderwaterWirelessCommunicationTechnology"/>
-        <rdfs:subClassOf>
-            <owl:Restriction>
-                <owl:onProperty rdf:resource="https://www.w3id.org/SOCNO#usesChannelType"/>
-                <owl:someValuesFrom rdf:resource="https://www.w3id.org/SOCNO#UnderwaterRadioFrequencyCommunicationChannel"/>
-            </owl:Restriction>
-        </rdfs:subClassOf>
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="https://www.w3id.org/SOCNO#RadioFrequencyCommunicationTechnology"/>
+                    <rdf:Description rdf:about="https://www.w3id.org/SOCNO#UnderwaterWirelessCommunicationTechnology"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="https://www.w3id.org/SOCNO#usesChannelType"/>
+                        <owl:someValuesFrom rdf:resource="https://www.w3id.org/SOCNO#UnderwaterRadioFrequencyCommunicationChannel"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
         <rdfs:label xml:lang="en">Underwater radio-frequency communication technology</rdfs:label>
         <skos:altLabel xml:lang="en">Underwater RF communication</skos:altLabel>
     </owl:Class>
@@ -2468,13 +2720,17 @@
     <!-- https://www.w3id.org/SOCNO#UnderwaterRadioFrequencySensorNetwork -->
 
     <owl:Class rdf:about="https://www.w3id.org/SOCNO#UnderwaterRadioFrequencySensorNetwork">
-        <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#UnderwaterWirelessSensorNetwork"/>
-        <rdfs:subClassOf>
-            <owl:Restriction>
-                <owl:onProperty rdf:resource="https://www.w3id.org/SOCNO#usesCommunicationTechnology"/>
-                <owl:someValuesFrom rdf:resource="https://www.w3id.org/SOCNO#UnderwaterRadioFrequencyCommunicationTechnology"/>
-            </owl:Restriction>
-        </rdfs:subClassOf>
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="https://www.w3id.org/SOCNO#UnderwaterWirelessSensorNetwork"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="https://www.w3id.org/SOCNO#usesNetworkTechnology"/>
+                        <owl:someValuesFrom rdf:resource="https://www.w3id.org/SOCNO#UnderwaterRadioFrequencyCommunicationTechnology"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
         <rdfs:label xml:lang="en">Underwater radio-frequency sensor network</rdfs:label>
     </owl:Class>
     
@@ -2492,13 +2748,17 @@
     <!-- https://www.w3id.org/SOCNO#UnderwaterStation -->
 
     <owl:Class rdf:about="https://www.w3id.org/SOCNO#UnderwaterStation">
-        <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#Station"/>
-        <rdfs:subClassOf>
-            <owl:Restriction>
-                <owl:onProperty rdf:resource="https://www.w3id.org/SOCNO#supportsOperatingDomain"/>
-                <owl:hasValue rdf:resource="https://www.w3id.org/SOCNO#UnderwaterDomain"/>
-            </owl:Restriction>
-        </rdfs:subClassOf>
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="https://www.w3id.org/SOCNO#Station"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="https://www.w3id.org/SOCNO#supportsOperatingDomain"/>
+                        <owl:hasValue rdf:resource="https://www.w3id.org/SOCNO#UnderwaterDomain"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
         <rdfs:label xml:lang="en">Underwater station</rdfs:label>
     </owl:Class>
     
@@ -2526,8 +2786,14 @@
     <!-- https://www.w3id.org/SOCNO#UnderwaterVisibleLightCommunicationChannel -->
 
     <owl:Class rdf:about="https://www.w3id.org/SOCNO#UnderwaterVisibleLightCommunicationChannel">
-        <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#UnderwaterOpticalCommunicationChannel"/>
-        <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#VisibleLightCommunicationChannel"/>
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="https://www.w3id.org/SOCNO#UnderwaterOpticalCommunicationChannel"/>
+                    <rdf:Description rdf:about="https://www.w3id.org/SOCNO#VisibleLightCommunicationChannel"/>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
         <rdfs:label xml:lang="en">Underwater visible light communication channel</rdfs:label>
     </owl:Class>
     
@@ -2536,14 +2802,18 @@
     <!-- https://www.w3id.org/SOCNO#UnderwaterVisibleLightCommunicationTechnology -->
 
     <owl:Class rdf:about="https://www.w3id.org/SOCNO#UnderwaterVisibleLightCommunicationTechnology">
-        <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#UnderwaterWirelessOpticalCommunicationTechnology"/>
-        <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#VisibleLightCommunicationTechnology"/>
-        <rdfs:subClassOf>
-            <owl:Restriction>
-                <owl:onProperty rdf:resource="https://www.w3id.org/SOCNO#usesChannelType"/>
-                <owl:someValuesFrom rdf:resource="https://www.w3id.org/SOCNO#UnderwaterVisibleLightCommunicationChannel"/>
-            </owl:Restriction>
-        </rdfs:subClassOf>
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="https://www.w3id.org/SOCNO#UnderwaterWirelessOpticalCommunicationTechnology"/>
+                    <rdf:Description rdf:about="https://www.w3id.org/SOCNO#VisibleLightCommunicationTechnology"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="https://www.w3id.org/SOCNO#usesChannelType"/>
+                        <owl:someValuesFrom rdf:resource="https://www.w3id.org/SOCNO#UnderwaterVisibleLightCommunicationChannel"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
         <rdfs:label xml:lang="en">Underwater visible light communication technology</rdfs:label>
         <skos:altLabel xml:lang="en">Underwater VLC</skos:altLabel>
     </owl:Class>
@@ -2553,13 +2823,17 @@
     <!-- https://www.w3id.org/SOCNO#UnderwaterVisibleLightSensorNetwork -->
 
     <owl:Class rdf:about="https://www.w3id.org/SOCNO#UnderwaterVisibleLightSensorNetwork">
-        <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#UnderwaterOpticalWirelessSensorNetwork"/>
-        <rdfs:subClassOf>
-            <owl:Restriction>
-                <owl:onProperty rdf:resource="https://www.w3id.org/SOCNO#usesCommunicationTechnology"/>
-                <owl:someValuesFrom rdf:resource="https://www.w3id.org/SOCNO#UnderwaterVisibleLightCommunicationTechnology"/>
-            </owl:Restriction>
-        </rdfs:subClassOf>
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="https://www.w3id.org/SOCNO#UnderwaterOpticalWirelessSensorNetwork"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="https://www.w3id.org/SOCNO#usesNetworkTechnology"/>
+                        <owl:someValuesFrom rdf:resource="https://www.w3id.org/SOCNO#UnderwaterVisibleLightCommunicationTechnology"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
         <rdfs:label xml:lang="en">Underwater visible light sensor network</rdfs:label>
     </owl:Class>
     
@@ -2568,8 +2842,18 @@
     <!-- https://www.w3id.org/SOCNO#UnderwaterWiredCommunicationChannel -->
 
     <owl:Class rdf:about="https://www.w3id.org/SOCNO#UnderwaterWiredCommunicationChannel">
-        <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#UnderwaterCommunicationChannel"/>
-        <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#WiredCommunicationChannel"/>
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="https://www.w3id.org/SOCNO#UnderwaterCommunicationChannel"/>
+                    <rdf:Description rdf:about="https://www.w3id.org/SOCNO#WiredCommunicationChannel"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="https://www.w3id.org/SOCNO#usesCommunicationMedium"/>
+                        <owl:someValuesFrom rdf:resource="https://www.w3id.org/SOCNO#CableMedium"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
         <rdfs:label xml:lang="en">Underwater wired communication channel</rdfs:label>
     </owl:Class>
     
@@ -2578,8 +2862,14 @@
     <!-- https://www.w3id.org/SOCNO#UnderwaterWiredCommunicationTechnology -->
 
     <owl:Class rdf:about="https://www.w3id.org/SOCNO#UnderwaterWiredCommunicationTechnology">
-        <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#UnderwaterCommunicationTechnology"/>
-        <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#WiredCommunicationTechnology"/>
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="https://www.w3id.org/SOCNO#UnderwaterCommunicationTechnology"/>
+                    <rdf:Description rdf:about="https://www.w3id.org/SOCNO#WiredCommunicationTechnology"/>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
         <rdfs:label xml:lang="en">Underwater wired communication technology</rdfs:label>
     </owl:Class>
     
@@ -2594,7 +2884,7 @@
                     <rdf:Description rdf:about="https://www.w3id.org/SOCNO#UnderwaterCommunicationNetwork"/>
                     <rdf:Description rdf:about="https://www.w3id.org/SOCNO#WiredSensorNetwork"/>
                     <owl:Restriction>
-                        <owl:onProperty rdf:resource="https://www.w3id.org/SOCNO#usesCommunicationTechnology"/>
+                        <owl:onProperty rdf:resource="https://www.w3id.org/SOCNO#usesNetworkTechnology"/>
                         <owl:someValuesFrom rdf:resource="https://www.w3id.org/SOCNO#UnderwaterWiredCommunicationTechnology"/>
                     </owl:Restriction>
                 </owl:intersectionOf>
@@ -2614,8 +2904,13 @@
                 <owl:intersectionOf rdf:parseType="Collection">
                     <rdf:Description rdf:about="https://www.w3id.org/SOCNO#CommunicationSystem"/>
                     <owl:Restriction>
-                        <owl:onProperty rdf:resource="https://www.w3id.org/SOCNO#usesCommunicationTechnology"/>
-                        <owl:someValuesFrom rdf:resource="https://www.w3id.org/SOCNO#UnderwaterWirelessAcousticCommunicationTechnology"/>
+                        <owl:onProperty rdf:resource="https://www.w3id.org/SOCNO#hasCommunicationInterface"/>
+                        <owl:someValuesFrom>
+                            <owl:Restriction>
+                                <owl:onProperty rdf:resource="https://www.w3id.org/SOCNO#supportsCommunicationTechnology"/>
+                                <owl:someValuesFrom rdf:resource="https://www.w3id.org/SOCNO#UnderwaterWirelessAcousticCommunicationTechnology"/>
+                            </owl:Restriction>
+                        </owl:someValuesFrom>
                     </owl:Restriction>
                 </owl:intersectionOf>
             </owl:Class>
@@ -2629,6 +2924,18 @@
     <!-- https://www.w3id.org/SOCNO#UnderwaterWirelessAcousticCommunicationTechnology -->
 
     <owl:Class rdf:about="https://www.w3id.org/SOCNO#UnderwaterWirelessAcousticCommunicationTechnology">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="https://www.w3id.org/SOCNO#AcousticCommunicationTechnology"/>
+                    <rdf:Description rdf:about="https://www.w3id.org/SOCNO#UnderwaterWirelessCommunicationTechnology"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="https://www.w3id.org/SOCNO#usesChannelType"/>
+                        <owl:someValuesFrom rdf:resource="https://www.w3id.org/SOCNO#UnderwaterAcousticCommunicationChannel"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
         <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#AcousticCommunicationTechnology"/>
         <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#UnderwaterWirelessCommunicationTechnology"/>
         <rdfs:subClassOf>
@@ -2648,14 +2955,18 @@
     <!-- https://www.w3id.org/SOCNO#UnderwaterWirelessCommunicationChannel -->
 
     <owl:Class rdf:about="https://www.w3id.org/SOCNO#UnderwaterWirelessCommunicationChannel">
-        <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#UnderwaterCommunicationChannel"/>
-        <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#WirelessCommunicationChannel"/>
-        <rdfs:subClassOf>
-            <owl:Restriction>
-                <owl:onProperty rdf:resource="https://www.w3id.org/SOCNO#usesCommunicationMedium"/>
-                <owl:someValuesFrom rdf:resource="https://www.w3id.org/SOCNO#WaterMedium"/>
-            </owl:Restriction>
-        </rdfs:subClassOf>
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="https://www.w3id.org/SOCNO#UnderwaterCommunicationChannel"/>
+                    <rdf:Description rdf:about="https://www.w3id.org/SOCNO#WirelessCommunicationChannel"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="https://www.w3id.org/SOCNO#usesCommunicationMedium"/>
+                        <owl:someValuesFrom rdf:resource="https://www.w3id.org/SOCNO#WaterMedium"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
         <rdfs:label xml:lang="en">Underwater wireless communication channel</rdfs:label>
     </owl:Class>
     
@@ -2664,8 +2975,14 @@
     <!-- https://www.w3id.org/SOCNO#UnderwaterWirelessCommunicationTechnology -->
 
     <owl:Class rdf:about="https://www.w3id.org/SOCNO#UnderwaterWirelessCommunicationTechnology">
-        <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#UnderwaterCommunicationTechnology"/>
-        <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#WirelessCommunicationTechnology"/>
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="https://www.w3id.org/SOCNO#UnderwaterCommunicationTechnology"/>
+                    <rdf:Description rdf:about="https://www.w3id.org/SOCNO#WirelessCommunicationTechnology"/>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
         <rdfs:label xml:lang="en">Underwater wireless communication technology</rdfs:label>
         <skos:altLabel xml:lang="en">UWC</skos:altLabel>
     </owl:Class>
@@ -2680,8 +2997,13 @@
                 <owl:intersectionOf rdf:parseType="Collection">
                     <rdf:Description rdf:about="https://www.w3id.org/SOCNO#CommunicationSystem"/>
                     <owl:Restriction>
-                        <owl:onProperty rdf:resource="https://www.w3id.org/SOCNO#usesCommunicationTechnology"/>
-                        <owl:someValuesFrom rdf:resource="https://www.w3id.org/SOCNO#UnderwaterWirelessOpticalCommunicationTechnology"/>
+                        <owl:onProperty rdf:resource="https://www.w3id.org/SOCNO#hasCommunicationInterface"/>
+                        <owl:someValuesFrom>
+                            <owl:Restriction>
+                                <owl:onProperty rdf:resource="https://www.w3id.org/SOCNO#supportsCommunicationTechnology"/>
+                                <owl:someValuesFrom rdf:resource="https://www.w3id.org/SOCNO#UnderwaterWirelessOpticalCommunicationTechnology"/>
+                            </owl:Restriction>
+                        </owl:someValuesFrom>
                     </owl:Restriction>
                 </owl:intersectionOf>
             </owl:Class>
@@ -2696,14 +3018,18 @@
     <!-- https://www.w3id.org/SOCNO#UnderwaterWirelessOpticalCommunicationTechnology -->
 
     <owl:Class rdf:about="https://www.w3id.org/SOCNO#UnderwaterWirelessOpticalCommunicationTechnology">
-        <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#OpticalWirelessCommunicationTechnology"/>
-        <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#UnderwaterWirelessCommunicationTechnology"/>
-        <rdfs:subClassOf>
-            <owl:Restriction>
-                <owl:onProperty rdf:resource="https://www.w3id.org/SOCNO#usesChannelType"/>
-                <owl:someValuesFrom rdf:resource="https://www.w3id.org/SOCNO#UnderwaterOpticalCommunicationChannel"/>
-            </owl:Restriction>
-        </rdfs:subClassOf>
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="https://www.w3id.org/SOCNO#OpticalWirelessCommunicationTechnology"/>
+                    <rdf:Description rdf:about="https://www.w3id.org/SOCNO#UnderwaterWirelessCommunicationTechnology"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="https://www.w3id.org/SOCNO#usesChannelType"/>
+                        <owl:someValuesFrom rdf:resource="https://www.w3id.org/SOCNO#UnderwaterOpticalCommunicationChannel"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
         <rdfs:comment xml:lang="en">A technology family that communicates wirelessly underwater using optical radiation.</rdfs:comment>
         <rdfs:label xml:lang="en">Underwater wireless optical communication technology</rdfs:label>
         <skos:altLabel xml:lang="en">UOWC</skos:altLabel>
@@ -2721,7 +3047,7 @@
                     <rdf:Description rdf:about="https://www.w3id.org/SOCNO#UnderwaterCommunicationNetwork"/>
                     <rdf:Description rdf:about="https://www.w3id.org/SOCNO#WirelessSensorNetwork"/>
                     <owl:Restriction>
-                        <owl:onProperty rdf:resource="https://www.w3id.org/SOCNO#usesCommunicationTechnology"/>
+                        <owl:onProperty rdf:resource="https://www.w3id.org/SOCNO#usesNetworkTechnology"/>
                         <owl:someValuesFrom rdf:resource="https://www.w3id.org/SOCNO#UnderwaterWirelessCommunicationTechnology"/>
                     </owl:Restriction>
                 </owl:intersectionOf>
@@ -2756,8 +3082,14 @@
     <!-- https://www.w3id.org/SOCNO#UnmotorizedVessel -->
 
     <owl:Class rdf:about="https://www.w3id.org/SOCNO#UnmotorizedVessel">
-        <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#UnmotorizedVehicle"/>
-        <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#Vessel"/>
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="https://www.w3id.org/SOCNO#UnmotorizedVehicle"/>
+                    <rdf:Description rdf:about="https://www.w3id.org/SOCNO#Vessel"/>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
         <rdfs:label xml:lang="en">Unmotorized vessel</rdfs:label>
     </owl:Class>
     
@@ -2766,6 +3098,7 @@
     <!-- https://www.w3id.org/SOCNO#Vehicle -->
 
     <owl:Class rdf:about="https://www.w3id.org/SOCNO#Vehicle">
+        <rdfs:subClassOf rdf:resource="http://schema.org/Vehicle"/>
         <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#Platform"/>
         <rdfs:label xml:lang="en">Vehicle</rdfs:label>
     </owl:Class>
@@ -2802,13 +3135,17 @@
     <!-- https://www.w3id.org/SOCNO#VisibleLightCommunicationTechnology -->
 
     <owl:Class rdf:about="https://www.w3id.org/SOCNO#VisibleLightCommunicationTechnology">
-        <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#OpticalWirelessCommunicationTechnology"/>
-        <rdfs:subClassOf>
-            <owl:Restriction>
-                <owl:onProperty rdf:resource="https://www.w3id.org/SOCNO#usesChannelType"/>
-                <owl:someValuesFrom rdf:resource="https://www.w3id.org/SOCNO#VisibleLightCommunicationChannel"/>
-            </owl:Restriction>
-        </rdfs:subClassOf>
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="https://www.w3id.org/SOCNO#OpticalWirelessCommunicationTechnology"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="https://www.w3id.org/SOCNO#usesChannelType"/>
+                        <owl:someValuesFrom rdf:resource="https://www.w3id.org/SOCNO#VisibleLightCommunicationChannel"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
         <rdfs:label xml:lang="en">Visible light communication technology</rdfs:label>
         <skos:altLabel xml:lang="en">VLC</skos:altLabel>
     </owl:Class>
@@ -2836,13 +3173,17 @@
     <!-- https://www.w3id.org/SOCNO#WiredCommunicationTechnology -->
 
     <owl:Class rdf:about="https://www.w3id.org/SOCNO#WiredCommunicationTechnology">
-        <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#CommunicationTechnology"/>
-        <rdfs:subClassOf>
-            <owl:Restriction>
-                <owl:onProperty rdf:resource="https://www.w3id.org/SOCNO#usesChannelType"/>
-                <owl:someValuesFrom rdf:resource="https://www.w3id.org/SOCNO#WiredCommunicationChannel"/>
-            </owl:Restriction>
-        </rdfs:subClassOf>
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="https://www.w3id.org/SOCNO#CommunicationTechnology"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="https://www.w3id.org/SOCNO#usesChannelType"/>
+                        <owl:someValuesFrom rdf:resource="https://www.w3id.org/SOCNO#WiredCommunicationChannel"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
         <rdfs:label xml:lang="en">Wired communication technology</rdfs:label>
     </owl:Class>
     
@@ -2860,7 +3201,7 @@
                         <owl:someValuesFrom rdf:resource="https://www.w3id.org/SOCNO#SensorNode"/>
                     </owl:Restriction>
                     <owl:Restriction>
-                        <owl:onProperty rdf:resource="https://www.w3id.org/SOCNO#usesCommunicationTechnology"/>
+                        <owl:onProperty rdf:resource="https://www.w3id.org/SOCNO#usesNetworkTechnology"/>
                         <owl:someValuesFrom rdf:resource="https://www.w3id.org/SOCNO#WiredCommunicationTechnology"/>
                     </owl:Restriction>
                 </owl:intersectionOf>
@@ -2884,13 +3225,17 @@
     <!-- https://www.w3id.org/SOCNO#WirelessCommunicationTechnology -->
 
     <owl:Class rdf:about="https://www.w3id.org/SOCNO#WirelessCommunicationTechnology">
-        <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#CommunicationTechnology"/>
-        <rdfs:subClassOf>
-            <owl:Restriction>
-                <owl:onProperty rdf:resource="https://www.w3id.org/SOCNO#usesChannelType"/>
-                <owl:someValuesFrom rdf:resource="https://www.w3id.org/SOCNO#WirelessCommunicationChannel"/>
-            </owl:Restriction>
-        </rdfs:subClassOf>
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="https://www.w3id.org/SOCNO#CommunicationTechnology"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="https://www.w3id.org/SOCNO#usesChannelType"/>
+                        <owl:someValuesFrom rdf:resource="https://www.w3id.org/SOCNO#WirelessCommunicationChannel"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
         <rdfs:label xml:lang="en">Wireless communication technology</rdfs:label>
     </owl:Class>
     
@@ -2908,7 +3253,7 @@
                         <owl:someValuesFrom rdf:resource="https://www.w3id.org/SOCNO#SensorNode"/>
                     </owl:Restriction>
                     <owl:Restriction>
-                        <owl:onProperty rdf:resource="https://www.w3id.org/SOCNO#usesCommunicationTechnology"/>
+                        <owl:onProperty rdf:resource="https://www.w3id.org/SOCNO#usesNetworkTechnology"/>
                         <owl:someValuesFrom rdf:resource="https://www.w3id.org/SOCNO#WirelessCommunicationTechnology"/>
                     </owl:Restriction>
                 </owl:intersectionOf>
@@ -3142,6 +3487,60 @@
         <rdf:type rdf:resource="https://www.w3id.org/SOCNO#OperatingDomain"/>
         <rdfs:label xml:lang="en">Underwater operating domain</rdfs:label>
     </owl:NamedIndividual>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // General axioms
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    <rdf:Description>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDisjointClasses"/>
+        <owl:members rdf:parseType="Collection">
+            <rdf:Description rdf:about="https://www.w3id.org/SOCNO#CommunicationChannel"/>
+            <rdf:Description rdf:about="https://www.w3id.org/SOCNO#CommunicationMedium"/>
+            <rdf:Description rdf:about="https://www.w3id.org/SOCNO#CommunicationTechnology"/>
+        </owl:members>
+    </rdf:Description>
+    <rdf:Description>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDifferent"/>
+        <owl:distinctMembers rdf:parseType="Collection">
+            <rdf:Description rdf:about="https://www.w3id.org/SOCNO#ActuatorRole"/>
+            <rdf:Description rdf:about="https://www.w3id.org/SOCNO#ClusterHeadRole"/>
+            <rdf:Description rdf:about="https://www.w3id.org/SOCNO#CoordinatorRole"/>
+            <rdf:Description rdf:about="https://www.w3id.org/SOCNO#EdgeProcessingRole"/>
+            <rdf:Description rdf:about="https://www.w3id.org/SOCNO#GatewayRole"/>
+            <rdf:Description rdf:about="https://www.w3id.org/SOCNO#RelayRole"/>
+            <rdf:Description rdf:about="https://www.w3id.org/SOCNO#RepeaterRole"/>
+            <rdf:Description rdf:about="https://www.w3id.org/SOCNO#RouterRole"/>
+            <rdf:Description rdf:about="https://www.w3id.org/SOCNO#SensorRole"/>
+            <rdf:Description rdf:about="https://www.w3id.org/SOCNO#SinkRole"/>
+            <rdf:Description rdf:about="https://www.w3id.org/SOCNO#SourceRole"/>
+        </owl:distinctMembers>
+    </rdf:Description>
+    <rdf:Description>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDifferent"/>
+        <owl:distinctMembers rdf:parseType="Collection">
+            <rdf:Description rdf:about="https://www.w3id.org/SOCNO#AerialDomain"/>
+            <rdf:Description rdf:about="https://www.w3id.org/SOCNO#LandDomain"/>
+            <rdf:Description rdf:about="https://www.w3id.org/SOCNO#SeafloorDomain"/>
+            <rdf:Description rdf:about="https://www.w3id.org/SOCNO#SurfaceDomain"/>
+            <rdf:Description rdf:about="https://www.w3id.org/SOCNO#UnderwaterDomain"/>
+        </owl:distinctMembers>
+    </rdf:Description>
+    <rdf:Description>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDifferent"/>
+        <owl:distinctMembers rdf:parseType="Collection">
+            <rdf:Description rdf:about="https://www.w3id.org/SOCNO#AutomatedControlMode"/>
+            <rdf:Description rdf:about="https://www.w3id.org/SOCNO#AutonomousControlMode"/>
+            <rdf:Description rdf:about="https://www.w3id.org/SOCNO#ManualControlMode"/>
+            <rdf:Description rdf:about="https://www.w3id.org/SOCNO#RemoteOperationMode"/>
+        </owl:distinctMembers>
+    </rdf:Description>
 </rdf:RDF>
 
 

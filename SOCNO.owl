@@ -153,6 +153,9 @@
         <Class IRI="#CommunicationChannel"/>
     </Declaration>
     <Declaration>
+        <Class IRI="#CommunicationEcosystem"/>
+    </Declaration>
+    <Declaration>
         <Class IRI="#CommunicationEntity"/>
     </Declaration>
     <Declaration>
@@ -235,6 +238,9 @@
     </Declaration>
     <Declaration>
         <Class IRI="#HybridUnderwaterCommunicationTechnology"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#HybridUnderwaterSensorNetwork"/>
     </Declaration>
     <Declaration>
         <Class IRI="#HybridVehicle"/>
@@ -369,9 +375,6 @@
         <Class IRI="#SinkNode"/>
     </Declaration>
     <Declaration>
-        <Class IRI="#SmartOceanCommunicationNetwork"/>
-    </Declaration>
-    <Declaration>
         <Class IRI="#SourceNode"/>
     </Declaration>
     <Declaration>
@@ -444,10 +447,16 @@
         <Class IRI="#UnderwaterCopperCableCommunicationTechnology"/>
     </Declaration>
     <Declaration>
+        <Class IRI="#UnderwaterCopperCableSensorNetwork"/>
+    </Declaration>
+    <Declaration>
         <Class IRI="#UnderwaterDockingStation"/>
     </Declaration>
     <Declaration>
         <Class IRI="#UnderwaterFiberOpticCommunicationTechnology"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#UnderwaterFiberOpticSensorNetwork"/>
     </Declaration>
     <Declaration>
         <Class IRI="#UnderwaterGlider"/>
@@ -615,9 +624,6 @@
         <ObjectProperty IRI="#hasCommunicationInterface"/>
     </Declaration>
     <Declaration>
-        <ObjectProperty IRI="#hasCommunicationSubsystem"/>
-    </Declaration>
-    <Declaration>
         <ObjectProperty IRI="#hasCommunicationSystem"/>
     </Declaration>
     <Declaration>
@@ -627,7 +633,13 @@
         <ObjectProperty IRI="#hasControlSystem"/>
     </Declaration>
     <Declaration>
+        <ObjectProperty IRI="#hasLink"/>
+    </Declaration>
+    <Declaration>
         <ObjectProperty IRI="#hasMember"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#hasNetwork"/>
     </Declaration>
     <Declaration>
         <ObjectProperty IRI="#hasNetworkNode"/>
@@ -639,22 +651,19 @@
         <ObjectProperty IRI="#hasNode"/>
     </Declaration>
     <Declaration>
-        <ObjectProperty IRI="#hasReceivingSystem"/>
+        <ObjectProperty IRI="#hasReceivingInterface"/>
     </Declaration>
     <Declaration>
         <ObjectProperty IRI="#hasRoleAssignment"/>
     </Declaration>
     <Declaration>
-        <ObjectProperty IRI="#hasSubsystem"/>
+        <ObjectProperty IRI="#hasSubSystem"/>
     </Declaration>
     <Declaration>
-        <ObjectProperty IRI="#hasTransmittingSystem"/>
+        <ObjectProperty IRI="#hasTransmittingInterface"/>
     </Declaration>
     <Declaration>
         <ObjectProperty IRI="#isCommunicationInterfaceOf"/>
-    </Declaration>
-    <Declaration>
-        <ObjectProperty IRI="#isCommunicationSubsystemOf"/>
     </Declaration>
     <Declaration>
         <ObjectProperty IRI="#isCommunicationSystemOf"/>
@@ -664,6 +673,9 @@
     </Declaration>
     <Declaration>
         <ObjectProperty IRI="#isControlSystemOf"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#isLinkOfNetwork"/>
     </Declaration>
     <Declaration>
         <ObjectProperty IRI="#isMemberOf"/>
@@ -699,6 +711,9 @@
         <ObjectProperty IRI="#roleInNetwork"/>
     </Declaration>
     <Declaration>
+        <ObjectProperty IRI="#supportsCommunicationDomain"/>
+    </Declaration>
+    <Declaration>
         <ObjectProperty IRI="#supportsCommunicationTechnology"/>
     </Declaration>
     <Declaration>
@@ -720,10 +735,16 @@
         <ObjectProperty IRI="#usesCommunicationMedium"/>
     </Declaration>
     <Declaration>
+        <ObjectProperty IRI="#usesCommunicationSystem"/>
+    </Declaration>
+    <Declaration>
         <ObjectProperty IRI="#usesCommunicationTechnology"/>
     </Declaration>
     <Declaration>
         <ObjectProperty IRI="#usesControlMode"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#usesNetworkTechnology"/>
     </Declaration>
     <Declaration>
         <NamedIndividual IRI="https://orcid.org/0000-0003-3458-4748"/>
@@ -822,14 +843,6 @@
         <Datatype abbreviatedIRI="xsd:date"/>
     </Declaration>
     <EquivalentClasses>
-        <Class abbreviatedIRI="schema:Vehicle"/>
-        <Class IRI="#Vehicle"/>
-    </EquivalentClasses>
-    <EquivalentClasses>
-        <Class abbreviatedIRI="sosa:Platform"/>
-        <Class IRI="#Platform"/>
-    </EquivalentClasses>
-    <EquivalentClasses>
         <Class IRI="#ASV"/>
         <ObjectIntersectionOf>
             <Class IRI="#AutonomousVehicle"/>
@@ -844,13 +857,19 @@
         </ObjectIntersectionOf>
     </EquivalentClasses>
     <EquivalentClasses>
+        <Class IRI="#AcousticCommunicationTechnology"/>
+        <ObjectIntersectionOf>
+            <Class IRI="#WirelessCommunicationTechnology"/>
+            <ObjectSomeValuesFrom>
+                <ObjectProperty IRI="#usesChannelType"/>
+                <Class IRI="#AcousticCommunicationChannel"/>
+            </ObjectSomeValuesFrom>
+        </ObjectIntersectionOf>
+    </EquivalentClasses>
+    <EquivalentClasses>
         <Class IRI="#ActuatorNode"/>
         <ObjectIntersectionOf>
             <Class IRI="#NetworkNode"/>
-            <ObjectSomeValuesFrom>
-                <ObjectProperty abbreviatedIRI="ssn:hasSubSystem"/>
-                <Class abbreviatedIRI="sosa:Actuator"/>
-            </ObjectSomeValuesFrom>
             <ObjectHasValue>
                 <ObjectProperty IRI="#hasNetworkRole"/>
                 <NamedIndividual IRI="#ActuatorRole"/>
@@ -888,6 +907,20 @@
         </ObjectIntersectionOf>
     </EquivalentClasses>
     <EquivalentClasses>
+        <Class IRI="#BionicSwarm"/>
+        <ObjectIntersectionOf>
+            <Class IRI="#Swarm"/>
+            <ObjectAllValuesFrom>
+                <ObjectProperty IRI="#hasMember"/>
+                <Class IRI="#BionicPlatform"/>
+            </ObjectAllValuesFrom>
+            <ObjectMinCardinality cardinality="2">
+                <ObjectProperty IRI="#hasMember"/>
+                <Class IRI="#BionicPlatform"/>
+            </ObjectMinCardinality>
+        </ObjectIntersectionOf>
+    </EquivalentClasses>
+    <EquivalentClasses>
         <Class IRI="#ClusterHeadNode"/>
         <ObjectIntersectionOf>
             <Class IRI="#NetworkNode"/>
@@ -895,6 +928,13 @@
                 <ObjectProperty IRI="#hasNetworkRole"/>
                 <NamedIndividual IRI="#ClusterHeadRole"/>
             </ObjectHasValue>
+        </ObjectIntersectionOf>
+    </EquivalentClasses>
+    <EquivalentClasses>
+        <Class IRI="#ControlStation"/>
+        <ObjectIntersectionOf>
+            <Class IRI="#Controller"/>
+            <Class IRI="#Station"/>
         </ObjectIntersectionOf>
     </EquivalentClasses>
     <EquivalentClasses>
@@ -908,6 +948,26 @@
         </ObjectIntersectionOf>
     </EquivalentClasses>
     <EquivalentClasses>
+        <Class IRI="#CopperCableCommunicationChannel"/>
+        <ObjectIntersectionOf>
+            <Class IRI="#WiredCommunicationChannel"/>
+            <ObjectSomeValuesFrom>
+                <ObjectProperty IRI="#usesCommunicationMedium"/>
+                <Class IRI="#CopperConductorMedium"/>
+            </ObjectSomeValuesFrom>
+        </ObjectIntersectionOf>
+    </EquivalentClasses>
+    <EquivalentClasses>
+        <Class IRI="#CopperCableCommunicationTechnology"/>
+        <ObjectIntersectionOf>
+            <Class IRI="#WiredCommunicationTechnology"/>
+            <ObjectSomeValuesFrom>
+                <ObjectProperty IRI="#usesChannelType"/>
+                <Class IRI="#CopperCableCommunicationChannel"/>
+            </ObjectSomeValuesFrom>
+        </ObjectIntersectionOf>
+    </EquivalentClasses>
+    <EquivalentClasses>
         <Class IRI="#EdgeProcessingNode"/>
         <ObjectIntersectionOf>
             <Class IRI="#NetworkNode"/>
@@ -918,6 +978,16 @@
         </ObjectIntersectionOf>
     </EquivalentClasses>
     <EquivalentClasses>
+        <Class IRI="#FiberOpticCommunicationTechnology"/>
+        <ObjectIntersectionOf>
+            <Class IRI="#WiredCommunicationTechnology"/>
+            <ObjectSomeValuesFrom>
+                <ObjectProperty IRI="#usesChannelType"/>
+                <Class IRI="#OpticalFiberCommunicationChannel"/>
+            </ObjectSomeValuesFrom>
+        </ObjectIntersectionOf>
+    </EquivalentClasses>
+    <EquivalentClasses>
         <Class IRI="#GatewayNode"/>
         <ObjectIntersectionOf>
             <Class IRI="#NetworkNode"/>
@@ -925,6 +995,13 @@
                 <ObjectProperty IRI="#hasNetworkRole"/>
                 <NamedIndividual IRI="#GatewayRole"/>
             </ObjectHasValue>
+        </ObjectIntersectionOf>
+    </EquivalentClasses>
+    <EquivalentClasses>
+        <Class IRI="#HOV"/>
+        <ObjectIntersectionOf>
+            <Class IRI="#MannedVehicle"/>
+            <Class IRI="#UnderwaterVehicle"/>
         </ObjectIntersectionOf>
     </EquivalentClasses>
     <EquivalentClasses>
@@ -942,36 +1019,57 @@
         </ObjectIntersectionOf>
     </EquivalentClasses>
     <EquivalentClasses>
-        <Class IRI="#InternetOfUnderwaterThings"/>
+        <Class IRI="#HybridUnderwaterCommunicationTechnology"/>
         <ObjectIntersectionOf>
-            <Class IRI="#SmartOceanCommunicationNetwork"/>
-            <Class IRI="#UnderwaterCommunicationNetwork"/>
-            <ObjectSomeValuesFrom>
-                <ObjectProperty IRI="#hasNode"/>
-                <Class IRI="#GatewayNode"/>
-            </ObjectSomeValuesFrom>
-            <ObjectSomeValuesFrom>
-                <ObjectProperty IRI="#hasNode"/>
-                <Class IRI="#SensorNode"/>
-            </ObjectSomeValuesFrom>
-            <ObjectSomeValuesFrom>
-                <ObjectProperty IRI="#usesCommunicationTechnology"/>
-                <Class IRI="#UnderwaterCommunicationTechnology"/>
-            </ObjectSomeValuesFrom>
+            <Class IRI="#UnderwaterCommunicationTechnology"/>
             <ObjectMinCardinality cardinality="2">
-                <ObjectProperty IRI="#hasNode"/>
-                <Class IRI="#NetworkNode"/>
+                <ObjectProperty IRI="#usesChannelType"/>
+                <Class IRI="#CommunicationChannel"/>
             </ObjectMinCardinality>
         </ObjectIntersectionOf>
     </EquivalentClasses>
     <EquivalentClasses>
-        <Class IRI="#MultiTechnologyCommunicationSystem"/>
+        <Class IRI="#HybridUnderwaterSensorNetwork"/>
         <ObjectIntersectionOf>
-            <Class IRI="#CommunicationSystem"/>
-            <ObjectMinCardinality cardinality="2">
-                <ObjectProperty IRI="#usesCommunicationTechnology"/>
-                <Class IRI="#CommunicationTechnology"/>
-            </ObjectMinCardinality>
+            <Class IRI="#UnderwaterWiredSensorNetwork"/>
+            <Class IRI="#UnderwaterWirelessSensorNetwork"/>
+        </ObjectIntersectionOf>
+    </EquivalentClasses>
+    <EquivalentClasses>
+        <Class IRI="#InfraredCommunicationTechnology"/>
+        <ObjectIntersectionOf>
+            <Class IRI="#OpticalWirelessCommunicationTechnology"/>
+            <ObjectSomeValuesFrom>
+                <ObjectProperty IRI="#usesChannelType"/>
+                <Class IRI="#InfraredCommunicationChannel"/>
+            </ObjectSomeValuesFrom>
+        </ObjectIntersectionOf>
+    </EquivalentClasses>
+    <EquivalentClasses>
+        <Class IRI="#LandBasedStation"/>
+        <ObjectIntersectionOf>
+            <Class IRI="#Station"/>
+            <ObjectHasValue>
+                <ObjectProperty IRI="#supportsOperatingDomain"/>
+                <NamedIndividual IRI="#LandDomain"/>
+            </ObjectHasValue>
+        </ObjectIntersectionOf>
+    </EquivalentClasses>
+    <EquivalentClasses>
+        <Class IRI="#MagneticInductionCommunicationTechnology"/>
+        <ObjectIntersectionOf>
+            <Class IRI="#WirelessCommunicationTechnology"/>
+            <ObjectSomeValuesFrom>
+                <ObjectProperty IRI="#usesChannelType"/>
+                <Class IRI="#MagneticInductionCommunicationChannel"/>
+            </ObjectSomeValuesFrom>
+        </ObjectIntersectionOf>
+    </EquivalentClasses>
+    <EquivalentClasses>
+        <Class IRI="#MotorizedVessel"/>
+        <ObjectIntersectionOf>
+            <Class IRI="#MotorizedVehicle"/>
+            <Class IRI="#Vessel"/>
         </ObjectIntersectionOf>
     </EquivalentClasses>
     <EquivalentClasses>
@@ -985,10 +1083,47 @@
         </ObjectIntersectionOf>
     </EquivalentClasses>
     <EquivalentClasses>
+        <Class IRI="#OpticalFiberCommunicationChannel"/>
+        <ObjectIntersectionOf>
+            <Class IRI="#WiredCommunicationChannel"/>
+            <ObjectSomeValuesFrom>
+                <ObjectProperty IRI="#usesCommunicationMedium"/>
+                <Class IRI="#OpticalFiberMedium"/>
+            </ObjectSomeValuesFrom>
+        </ObjectIntersectionOf>
+    </EquivalentClasses>
+    <EquivalentClasses>
+        <Class IRI="#OpticalWirelessCommunicationTechnology"/>
+        <ObjectIntersectionOf>
+            <Class IRI="#WirelessCommunicationTechnology"/>
+            <ObjectSomeValuesFrom>
+                <ObjectProperty IRI="#usesChannelType"/>
+                <Class IRI="#OpticalCommunicationChannel"/>
+            </ObjectSomeValuesFrom>
+        </ObjectIntersectionOf>
+    </EquivalentClasses>
+    <EquivalentClasses>
         <Class IRI="#ROV"/>
         <ObjectIntersectionOf>
             <Class IRI="#RemotelyOperatedVehicle"/>
             <Class IRI="#UUV"/>
+        </ObjectIntersectionOf>
+    </EquivalentClasses>
+    <EquivalentClasses>
+        <Class IRI="#ROV-AUV"/>
+        <ObjectIntersectionOf>
+            <Class IRI="#AUV"/>
+            <Class IRI="#ROV"/>
+        </ObjectIntersectionOf>
+    </EquivalentClasses>
+    <EquivalentClasses>
+        <Class IRI="#RadioFrequencyCommunicationTechnology"/>
+        <ObjectIntersectionOf>
+            <Class IRI="#WirelessCommunicationTechnology"/>
+            <ObjectSomeValuesFrom>
+                <ObjectProperty IRI="#usesChannelType"/>
+                <Class IRI="#RadioFrequencyCommunicationChannel"/>
+            </ObjectSomeValuesFrom>
         </ObjectIntersectionOf>
     </EquivalentClasses>
     <EquivalentClasses>
@@ -1045,10 +1180,6 @@
         <Class IRI="#SensorNode"/>
         <ObjectIntersectionOf>
             <Class IRI="#NetworkNode"/>
-            <ObjectSomeValuesFrom>
-                <ObjectProperty abbreviatedIRI="ssn:hasSubSystem"/>
-                <Class abbreviatedIRI="sosa:Sensor"/>
-            </ObjectSomeValuesFrom>
             <ObjectHasValue>
                 <ObjectProperty IRI="#hasNetworkRole"/>
                 <NamedIndividual IRI="#SensorRole"/>
@@ -1076,6 +1207,33 @@
         </ObjectIntersectionOf>
     </EquivalentClasses>
     <EquivalentClasses>
+        <Class IRI="#SubmergedBuoy"/>
+        <ObjectIntersectionOf>
+            <Class IRI="#Buoy"/>
+            <ObjectHasValue>
+                <ObjectProperty IRI="#supportsOperatingDomain"/>
+                <NamedIndividual IRI="#UnderwaterDomain"/>
+            </ObjectHasValue>
+        </ObjectIntersectionOf>
+    </EquivalentClasses>
+    <EquivalentClasses>
+        <Class IRI="#SurfaceBuoy"/>
+        <ObjectIntersectionOf>
+            <Class IRI="#Buoy"/>
+            <ObjectHasValue>
+                <ObjectProperty IRI="#supportsOperatingDomain"/>
+                <NamedIndividual IRI="#SurfaceDomain"/>
+            </ObjectHasValue>
+        </ObjectIntersectionOf>
+    </EquivalentClasses>
+    <EquivalentClasses>
+        <Class IRI="#SurfaceGlider"/>
+        <ObjectIntersectionOf>
+            <Class IRI="#ASV"/>
+            <Class IRI="#Glider"/>
+        </ObjectIntersectionOf>
+    </EquivalentClasses>
+    <EquivalentClasses>
         <Class IRI="#SurfaceVehicle"/>
         <ObjectIntersectionOf>
             <Class IRI="#Vehicle"/>
@@ -1086,11 +1244,39 @@
         </ObjectIntersectionOf>
     </EquivalentClasses>
     <EquivalentClasses>
+        <Class IRI="#Transceiver"/>
+        <ObjectIntersectionOf>
+            <Class IRI="#Receiver"/>
+            <Class IRI="#Transmitter"/>
+        </ObjectIntersectionOf>
+    </EquivalentClasses>
+    <EquivalentClasses>
         <Class IRI="#UAV"/>
         <ObjectIntersectionOf>
             <Class IRI="#AerialVehicle"/>
             <Class IRI="#RobotVehicle"/>
             <Class IRI="#UnmannedVehicle"/>
+        </ObjectIntersectionOf>
+    </EquivalentClasses>
+    <EquivalentClasses>
+        <Class IRI="#UAV-AUV"/>
+        <ObjectIntersectionOf>
+            <Class IRI="#AUV"/>
+            <Class IRI="#UAV"/>
+        </ObjectIntersectionOf>
+    </EquivalentClasses>
+    <EquivalentClasses>
+        <Class IRI="#UBR"/>
+        <ObjectIntersectionOf>
+            <Class IRI="#RobotVehicle"/>
+            <Class IRI="#UBV"/>
+        </ObjectIntersectionOf>
+    </EquivalentClasses>
+    <EquivalentClasses>
+        <Class IRI="#UBV"/>
+        <ObjectIntersectionOf>
+            <Class IRI="#BionicVehicle"/>
+            <Class IRI="#UnderwaterVehicle"/>
         </ObjectIntersectionOf>
     </EquivalentClasses>
     <EquivalentClasses>
@@ -1110,6 +1296,47 @@
         </ObjectIntersectionOf>
     </EquivalentClasses>
     <EquivalentClasses>
+        <Class IRI="#UUVS"/>
+        <ObjectIntersectionOf>
+            <Class IRI="#Swarm"/>
+            <ObjectAllValuesFrom>
+                <ObjectProperty IRI="#hasMember"/>
+                <Class IRI="#UUV"/>
+            </ObjectAllValuesFrom>
+            <ObjectMinCardinality cardinality="2">
+                <ObjectProperty IRI="#hasMember"/>
+                <Class IRI="#UUV"/>
+            </ObjectMinCardinality>
+        </ObjectIntersectionOf>
+    </EquivalentClasses>
+    <EquivalentClasses>
+        <Class IRI="#UnderwaterAcousticCommunicationChannel"/>
+        <ObjectIntersectionOf>
+            <Class IRI="#AcousticCommunicationChannel"/>
+            <Class IRI="#UnderwaterWirelessCommunicationChannel"/>
+        </ObjectIntersectionOf>
+    </EquivalentClasses>
+    <EquivalentClasses>
+        <Class IRI="#UnderwaterAcousticSensorNetwork"/>
+        <ObjectIntersectionOf>
+            <Class IRI="#UnderwaterWirelessSensorNetwork"/>
+            <ObjectSomeValuesFrom>
+                <ObjectProperty IRI="#usesNetworkTechnology"/>
+                <Class IRI="#UnderwaterWirelessAcousticCommunicationTechnology"/>
+            </ObjectSomeValuesFrom>
+        </ObjectIntersectionOf>
+    </EquivalentClasses>
+    <EquivalentClasses>
+        <Class IRI="#UnderwaterCommunicationChannel"/>
+        <ObjectIntersectionOf>
+            <Class IRI="#CommunicationChannel"/>
+            <ObjectHasValue>
+                <ObjectProperty IRI="#supportsCommunicationDomain"/>
+                <NamedIndividual IRI="#UnderwaterDomain"/>
+            </ObjectHasValue>
+        </ObjectIntersectionOf>
+    </EquivalentClasses>
+    <EquivalentClasses>
         <Class IRI="#UnderwaterCommunicationNetwork"/>
         <ObjectIntersectionOf>
             <Class IRI="#CommunicationNetwork"/>
@@ -1124,9 +1351,196 @@
         <ObjectIntersectionOf>
             <Class IRI="#CommunicationSystem"/>
             <ObjectSomeValuesFrom>
-                <ObjectProperty IRI="#usesCommunicationTechnology"/>
-                <Class IRI="#UnderwaterCommunicationTechnology"/>
+                <ObjectProperty IRI="#hasCommunicationInterface"/>
+                <ObjectSomeValuesFrom>
+                    <ObjectProperty IRI="#supportsCommunicationTechnology"/>
+                    <Class IRI="#UnderwaterCommunicationTechnology"/>
+                </ObjectSomeValuesFrom>
             </ObjectSomeValuesFrom>
+        </ObjectIntersectionOf>
+    </EquivalentClasses>
+    <EquivalentClasses>
+        <Class IRI="#UnderwaterCommunicationTechnology"/>
+        <ObjectIntersectionOf>
+            <Class IRI="#CommunicationTechnology"/>
+            <ObjectSomeValuesFrom>
+                <ObjectProperty IRI="#usesChannelType"/>
+                <Class IRI="#UnderwaterCommunicationChannel"/>
+            </ObjectSomeValuesFrom>
+        </ObjectIntersectionOf>
+    </EquivalentClasses>
+    <EquivalentClasses>
+        <Class IRI="#UnderwaterCopperCableCommunicationChannel"/>
+        <ObjectIntersectionOf>
+            <Class IRI="#CopperCableCommunicationChannel"/>
+            <Class IRI="#UnderwaterWiredCommunicationChannel"/>
+        </ObjectIntersectionOf>
+    </EquivalentClasses>
+    <EquivalentClasses>
+        <Class IRI="#UnderwaterCopperCableCommunicationTechnology"/>
+        <ObjectIntersectionOf>
+            <Class IRI="#CopperCableCommunicationTechnology"/>
+            <Class IRI="#UnderwaterWiredCommunicationTechnology"/>
+            <ObjectSomeValuesFrom>
+                <ObjectProperty IRI="#usesChannelType"/>
+                <Class IRI="#UnderwaterCopperCableCommunicationChannel"/>
+            </ObjectSomeValuesFrom>
+        </ObjectIntersectionOf>
+    </EquivalentClasses>
+    <EquivalentClasses>
+        <Class IRI="#UnderwaterCopperCableSensorNetwork"/>
+        <ObjectIntersectionOf>
+            <Class IRI="#UnderwaterWiredSensorNetwork"/>
+            <ObjectSomeValuesFrom>
+                <ObjectProperty IRI="#usesNetworkTechnology"/>
+                <Class IRI="#UnderwaterCopperCableCommunicationTechnology"/>
+            </ObjectSomeValuesFrom>
+        </ObjectIntersectionOf>
+    </EquivalentClasses>
+    <EquivalentClasses>
+        <Class IRI="#UnderwaterFiberOpticCommunicationTechnology"/>
+        <ObjectIntersectionOf>
+            <Class IRI="#FiberOpticCommunicationTechnology"/>
+            <Class IRI="#UnderwaterWiredCommunicationTechnology"/>
+            <ObjectSomeValuesFrom>
+                <ObjectProperty IRI="#usesChannelType"/>
+                <Class IRI="#UnderwaterOpticalFiberCommunicationChannel"/>
+            </ObjectSomeValuesFrom>
+        </ObjectIntersectionOf>
+    </EquivalentClasses>
+    <EquivalentClasses>
+        <Class IRI="#UnderwaterFiberOpticSensorNetwork"/>
+        <ObjectIntersectionOf>
+            <Class IRI="#UnderwaterWiredSensorNetwork"/>
+            <ObjectSomeValuesFrom>
+                <ObjectProperty IRI="#usesNetworkTechnology"/>
+                <Class IRI="#UnderwaterFiberOpticCommunicationTechnology"/>
+            </ObjectSomeValuesFrom>
+        </ObjectIntersectionOf>
+    </EquivalentClasses>
+    <EquivalentClasses>
+        <Class IRI="#UnderwaterGlider"/>
+        <ObjectIntersectionOf>
+            <Class IRI="#AUV"/>
+            <Class IRI="#Glider"/>
+        </ObjectIntersectionOf>
+    </EquivalentClasses>
+    <EquivalentClasses>
+        <Class IRI="#UnderwaterInfraredCommunicationChannel"/>
+        <ObjectIntersectionOf>
+            <Class IRI="#InfraredCommunicationChannel"/>
+            <Class IRI="#UnderwaterOpticalCommunicationChannel"/>
+        </ObjectIntersectionOf>
+    </EquivalentClasses>
+    <EquivalentClasses>
+        <Class IRI="#UnderwaterInfraredCommunicationTechnology"/>
+        <ObjectIntersectionOf>
+            <Class IRI="#InfraredCommunicationTechnology"/>
+            <Class IRI="#UnderwaterWirelessCommunicationTechnology"/>
+            <ObjectSomeValuesFrom>
+                <ObjectProperty IRI="#usesChannelType"/>
+                <Class IRI="#UnderwaterInfraredCommunicationChannel"/>
+            </ObjectSomeValuesFrom>
+        </ObjectIntersectionOf>
+    </EquivalentClasses>
+    <EquivalentClasses>
+        <Class IRI="#UnderwaterInfraredSensorNetwork"/>
+        <ObjectIntersectionOf>
+            <Class IRI="#UnderwaterOpticalWirelessSensorNetwork"/>
+            <ObjectSomeValuesFrom>
+                <ObjectProperty IRI="#usesNetworkTechnology"/>
+                <Class IRI="#UnderwaterInfraredCommunicationTechnology"/>
+            </ObjectSomeValuesFrom>
+        </ObjectIntersectionOf>
+    </EquivalentClasses>
+    <EquivalentClasses>
+        <Class IRI="#UnderwaterMagneticInductionCommunicationChannel"/>
+        <ObjectIntersectionOf>
+            <Class IRI="#MagneticInductionCommunicationChannel"/>
+            <Class IRI="#UnderwaterWirelessCommunicationChannel"/>
+        </ObjectIntersectionOf>
+    </EquivalentClasses>
+    <EquivalentClasses>
+        <Class IRI="#UnderwaterMagneticInductionCommunicationTechnology"/>
+        <ObjectIntersectionOf>
+            <Class IRI="#MagneticInductionCommunicationTechnology"/>
+            <Class IRI="#UnderwaterWirelessCommunicationTechnology"/>
+            <ObjectSomeValuesFrom>
+                <ObjectProperty IRI="#usesChannelType"/>
+                <Class IRI="#UnderwaterMagneticInductionCommunicationChannel"/>
+            </ObjectSomeValuesFrom>
+        </ObjectIntersectionOf>
+    </EquivalentClasses>
+    <EquivalentClasses>
+        <Class IRI="#UnderwaterMagneticInductionSensorNetwork"/>
+        <ObjectIntersectionOf>
+            <Class IRI="#UnderwaterWirelessSensorNetwork"/>
+            <ObjectSomeValuesFrom>
+                <ObjectProperty IRI="#usesNetworkTechnology"/>
+                <Class IRI="#UnderwaterMagneticInductionCommunicationTechnology"/>
+            </ObjectSomeValuesFrom>
+        </ObjectIntersectionOf>
+    </EquivalentClasses>
+    <EquivalentClasses>
+        <Class IRI="#UnderwaterOpticalCommunicationChannel"/>
+        <ObjectIntersectionOf>
+            <Class IRI="#OpticalCommunicationChannel"/>
+            <Class IRI="#UnderwaterWirelessCommunicationChannel"/>
+        </ObjectIntersectionOf>
+    </EquivalentClasses>
+    <EquivalentClasses>
+        <Class IRI="#UnderwaterOpticalFiberCommunicationChannel"/>
+        <ObjectIntersectionOf>
+            <Class IRI="#OpticalFiberCommunicationChannel"/>
+            <Class IRI="#UnderwaterWiredCommunicationChannel"/>
+        </ObjectIntersectionOf>
+    </EquivalentClasses>
+    <EquivalentClasses>
+        <Class IRI="#UnderwaterOpticalWirelessSensorNetwork"/>
+        <ObjectIntersectionOf>
+            <Class IRI="#UnderwaterWirelessSensorNetwork"/>
+            <ObjectSomeValuesFrom>
+                <ObjectProperty IRI="#usesNetworkTechnology"/>
+                <Class IRI="#UnderwaterWirelessOpticalCommunicationTechnology"/>
+            </ObjectSomeValuesFrom>
+        </ObjectIntersectionOf>
+    </EquivalentClasses>
+    <EquivalentClasses>
+        <Class IRI="#UnderwaterRadioFrequencyCommunicationChannel"/>
+        <ObjectIntersectionOf>
+            <Class IRI="#RadioFrequencyCommunicationChannel"/>
+            <Class IRI="#UnderwaterWirelessCommunicationChannel"/>
+        </ObjectIntersectionOf>
+    </EquivalentClasses>
+    <EquivalentClasses>
+        <Class IRI="#UnderwaterRadioFrequencyCommunicationTechnology"/>
+        <ObjectIntersectionOf>
+            <Class IRI="#RadioFrequencyCommunicationTechnology"/>
+            <Class IRI="#UnderwaterWirelessCommunicationTechnology"/>
+            <ObjectSomeValuesFrom>
+                <ObjectProperty IRI="#usesChannelType"/>
+                <Class IRI="#UnderwaterRadioFrequencyCommunicationChannel"/>
+            </ObjectSomeValuesFrom>
+        </ObjectIntersectionOf>
+    </EquivalentClasses>
+    <EquivalentClasses>
+        <Class IRI="#UnderwaterRadioFrequencySensorNetwork"/>
+        <ObjectIntersectionOf>
+            <Class IRI="#UnderwaterWirelessSensorNetwork"/>
+            <ObjectSomeValuesFrom>
+                <ObjectProperty IRI="#usesNetworkTechnology"/>
+                <Class IRI="#UnderwaterRadioFrequencyCommunicationTechnology"/>
+            </ObjectSomeValuesFrom>
+        </ObjectIntersectionOf>
+    </EquivalentClasses>
+    <EquivalentClasses>
+        <Class IRI="#UnderwaterStation"/>
+        <ObjectIntersectionOf>
+            <Class IRI="#Station"/>
+            <ObjectHasValue>
+                <ObjectProperty IRI="#supportsOperatingDomain"/>
+                <NamedIndividual IRI="#UnderwaterDomain"/>
+            </ObjectHasValue>
         </ObjectIntersectionOf>
     </EquivalentClasses>
     <EquivalentClasses>
@@ -1140,12 +1554,58 @@
         </ObjectIntersectionOf>
     </EquivalentClasses>
     <EquivalentClasses>
+        <Class IRI="#UnderwaterVisibleLightCommunicationChannel"/>
+        <ObjectIntersectionOf>
+            <Class IRI="#UnderwaterOpticalCommunicationChannel"/>
+            <Class IRI="#VisibleLightCommunicationChannel"/>
+        </ObjectIntersectionOf>
+    </EquivalentClasses>
+    <EquivalentClasses>
+        <Class IRI="#UnderwaterVisibleLightCommunicationTechnology"/>
+        <ObjectIntersectionOf>
+            <Class IRI="#UnderwaterWirelessOpticalCommunicationTechnology"/>
+            <Class IRI="#VisibleLightCommunicationTechnology"/>
+            <ObjectSomeValuesFrom>
+                <ObjectProperty IRI="#usesChannelType"/>
+                <Class IRI="#UnderwaterVisibleLightCommunicationChannel"/>
+            </ObjectSomeValuesFrom>
+        </ObjectIntersectionOf>
+    </EquivalentClasses>
+    <EquivalentClasses>
+        <Class IRI="#UnderwaterVisibleLightSensorNetwork"/>
+        <ObjectIntersectionOf>
+            <Class IRI="#UnderwaterOpticalWirelessSensorNetwork"/>
+            <ObjectSomeValuesFrom>
+                <ObjectProperty IRI="#usesNetworkTechnology"/>
+                <Class IRI="#UnderwaterVisibleLightCommunicationTechnology"/>
+            </ObjectSomeValuesFrom>
+        </ObjectIntersectionOf>
+    </EquivalentClasses>
+    <EquivalentClasses>
+        <Class IRI="#UnderwaterWiredCommunicationChannel"/>
+        <ObjectIntersectionOf>
+            <Class IRI="#UnderwaterCommunicationChannel"/>
+            <Class IRI="#WiredCommunicationChannel"/>
+            <ObjectSomeValuesFrom>
+                <ObjectProperty IRI="#usesCommunicationMedium"/>
+                <Class IRI="#CableMedium"/>
+            </ObjectSomeValuesFrom>
+        </ObjectIntersectionOf>
+    </EquivalentClasses>
+    <EquivalentClasses>
+        <Class IRI="#UnderwaterWiredCommunicationTechnology"/>
+        <ObjectIntersectionOf>
+            <Class IRI="#UnderwaterCommunicationTechnology"/>
+            <Class IRI="#WiredCommunicationTechnology"/>
+        </ObjectIntersectionOf>
+    </EquivalentClasses>
+    <EquivalentClasses>
         <Class IRI="#UnderwaterWiredSensorNetwork"/>
         <ObjectIntersectionOf>
             <Class IRI="#UnderwaterCommunicationNetwork"/>
             <Class IRI="#WiredSensorNetwork"/>
             <ObjectSomeValuesFrom>
-                <ObjectProperty IRI="#usesCommunicationTechnology"/>
+                <ObjectProperty IRI="#usesNetworkTechnology"/>
                 <Class IRI="#UnderwaterWiredCommunicationTechnology"/>
             </ObjectSomeValuesFrom>
         </ObjectIntersectionOf>
@@ -1155,9 +1615,41 @@
         <ObjectIntersectionOf>
             <Class IRI="#CommunicationSystem"/>
             <ObjectSomeValuesFrom>
-                <ObjectProperty IRI="#usesCommunicationTechnology"/>
-                <Class IRI="#UnderwaterWirelessAcousticCommunicationTechnology"/>
+                <ObjectProperty IRI="#hasCommunicationInterface"/>
+                <ObjectSomeValuesFrom>
+                    <ObjectProperty IRI="#supportsCommunicationTechnology"/>
+                    <Class IRI="#UnderwaterWirelessAcousticCommunicationTechnology"/>
+                </ObjectSomeValuesFrom>
             </ObjectSomeValuesFrom>
+        </ObjectIntersectionOf>
+    </EquivalentClasses>
+    <EquivalentClasses>
+        <Class IRI="#UnderwaterWirelessAcousticCommunicationTechnology"/>
+        <ObjectIntersectionOf>
+            <Class IRI="#AcousticCommunicationTechnology"/>
+            <Class IRI="#UnderwaterWirelessCommunicationTechnology"/>
+            <ObjectSomeValuesFrom>
+                <ObjectProperty IRI="#usesChannelType"/>
+                <Class IRI="#UnderwaterAcousticCommunicationChannel"/>
+            </ObjectSomeValuesFrom>
+        </ObjectIntersectionOf>
+    </EquivalentClasses>
+    <EquivalentClasses>
+        <Class IRI="#UnderwaterWirelessCommunicationChannel"/>
+        <ObjectIntersectionOf>
+            <Class IRI="#UnderwaterCommunicationChannel"/>
+            <Class IRI="#WirelessCommunicationChannel"/>
+            <ObjectSomeValuesFrom>
+                <ObjectProperty IRI="#usesCommunicationMedium"/>
+                <Class IRI="#WaterMedium"/>
+            </ObjectSomeValuesFrom>
+        </ObjectIntersectionOf>
+    </EquivalentClasses>
+    <EquivalentClasses>
+        <Class IRI="#UnderwaterWirelessCommunicationTechnology"/>
+        <ObjectIntersectionOf>
+            <Class IRI="#UnderwaterCommunicationTechnology"/>
+            <Class IRI="#WirelessCommunicationTechnology"/>
         </ObjectIntersectionOf>
     </EquivalentClasses>
     <EquivalentClasses>
@@ -1165,8 +1657,22 @@
         <ObjectIntersectionOf>
             <Class IRI="#CommunicationSystem"/>
             <ObjectSomeValuesFrom>
-                <ObjectProperty IRI="#usesCommunicationTechnology"/>
-                <Class IRI="#UnderwaterWirelessOpticalCommunicationTechnology"/>
+                <ObjectProperty IRI="#hasCommunicationInterface"/>
+                <ObjectSomeValuesFrom>
+                    <ObjectProperty IRI="#supportsCommunicationTechnology"/>
+                    <Class IRI="#UnderwaterWirelessOpticalCommunicationTechnology"/>
+                </ObjectSomeValuesFrom>
+            </ObjectSomeValuesFrom>
+        </ObjectIntersectionOf>
+    </EquivalentClasses>
+    <EquivalentClasses>
+        <Class IRI="#UnderwaterWirelessOpticalCommunicationTechnology"/>
+        <ObjectIntersectionOf>
+            <Class IRI="#OpticalWirelessCommunicationTechnology"/>
+            <Class IRI="#UnderwaterWirelessCommunicationTechnology"/>
+            <ObjectSomeValuesFrom>
+                <ObjectProperty IRI="#usesChannelType"/>
+                <Class IRI="#UnderwaterOpticalCommunicationChannel"/>
             </ObjectSomeValuesFrom>
         </ObjectIntersectionOf>
     </EquivalentClasses>
@@ -1176,8 +1682,35 @@
             <Class IRI="#UnderwaterCommunicationNetwork"/>
             <Class IRI="#WirelessSensorNetwork"/>
             <ObjectSomeValuesFrom>
-                <ObjectProperty IRI="#usesCommunicationTechnology"/>
+                <ObjectProperty IRI="#usesNetworkTechnology"/>
                 <Class IRI="#UnderwaterWirelessCommunicationTechnology"/>
+            </ObjectSomeValuesFrom>
+        </ObjectIntersectionOf>
+    </EquivalentClasses>
+    <EquivalentClasses>
+        <Class IRI="#UnmotorizedVessel"/>
+        <ObjectIntersectionOf>
+            <Class IRI="#UnmotorizedVehicle"/>
+            <Class IRI="#Vessel"/>
+        </ObjectIntersectionOf>
+    </EquivalentClasses>
+    <EquivalentClasses>
+        <Class IRI="#VisibleLightCommunicationTechnology"/>
+        <ObjectIntersectionOf>
+            <Class IRI="#OpticalWirelessCommunicationTechnology"/>
+            <ObjectSomeValuesFrom>
+                <ObjectProperty IRI="#usesChannelType"/>
+                <Class IRI="#VisibleLightCommunicationChannel"/>
+            </ObjectSomeValuesFrom>
+        </ObjectIntersectionOf>
+    </EquivalentClasses>
+    <EquivalentClasses>
+        <Class IRI="#WiredCommunicationTechnology"/>
+        <ObjectIntersectionOf>
+            <Class IRI="#CommunicationTechnology"/>
+            <ObjectSomeValuesFrom>
+                <ObjectProperty IRI="#usesChannelType"/>
+                <Class IRI="#WiredCommunicationChannel"/>
             </ObjectSomeValuesFrom>
         </ObjectIntersectionOf>
     </EquivalentClasses>
@@ -1190,8 +1723,18 @@
                 <Class IRI="#SensorNode"/>
             </ObjectSomeValuesFrom>
             <ObjectSomeValuesFrom>
-                <ObjectProperty IRI="#usesCommunicationTechnology"/>
+                <ObjectProperty IRI="#usesNetworkTechnology"/>
                 <Class IRI="#WiredCommunicationTechnology"/>
+            </ObjectSomeValuesFrom>
+        </ObjectIntersectionOf>
+    </EquivalentClasses>
+    <EquivalentClasses>
+        <Class IRI="#WirelessCommunicationTechnology"/>
+        <ObjectIntersectionOf>
+            <Class IRI="#CommunicationTechnology"/>
+            <ObjectSomeValuesFrom>
+                <ObjectProperty IRI="#usesChannelType"/>
+                <Class IRI="#WirelessCommunicationChannel"/>
             </ObjectSomeValuesFrom>
         </ObjectIntersectionOf>
     </EquivalentClasses>
@@ -1204,7 +1747,7 @@
                 <Class IRI="#SensorNode"/>
             </ObjectSomeValuesFrom>
             <ObjectSomeValuesFrom>
-                <ObjectProperty IRI="#usesCommunicationTechnology"/>
+                <ObjectProperty IRI="#usesNetworkTechnology"/>
                 <Class IRI="#WirelessCommunicationTechnology"/>
             </ObjectSomeValuesFrom>
         </ObjectIntersectionOf>
@@ -1212,17 +1755,6 @@
     <SubClassOf>
         <Class IRI="#AcousticCommunicationChannel"/>
         <Class IRI="#WirelessCommunicationChannel"/>
-    </SubClassOf>
-    <SubClassOf>
-        <Class IRI="#AcousticCommunicationTechnology"/>
-        <Class IRI="#WirelessCommunicationTechnology"/>
-    </SubClassOf>
-    <SubClassOf>
-        <Class IRI="#AcousticCommunicationTechnology"/>
-        <ObjectSomeValuesFrom>
-            <ObjectProperty IRI="#usesChannelType"/>
-            <Class IRI="#AcousticCommunicationChannel"/>
-        </ObjectSomeValuesFrom>
     </SubClassOf>
     <SubClassOf>
         <Class IRI="#BenthicLander"/>
@@ -1235,24 +1767,6 @@
     <SubClassOf>
         <Class IRI="#BionicPlatform"/>
         <Class IRI="#Platform"/>
-    </SubClassOf>
-    <SubClassOf>
-        <Class IRI="#BionicSwarm"/>
-        <Class IRI="#Swarm"/>
-    </SubClassOf>
-    <SubClassOf>
-        <Class IRI="#BionicSwarm"/>
-        <ObjectAllValuesFrom>
-            <ObjectProperty IRI="#hasMember"/>
-            <Class IRI="#BionicPlatform"/>
-        </ObjectAllValuesFrom>
-    </SubClassOf>
-    <SubClassOf>
-        <Class IRI="#BionicSwarm"/>
-        <ObjectMinCardinality cardinality="2">
-            <ObjectProperty IRI="#hasMember"/>
-            <Class IRI="#BionicPlatform"/>
-        </ObjectMinCardinality>
     </SubClassOf>
     <SubClassOf>
         <Class IRI="#BionicVehicle"/>
@@ -1275,11 +1789,27 @@
         <Class IRI="#CommunicationMedium"/>
     </SubClassOf>
     <SubClassOf>
+        <Class IRI="#CommunicationChannel"/>
+        <Class IRI="#CommunicationEntity"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#CommunicationEcosystem"/>
+        <Class IRI="#CommunicationEntity"/>
+    </SubClassOf>
+    <SubClassOf>
         <Class IRI="#CommunicationInterface"/>
-        <Class IRI="#CommunicationSystem"/>
+        <Class abbreviatedIRI="ssn:System"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#CommunicationInterface"/>
+        <Class IRI="#CommunicationEntity"/>
     </SubClassOf>
     <SubClassOf>
         <Class IRI="#CommunicationLink"/>
+        <Class IRI="#CommunicationEntity"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#CommunicationMedium"/>
         <Class IRI="#CommunicationEntity"/>
     </SubClassOf>
     <SubClassOf>
@@ -1302,12 +1832,8 @@
         <Class IRI="#CommunicationEntity"/>
     </SubClassOf>
     <SubClassOf>
-        <Class IRI="#ControlStation"/>
-        <Class IRI="#Controller"/>
-    </SubClassOf>
-    <SubClassOf>
-        <Class IRI="#ControlStation"/>
-        <Class IRI="#Station"/>
+        <Class IRI="#CommunicationTechnology"/>
+        <Class IRI="#CommunicationEntity"/>
     </SubClassOf>
     <SubClassOf>
         <Class IRI="#ControlSystem"/>
@@ -1318,45 +1844,12 @@
         <Class IRI="#Controller"/>
     </SubClassOf>
     <SubClassOf>
-        <Class IRI="#CopperCableCommunicationChannel"/>
-        <Class IRI="#WiredCommunicationChannel"/>
-    </SubClassOf>
-    <SubClassOf>
-        <Class IRI="#CopperCableCommunicationChannel"/>
-        <ObjectSomeValuesFrom>
-            <ObjectProperty IRI="#usesCommunicationMedium"/>
-            <Class IRI="#CopperConductorMedium"/>
-        </ObjectSomeValuesFrom>
-    </SubClassOf>
-    <SubClassOf>
-        <Class IRI="#CopperCableCommunicationTechnology"/>
-        <Class IRI="#WiredCommunicationTechnology"/>
-    </SubClassOf>
-    <SubClassOf>
-        <Class IRI="#CopperCableCommunicationTechnology"/>
-        <ObjectSomeValuesFrom>
-            <ObjectProperty IRI="#usesChannelType"/>
-            <Class IRI="#CopperCableCommunicationChannel"/>
-        </ObjectSomeValuesFrom>
-    </SubClassOf>
-    <SubClassOf>
         <Class IRI="#CopperConductorMedium"/>
         <Class IRI="#CableMedium"/>
     </SubClassOf>
     <SubClassOf>
         <Class IRI="#ElectromagneticCommunicationChannel"/>
         <Class IRI="#WirelessCommunicationChannel"/>
-    </SubClassOf>
-    <SubClassOf>
-        <Class IRI="#FiberOpticCommunicationTechnology"/>
-        <Class IRI="#WiredCommunicationTechnology"/>
-    </SubClassOf>
-    <SubClassOf>
-        <Class IRI="#FiberOpticCommunicationTechnology"/>
-        <ObjectSomeValuesFrom>
-            <ObjectProperty IRI="#usesChannelType"/>
-            <Class IRI="#OpticalFiberCommunicationChannel"/>
-        </ObjectSomeValuesFrom>
     </SubClassOf>
     <SubClassOf>
         <Class IRI="#FreshwaterMedium"/>
@@ -1375,27 +1868,8 @@
         <Class IRI="#AUV"/>
     </SubClassOf>
     <SubClassOf>
-        <Class IRI="#HOV"/>
-        <Class IRI="#MannedVehicle"/>
-    </SubClassOf>
-    <SubClassOf>
-        <Class IRI="#HOV"/>
-        <Class IRI="#UnderwaterVehicle"/>
-    </SubClassOf>
-    <SubClassOf>
         <Class IRI="#HumanOperator"/>
         <Class IRI="#Controller"/>
-    </SubClassOf>
-    <SubClassOf>
-        <Class IRI="#HybridUnderwaterCommunicationTechnology"/>
-        <Class IRI="#UnderwaterCommunicationTechnology"/>
-    </SubClassOf>
-    <SubClassOf>
-        <Class IRI="#HybridUnderwaterCommunicationTechnology"/>
-        <ObjectMinCardinality cardinality="2">
-            <ObjectProperty IRI="#usesChannelType"/>
-            <Class IRI="#CommunicationChannel"/>
-        </ObjectMinCardinality>
     </SubClassOf>
     <SubClassOf>
         <Class IRI="#HybridVehicle"/>
@@ -1406,14 +1880,14 @@
         <Class IRI="#OpticalCommunicationChannel"/>
     </SubClassOf>
     <SubClassOf>
-        <Class IRI="#InfraredCommunicationTechnology"/>
-        <Class IRI="#OpticalWirelessCommunicationTechnology"/>
+        <Class IRI="#InternetOfUnderwaterThings"/>
+        <Class IRI="#CommunicationEcosystem"/>
     </SubClassOf>
     <SubClassOf>
-        <Class IRI="#InfraredCommunicationTechnology"/>
+        <Class IRI="#InternetOfUnderwaterThings"/>
         <ObjectSomeValuesFrom>
-            <ObjectProperty IRI="#usesChannelType"/>
-            <Class IRI="#InfraredCommunicationChannel"/>
+            <ObjectProperty IRI="#hasNetwork"/>
+            <Class IRI="#UnderwaterCommunicationNetwork"/>
         </ObjectSomeValuesFrom>
     </SubClassOf>
     <SubClassOf>
@@ -1421,30 +1895,8 @@
         <Class IRI="#AUV"/>
     </SubClassOf>
     <SubClassOf>
-        <Class IRI="#LandBasedStation"/>
-        <Class IRI="#Station"/>
-    </SubClassOf>
-    <SubClassOf>
-        <Class IRI="#LandBasedStation"/>
-        <ObjectHasValue>
-            <ObjectProperty IRI="#supportsOperatingDomain"/>
-            <NamedIndividual IRI="#LandDomain"/>
-        </ObjectHasValue>
-    </SubClassOf>
-    <SubClassOf>
         <Class IRI="#MagneticInductionCommunicationChannel"/>
         <Class IRI="#ElectromagneticCommunicationChannel"/>
-    </SubClassOf>
-    <SubClassOf>
-        <Class IRI="#MagneticInductionCommunicationTechnology"/>
-        <Class IRI="#WirelessCommunicationTechnology"/>
-    </SubClassOf>
-    <SubClassOf>
-        <Class IRI="#MagneticInductionCommunicationTechnology"/>
-        <ObjectSomeValuesFrom>
-            <ObjectProperty IRI="#usesChannelType"/>
-            <Class IRI="#MagneticInductionCommunicationChannel"/>
-        </ObjectSomeValuesFrom>
     </SubClassOf>
     <SubClassOf>
         <Class IRI="#MannedVehicle"/>
@@ -1459,87 +1911,60 @@
         <Class IRI="#Vehicle"/>
     </SubClassOf>
     <SubClassOf>
-        <Class IRI="#MotorizedVessel"/>
-        <Class IRI="#MotorizedVehicle"/>
-    </SubClassOf>
-    <SubClassOf>
-        <Class IRI="#MotorizedVessel"/>
-        <Class IRI="#Vessel"/>
+        <Class IRI="#MultiTechnologyCommunicationSystem"/>
+        <Class IRI="#CommunicationSystem"/>
     </SubClassOf>
     <SubClassOf>
         <Class IRI="#NetworkNode"/>
-        <Class IRI="#CommunicationSystem"/>
+        <Class IRI="#CommunicationEntity"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#NetworkNode"/>
+        <ObjectSomeValuesFrom>
+            <ObjectProperty IRI="#usesCommunicationSystem"/>
+            <Class IRI="#CommunicationSystem"/>
+        </ObjectSomeValuesFrom>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#NetworkRoleAssignment"/>
+        <ObjectExactCardinality cardinality="1">
+            <ObjectProperty IRI="#assignedNode"/>
+            <Class IRI="#NetworkNode"/>
+        </ObjectExactCardinality>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#NetworkRoleAssignment"/>
+        <ObjectExactCardinality cardinality="1">
+            <ObjectProperty IRI="#assignedRole"/>
+            <Class IRI="#NetworkRole"/>
+        </ObjectExactCardinality>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#NetworkRoleAssignment"/>
+        <ObjectExactCardinality cardinality="1">
+            <ObjectProperty IRI="#roleInNetwork"/>
+            <Class IRI="#CommunicationNetwork"/>
+        </ObjectExactCardinality>
     </SubClassOf>
     <SubClassOf>
         <Class IRI="#OpticalCommunicationChannel"/>
         <Class IRI="#WirelessCommunicationChannel"/>
     </SubClassOf>
     <SubClassOf>
-        <Class IRI="#OpticalFiberCommunicationChannel"/>
-        <Class IRI="#WiredCommunicationChannel"/>
-    </SubClassOf>
-    <SubClassOf>
-        <Class IRI="#OpticalFiberCommunicationChannel"/>
-        <ObjectSomeValuesFrom>
-            <ObjectProperty IRI="#usesCommunicationMedium"/>
-            <Class IRI="#OpticalFiberMedium"/>
-        </ObjectSomeValuesFrom>
-    </SubClassOf>
-    <SubClassOf>
         <Class IRI="#OpticalFiberMedium"/>
         <Class IRI="#CableMedium"/>
     </SubClassOf>
     <SubClassOf>
-        <Class IRI="#OpticalWirelessCommunicationTechnology"/>
-        <Class IRI="#WirelessCommunicationTechnology"/>
-    </SubClassOf>
-    <SubClassOf>
-        <Class IRI="#OpticalWirelessCommunicationTechnology"/>
-        <ObjectSomeValuesFrom>
-            <ObjectProperty IRI="#usesChannelType"/>
-            <Class IRI="#OpticalCommunicationChannel"/>
-        </ObjectSomeValuesFrom>
+        <Class IRI="#Platform"/>
+        <Class abbreviatedIRI="sosa:Platform"/>
     </SubClassOf>
     <SubClassOf>
         <Class IRI="#ROTV"/>
         <Class IRI="#ROV"/>
     </SubClassOf>
     <SubClassOf>
-        <Class IRI="#ROV-AUV"/>
-        <Class IRI="#HUV"/>
-    </SubClassOf>
-    <SubClassOf>
-        <Class IRI="#ROV-AUV"/>
-        <Class IRI="#UUV"/>
-    </SubClassOf>
-    <SubClassOf>
-        <Class IRI="#ROV-AUV"/>
-        <ObjectHasValue>
-            <ObjectProperty IRI="#supportsControlMode"/>
-            <NamedIndividual IRI="#AutonomousControlMode"/>
-        </ObjectHasValue>
-    </SubClassOf>
-    <SubClassOf>
-        <Class IRI="#ROV-AUV"/>
-        <ObjectHasValue>
-            <ObjectProperty IRI="#supportsControlMode"/>
-            <NamedIndividual IRI="#RemoteOperationMode"/>
-        </ObjectHasValue>
-    </SubClassOf>
-    <SubClassOf>
         <Class IRI="#RadioFrequencyCommunicationChannel"/>
         <Class IRI="#ElectromagneticCommunicationChannel"/>
-    </SubClassOf>
-    <SubClassOf>
-        <Class IRI="#RadioFrequencyCommunicationTechnology"/>
-        <Class IRI="#WirelessCommunicationTechnology"/>
-    </SubClassOf>
-    <SubClassOf>
-        <Class IRI="#RadioFrequencyCommunicationTechnology"/>
-        <ObjectSomeValuesFrom>
-            <ObjectProperty IRI="#usesChannelType"/>
-            <Class IRI="#RadioFrequencyCommunicationChannel"/>
-        </ObjectSomeValuesFrom>
     </SubClassOf>
     <SubClassOf>
         <Class IRI="#Receiver"/>
@@ -1592,42 +2017,8 @@
         <Class IRI="#LandBasedStation"/>
     </SubClassOf>
     <SubClassOf>
-        <Class IRI="#SmartOceanCommunicationNetwork"/>
-        <Class IRI="#CommunicationNetwork"/>
-    </SubClassOf>
-    <SubClassOf>
         <Class IRI="#Station"/>
         <Class IRI="#Platform"/>
-    </SubClassOf>
-    <SubClassOf>
-        <Class IRI="#SubmergedBuoy"/>
-        <Class IRI="#Buoy"/>
-    </SubClassOf>
-    <SubClassOf>
-        <Class IRI="#SubmergedBuoy"/>
-        <ObjectHasValue>
-            <ObjectProperty IRI="#supportsOperatingDomain"/>
-            <NamedIndividual IRI="#UnderwaterDomain"/>
-        </ObjectHasValue>
-    </SubClassOf>
-    <SubClassOf>
-        <Class IRI="#SurfaceBuoy"/>
-        <Class IRI="#Buoy"/>
-    </SubClassOf>
-    <SubClassOf>
-        <Class IRI="#SurfaceBuoy"/>
-        <ObjectHasValue>
-            <ObjectProperty IRI="#supportsOperatingDomain"/>
-            <NamedIndividual IRI="#SurfaceDomain"/>
-        </ObjectHasValue>
-    </SubClassOf>
-    <SubClassOf>
-        <Class IRI="#SurfaceGlider"/>
-        <Class IRI="#ASV"/>
-    </SubClassOf>
-    <SubClassOf>
-        <Class IRI="#SurfaceGlider"/>
-        <Class IRI="#Glider"/>
     </SubClassOf>
     <SubClassOf>
         <Class IRI="#Swarm"/>
@@ -1641,366 +2032,16 @@
         </ObjectMinCardinality>
     </SubClassOf>
     <SubClassOf>
-        <Class IRI="#Transceiver"/>
-        <Class IRI="#Receiver"/>
-    </SubClassOf>
-    <SubClassOf>
-        <Class IRI="#Transceiver"/>
-        <Class IRI="#Transmitter"/>
-    </SubClassOf>
-    <SubClassOf>
         <Class IRI="#Transmitter"/>
         <Class IRI="#CommunicationInterface"/>
-    </SubClassOf>
-    <SubClassOf>
-        <Class IRI="#UAV-AUV"/>
-        <Class IRI="#AutonomousVehicle"/>
-    </SubClassOf>
-    <SubClassOf>
-        <Class IRI="#UAV-AUV"/>
-        <Class IRI="#HUV"/>
-    </SubClassOf>
-    <SubClassOf>
-        <Class IRI="#UAV-AUV"/>
-        <Class IRI="#HybridVehicle"/>
-    </SubClassOf>
-    <SubClassOf>
-        <Class IRI="#UAV-AUV"/>
-        <Class IRI="#RobotVehicle"/>
-    </SubClassOf>
-    <SubClassOf>
-        <Class IRI="#UAV-AUV"/>
-        <Class IRI="#UnmannedVehicle"/>
-    </SubClassOf>
-    <SubClassOf>
-        <Class IRI="#UAV-AUV"/>
-        <ObjectHasValue>
-            <ObjectProperty IRI="#supportsOperatingDomain"/>
-            <NamedIndividual IRI="#AerialDomain"/>
-        </ObjectHasValue>
-    </SubClassOf>
-    <SubClassOf>
-        <Class IRI="#UAV-AUV"/>
-        <ObjectHasValue>
-            <ObjectProperty IRI="#supportsOperatingDomain"/>
-            <NamedIndividual IRI="#UnderwaterDomain"/>
-        </ObjectHasValue>
-    </SubClassOf>
-    <SubClassOf>
-        <Class IRI="#UBR"/>
-        <Class IRI="#RobotVehicle"/>
-    </SubClassOf>
-    <SubClassOf>
-        <Class IRI="#UBR"/>
-        <Class IRI="#UBV"/>
-    </SubClassOf>
-    <SubClassOf>
-        <Class IRI="#UBV"/>
-        <Class IRI="#BionicVehicle"/>
-    </SubClassOf>
-    <SubClassOf>
-        <Class IRI="#UBV"/>
-        <Class IRI="#UnderwaterVehicle"/>
-    </SubClassOf>
-    <SubClassOf>
-        <Class IRI="#UBV"/>
-        <Class IRI="#UnmannedVehicle"/>
-    </SubClassOf>
-    <SubClassOf>
-        <Class IRI="#UUVS"/>
-        <Class IRI="#Swarm"/>
-    </SubClassOf>
-    <SubClassOf>
-        <Class IRI="#UUVS"/>
-        <ObjectAllValuesFrom>
-            <ObjectProperty IRI="#hasMember"/>
-            <Class IRI="#UUV"/>
-        </ObjectAllValuesFrom>
-    </SubClassOf>
-    <SubClassOf>
-        <Class IRI="#UUVS"/>
-        <ObjectMinCardinality cardinality="2">
-            <ObjectProperty IRI="#hasMember"/>
-            <Class IRI="#UUV"/>
-        </ObjectMinCardinality>
-    </SubClassOf>
-    <SubClassOf>
-        <Class IRI="#UnderwaterAcousticCommunicationChannel"/>
-        <Class IRI="#AcousticCommunicationChannel"/>
-    </SubClassOf>
-    <SubClassOf>
-        <Class IRI="#UnderwaterAcousticCommunicationChannel"/>
-        <Class IRI="#UnderwaterWirelessCommunicationChannel"/>
-    </SubClassOf>
-    <SubClassOf>
-        <Class IRI="#UnderwaterAcousticSensorNetwork"/>
-        <Class IRI="#UnderwaterWirelessSensorNetwork"/>
-    </SubClassOf>
-    <SubClassOf>
-        <Class IRI="#UnderwaterAcousticSensorNetwork"/>
-        <ObjectSomeValuesFrom>
-            <ObjectProperty IRI="#usesCommunicationTechnology"/>
-            <Class IRI="#UnderwaterWirelessAcousticCommunicationTechnology"/>
-        </ObjectSomeValuesFrom>
-    </SubClassOf>
-    <SubClassOf>
-        <Class IRI="#UnderwaterCommunicationChannel"/>
-        <Class IRI="#CommunicationChannel"/>
-    </SubClassOf>
-    <SubClassOf>
-        <Class IRI="#UnderwaterCommunicationTechnology"/>
-        <Class IRI="#CommunicationTechnology"/>
-    </SubClassOf>
-    <SubClassOf>
-        <Class IRI="#UnderwaterCommunicationTechnology"/>
-        <ObjectSomeValuesFrom>
-            <ObjectProperty IRI="#usesChannelType"/>
-            <Class IRI="#UnderwaterCommunicationChannel"/>
-        </ObjectSomeValuesFrom>
-    </SubClassOf>
-    <SubClassOf>
-        <Class IRI="#UnderwaterCopperCableCommunicationChannel"/>
-        <Class IRI="#CopperCableCommunicationChannel"/>
-    </SubClassOf>
-    <SubClassOf>
-        <Class IRI="#UnderwaterCopperCableCommunicationChannel"/>
-        <Class IRI="#UnderwaterWiredCommunicationChannel"/>
-    </SubClassOf>
-    <SubClassOf>
-        <Class IRI="#UnderwaterCopperCableCommunicationTechnology"/>
-        <Class IRI="#CopperCableCommunicationTechnology"/>
-    </SubClassOf>
-    <SubClassOf>
-        <Class IRI="#UnderwaterCopperCableCommunicationTechnology"/>
-        <Class IRI="#UnderwaterWiredCommunicationTechnology"/>
-    </SubClassOf>
-    <SubClassOf>
-        <Class IRI="#UnderwaterCopperCableCommunicationTechnology"/>
-        <ObjectSomeValuesFrom>
-            <ObjectProperty IRI="#usesChannelType"/>
-            <Class IRI="#UnderwaterCopperCableCommunicationChannel"/>
-        </ObjectSomeValuesFrom>
     </SubClassOf>
     <SubClassOf>
         <Class IRI="#UnderwaterDockingStation"/>
         <Class IRI="#UnderwaterStation"/>
     </SubClassOf>
     <SubClassOf>
-        <Class IRI="#UnderwaterFiberOpticCommunicationTechnology"/>
-        <Class IRI="#FiberOpticCommunicationTechnology"/>
-    </SubClassOf>
-    <SubClassOf>
-        <Class IRI="#UnderwaterFiberOpticCommunicationTechnology"/>
-        <Class IRI="#UnderwaterWiredCommunicationTechnology"/>
-    </SubClassOf>
-    <SubClassOf>
-        <Class IRI="#UnderwaterFiberOpticCommunicationTechnology"/>
-        <ObjectSomeValuesFrom>
-            <ObjectProperty IRI="#usesChannelType"/>
-            <Class IRI="#UnderwaterOpticalFiberCommunicationChannel"/>
-        </ObjectSomeValuesFrom>
-    </SubClassOf>
-    <SubClassOf>
-        <Class IRI="#UnderwaterGlider"/>
-        <Class IRI="#AUV"/>
-    </SubClassOf>
-    <SubClassOf>
-        <Class IRI="#UnderwaterGlider"/>
-        <Class IRI="#Glider"/>
-    </SubClassOf>
-    <SubClassOf>
-        <Class IRI="#UnderwaterInfraredCommunicationChannel"/>
-        <Class IRI="#InfraredCommunicationChannel"/>
-    </SubClassOf>
-    <SubClassOf>
-        <Class IRI="#UnderwaterInfraredCommunicationChannel"/>
-        <Class IRI="#UnderwaterOpticalCommunicationChannel"/>
-    </SubClassOf>
-    <SubClassOf>
-        <Class IRI="#UnderwaterInfraredCommunicationTechnology"/>
-        <Class IRI="#InfraredCommunicationTechnology"/>
-    </SubClassOf>
-    <SubClassOf>
-        <Class IRI="#UnderwaterInfraredCommunicationTechnology"/>
-        <Class IRI="#UnderwaterWirelessOpticalCommunicationTechnology"/>
-    </SubClassOf>
-    <SubClassOf>
-        <Class IRI="#UnderwaterInfraredCommunicationTechnology"/>
-        <ObjectSomeValuesFrom>
-            <ObjectProperty IRI="#usesChannelType"/>
-            <Class IRI="#UnderwaterInfraredCommunicationChannel"/>
-        </ObjectSomeValuesFrom>
-    </SubClassOf>
-    <SubClassOf>
-        <Class IRI="#UnderwaterInfraredSensorNetwork"/>
-        <Class IRI="#UnderwaterOpticalWirelessSensorNetwork"/>
-    </SubClassOf>
-    <SubClassOf>
-        <Class IRI="#UnderwaterInfraredSensorNetwork"/>
-        <ObjectSomeValuesFrom>
-            <ObjectProperty IRI="#usesCommunicationTechnology"/>
-            <Class IRI="#UnderwaterInfraredCommunicationTechnology"/>
-        </ObjectSomeValuesFrom>
-    </SubClassOf>
-    <SubClassOf>
-        <Class IRI="#UnderwaterMagneticInductionCommunicationChannel"/>
-        <Class IRI="#MagneticInductionCommunicationChannel"/>
-    </SubClassOf>
-    <SubClassOf>
-        <Class IRI="#UnderwaterMagneticInductionCommunicationChannel"/>
-        <Class IRI="#UnderwaterWirelessCommunicationChannel"/>
-    </SubClassOf>
-    <SubClassOf>
-        <Class IRI="#UnderwaterMagneticInductionCommunicationTechnology"/>
-        <Class IRI="#MagneticInductionCommunicationTechnology"/>
-    </SubClassOf>
-    <SubClassOf>
-        <Class IRI="#UnderwaterMagneticInductionCommunicationTechnology"/>
-        <Class IRI="#UnderwaterWirelessCommunicationTechnology"/>
-    </SubClassOf>
-    <SubClassOf>
-        <Class IRI="#UnderwaterMagneticInductionCommunicationTechnology"/>
-        <ObjectSomeValuesFrom>
-            <ObjectProperty IRI="#usesChannelType"/>
-            <Class IRI="#UnderwaterMagneticInductionCommunicationChannel"/>
-        </ObjectSomeValuesFrom>
-    </SubClassOf>
-    <SubClassOf>
-        <Class IRI="#UnderwaterMagneticInductionSensorNetwork"/>
-        <Class IRI="#UnderwaterWirelessSensorNetwork"/>
-    </SubClassOf>
-    <SubClassOf>
-        <Class IRI="#UnderwaterMagneticInductionSensorNetwork"/>
-        <ObjectSomeValuesFrom>
-            <ObjectProperty IRI="#usesCommunicationTechnology"/>
-            <Class IRI="#UnderwaterMagneticInductionCommunicationTechnology"/>
-        </ObjectSomeValuesFrom>
-    </SubClassOf>
-    <SubClassOf>
-        <Class IRI="#UnderwaterOpticalCommunicationChannel"/>
-        <Class IRI="#OpticalCommunicationChannel"/>
-    </SubClassOf>
-    <SubClassOf>
-        <Class IRI="#UnderwaterOpticalCommunicationChannel"/>
-        <Class IRI="#UnderwaterWirelessCommunicationChannel"/>
-    </SubClassOf>
-    <SubClassOf>
-        <Class IRI="#UnderwaterOpticalFiberCommunicationChannel"/>
-        <Class IRI="#OpticalFiberCommunicationChannel"/>
-    </SubClassOf>
-    <SubClassOf>
-        <Class IRI="#UnderwaterOpticalFiberCommunicationChannel"/>
-        <Class IRI="#UnderwaterWiredCommunicationChannel"/>
-    </SubClassOf>
-    <SubClassOf>
-        <Class IRI="#UnderwaterOpticalWirelessSensorNetwork"/>
-        <Class IRI="#UnderwaterWirelessSensorNetwork"/>
-    </SubClassOf>
-    <SubClassOf>
-        <Class IRI="#UnderwaterOpticalWirelessSensorNetwork"/>
-        <ObjectSomeValuesFrom>
-            <ObjectProperty IRI="#usesCommunicationTechnology"/>
-            <Class IRI="#UnderwaterWirelessOpticalCommunicationTechnology"/>
-        </ObjectSomeValuesFrom>
-    </SubClassOf>
-    <SubClassOf>
-        <Class IRI="#UnderwaterRadioFrequencyCommunicationChannel"/>
-        <Class IRI="#RadioFrequencyCommunicationChannel"/>
-    </SubClassOf>
-    <SubClassOf>
-        <Class IRI="#UnderwaterRadioFrequencyCommunicationChannel"/>
-        <Class IRI="#UnderwaterWirelessCommunicationChannel"/>
-    </SubClassOf>
-    <SubClassOf>
-        <Class IRI="#UnderwaterRadioFrequencyCommunicationTechnology"/>
-        <Class IRI="#RadioFrequencyCommunicationTechnology"/>
-    </SubClassOf>
-    <SubClassOf>
-        <Class IRI="#UnderwaterRadioFrequencyCommunicationTechnology"/>
-        <Class IRI="#UnderwaterWirelessCommunicationTechnology"/>
-    </SubClassOf>
-    <SubClassOf>
-        <Class IRI="#UnderwaterRadioFrequencyCommunicationTechnology"/>
-        <ObjectSomeValuesFrom>
-            <ObjectProperty IRI="#usesChannelType"/>
-            <Class IRI="#UnderwaterRadioFrequencyCommunicationChannel"/>
-        </ObjectSomeValuesFrom>
-    </SubClassOf>
-    <SubClassOf>
-        <Class IRI="#UnderwaterRadioFrequencySensorNetwork"/>
-        <Class IRI="#UnderwaterWirelessSensorNetwork"/>
-    </SubClassOf>
-    <SubClassOf>
-        <Class IRI="#UnderwaterRadioFrequencySensorNetwork"/>
-        <ObjectSomeValuesFrom>
-            <ObjectProperty IRI="#usesCommunicationTechnology"/>
-            <Class IRI="#UnderwaterRadioFrequencyCommunicationTechnology"/>
-        </ObjectSomeValuesFrom>
-    </SubClassOf>
-    <SubClassOf>
         <Class IRI="#UnderwaterSpaceStation"/>
         <Class IRI="#UnderwaterStation"/>
-    </SubClassOf>
-    <SubClassOf>
-        <Class IRI="#UnderwaterStation"/>
-        <Class IRI="#Station"/>
-    </SubClassOf>
-    <SubClassOf>
-        <Class IRI="#UnderwaterStation"/>
-        <ObjectHasValue>
-            <ObjectProperty IRI="#supportsOperatingDomain"/>
-            <NamedIndividual IRI="#UnderwaterDomain"/>
-        </ObjectHasValue>
-    </SubClassOf>
-    <SubClassOf>
-        <Class IRI="#UnderwaterVisibleLightCommunicationChannel"/>
-        <Class IRI="#UnderwaterOpticalCommunicationChannel"/>
-    </SubClassOf>
-    <SubClassOf>
-        <Class IRI="#UnderwaterVisibleLightCommunicationChannel"/>
-        <Class IRI="#VisibleLightCommunicationChannel"/>
-    </SubClassOf>
-    <SubClassOf>
-        <Class IRI="#UnderwaterVisibleLightCommunicationTechnology"/>
-        <Class IRI="#UnderwaterWirelessOpticalCommunicationTechnology"/>
-    </SubClassOf>
-    <SubClassOf>
-        <Class IRI="#UnderwaterVisibleLightCommunicationTechnology"/>
-        <Class IRI="#VisibleLightCommunicationTechnology"/>
-    </SubClassOf>
-    <SubClassOf>
-        <Class IRI="#UnderwaterVisibleLightCommunicationTechnology"/>
-        <ObjectSomeValuesFrom>
-            <ObjectProperty IRI="#usesChannelType"/>
-            <Class IRI="#UnderwaterVisibleLightCommunicationChannel"/>
-        </ObjectSomeValuesFrom>
-    </SubClassOf>
-    <SubClassOf>
-        <Class IRI="#UnderwaterVisibleLightSensorNetwork"/>
-        <Class IRI="#UnderwaterOpticalWirelessSensorNetwork"/>
-    </SubClassOf>
-    <SubClassOf>
-        <Class IRI="#UnderwaterVisibleLightSensorNetwork"/>
-        <ObjectSomeValuesFrom>
-            <ObjectProperty IRI="#usesCommunicationTechnology"/>
-            <Class IRI="#UnderwaterVisibleLightCommunicationTechnology"/>
-        </ObjectSomeValuesFrom>
-    </SubClassOf>
-    <SubClassOf>
-        <Class IRI="#UnderwaterWiredCommunicationChannel"/>
-        <Class IRI="#UnderwaterCommunicationChannel"/>
-    </SubClassOf>
-    <SubClassOf>
-        <Class IRI="#UnderwaterWiredCommunicationChannel"/>
-        <Class IRI="#WiredCommunicationChannel"/>
-    </SubClassOf>
-    <SubClassOf>
-        <Class IRI="#UnderwaterWiredCommunicationTechnology"/>
-        <Class IRI="#UnderwaterCommunicationTechnology"/>
-    </SubClassOf>
-    <SubClassOf>
-        <Class IRI="#UnderwaterWiredCommunicationTechnology"/>
-        <Class IRI="#WiredCommunicationTechnology"/>
     </SubClassOf>
     <SubClassOf>
         <Class IRI="#UnderwaterWirelessAcousticCommunicationTechnology"/>
@@ -2018,44 +2059,6 @@
         </ObjectSomeValuesFrom>
     </SubClassOf>
     <SubClassOf>
-        <Class IRI="#UnderwaterWirelessCommunicationChannel"/>
-        <Class IRI="#UnderwaterCommunicationChannel"/>
-    </SubClassOf>
-    <SubClassOf>
-        <Class IRI="#UnderwaterWirelessCommunicationChannel"/>
-        <Class IRI="#WirelessCommunicationChannel"/>
-    </SubClassOf>
-    <SubClassOf>
-        <Class IRI="#UnderwaterWirelessCommunicationChannel"/>
-        <ObjectSomeValuesFrom>
-            <ObjectProperty IRI="#usesCommunicationMedium"/>
-            <Class IRI="#WaterMedium"/>
-        </ObjectSomeValuesFrom>
-    </SubClassOf>
-    <SubClassOf>
-        <Class IRI="#UnderwaterWirelessCommunicationTechnology"/>
-        <Class IRI="#UnderwaterCommunicationTechnology"/>
-    </SubClassOf>
-    <SubClassOf>
-        <Class IRI="#UnderwaterWirelessCommunicationTechnology"/>
-        <Class IRI="#WirelessCommunicationTechnology"/>
-    </SubClassOf>
-    <SubClassOf>
-        <Class IRI="#UnderwaterWirelessOpticalCommunicationTechnology"/>
-        <Class IRI="#OpticalWirelessCommunicationTechnology"/>
-    </SubClassOf>
-    <SubClassOf>
-        <Class IRI="#UnderwaterWirelessOpticalCommunicationTechnology"/>
-        <Class IRI="#UnderwaterWirelessCommunicationTechnology"/>
-    </SubClassOf>
-    <SubClassOf>
-        <Class IRI="#UnderwaterWirelessOpticalCommunicationTechnology"/>
-        <ObjectSomeValuesFrom>
-            <ObjectProperty IRI="#usesChannelType"/>
-            <Class IRI="#UnderwaterOpticalCommunicationChannel"/>
-        </ObjectSomeValuesFrom>
-    </SubClassOf>
-    <SubClassOf>
         <Class IRI="#UnmannedVehicle"/>
         <Class IRI="#Vehicle"/>
     </SubClassOf>
@@ -2064,12 +2067,8 @@
         <Class IRI="#Vehicle"/>
     </SubClassOf>
     <SubClassOf>
-        <Class IRI="#UnmotorizedVessel"/>
-        <Class IRI="#UnmotorizedVehicle"/>
-    </SubClassOf>
-    <SubClassOf>
-        <Class IRI="#UnmotorizedVessel"/>
-        <Class IRI="#Vessel"/>
+        <Class IRI="#Vehicle"/>
+        <Class abbreviatedIRI="schema:Vehicle"/>
     </SubClassOf>
     <SubClassOf>
         <Class IRI="#Vehicle"/>
@@ -2084,17 +2083,6 @@
         <Class IRI="#OpticalCommunicationChannel"/>
     </SubClassOf>
     <SubClassOf>
-        <Class IRI="#VisibleLightCommunicationTechnology"/>
-        <Class IRI="#OpticalWirelessCommunicationTechnology"/>
-    </SubClassOf>
-    <SubClassOf>
-        <Class IRI="#VisibleLightCommunicationTechnology"/>
-        <ObjectSomeValuesFrom>
-            <ObjectProperty IRI="#usesChannelType"/>
-            <Class IRI="#VisibleLightCommunicationChannel"/>
-        </ObjectSomeValuesFrom>
-    </SubClassOf>
-    <SubClassOf>
         <Class IRI="#WaterMedium"/>
         <Class IRI="#CommunicationMedium"/>
     </SubClassOf>
@@ -2103,31 +2091,14 @@
         <Class IRI="#CommunicationChannel"/>
     </SubClassOf>
     <SubClassOf>
-        <Class IRI="#WiredCommunicationTechnology"/>
-        <Class IRI="#CommunicationTechnology"/>
-    </SubClassOf>
-    <SubClassOf>
-        <Class IRI="#WiredCommunicationTechnology"/>
-        <ObjectSomeValuesFrom>
-            <ObjectProperty IRI="#usesChannelType"/>
-            <Class IRI="#WiredCommunicationChannel"/>
-        </ObjectSomeValuesFrom>
-    </SubClassOf>
-    <SubClassOf>
         <Class IRI="#WirelessCommunicationChannel"/>
         <Class IRI="#CommunicationChannel"/>
     </SubClassOf>
-    <SubClassOf>
-        <Class IRI="#WirelessCommunicationTechnology"/>
+    <DisjointClasses>
+        <Class IRI="#CommunicationChannel"/>
+        <Class IRI="#CommunicationMedium"/>
         <Class IRI="#CommunicationTechnology"/>
-    </SubClassOf>
-    <SubClassOf>
-        <Class IRI="#WirelessCommunicationTechnology"/>
-        <ObjectSomeValuesFrom>
-            <ObjectProperty IRI="#usesChannelType"/>
-            <Class IRI="#WirelessCommunicationChannel"/>
-        </ObjectSomeValuesFrom>
-    </SubClassOf>
+    </DisjointClasses>
     <ClassAssertion>
         <Class IRI="http://xmlns.com/foaf/0.1/Person"/>
         <NamedIndividual IRI="https://orcid.org/0000-0003-3458-4748"/>
@@ -2216,20 +2187,34 @@
         <Class IRI="#OperatingDomain"/>
         <NamedIndividual IRI="#UnderwaterDomain"/>
     </ClassAssertion>
-    <EquivalentObjectProperties>
-        <ObjectProperty abbreviatedIRI="ssn:hasSubSystem"/>
-        <ObjectProperty IRI="#hasSubsystem"/>
-    </EquivalentObjectProperties>
+    <DifferentIndividuals>
+        <NamedIndividual IRI="#ActuatorRole"/>
+        <NamedIndividual IRI="#ClusterHeadRole"/>
+        <NamedIndividual IRI="#CoordinatorRole"/>
+        <NamedIndividual IRI="#EdgeProcessingRole"/>
+        <NamedIndividual IRI="#GatewayRole"/>
+        <NamedIndividual IRI="#RelayRole"/>
+        <NamedIndividual IRI="#RepeaterRole"/>
+        <NamedIndividual IRI="#RouterRole"/>
+        <NamedIndividual IRI="#SensorRole"/>
+        <NamedIndividual IRI="#SinkRole"/>
+        <NamedIndividual IRI="#SourceRole"/>
+    </DifferentIndividuals>
+    <DifferentIndividuals>
+        <NamedIndividual IRI="#AerialDomain"/>
+        <NamedIndividual IRI="#LandDomain"/>
+        <NamedIndividual IRI="#SeafloorDomain"/>
+        <NamedIndividual IRI="#SurfaceDomain"/>
+        <NamedIndividual IRI="#UnderwaterDomain"/>
+    </DifferentIndividuals>
+    <DifferentIndividuals>
+        <NamedIndividual IRI="#AutomatedControlMode"/>
+        <NamedIndividual IRI="#AutonomousControlMode"/>
+        <NamedIndividual IRI="#ManualControlMode"/>
+        <NamedIndividual IRI="#RemoteOperationMode"/>
+    </DifferentIndividuals>
     <SubObjectPropertyOf>
         <ObjectProperty IRI="#hasCommunicationInterface"/>
-        <ObjectProperty abbreviatedIRI="sosa:hosts"/>
-    </SubObjectPropertyOf>
-    <SubObjectPropertyOf>
-        <ObjectProperty IRI="#hasCommunicationInterface"/>
-        <ObjectProperty IRI="#hasCommunicationSystem"/>
-    </SubObjectPropertyOf>
-    <SubObjectPropertyOf>
-        <ObjectProperty IRI="#hasCommunicationSubsystem"/>
         <ObjectProperty abbreviatedIRI="ssn:hasSubSystem"/>
     </SubObjectPropertyOf>
     <SubObjectPropertyOf>
@@ -2245,20 +2230,8 @@
         <ObjectProperty abbreviatedIRI="sosa:hosts"/>
     </SubObjectPropertyOf>
     <SubObjectPropertyOf>
-        <ObjectProperty IRI="#hasNetworkNode"/>
-        <ObjectProperty abbreviatedIRI="sosa:hosts"/>
-    </SubObjectPropertyOf>
-    <SubObjectPropertyOf>
-        <ObjectProperty IRI="#hasNetworkNode"/>
-        <ObjectProperty IRI="#hasCommunicationSystem"/>
-    </SubObjectPropertyOf>
-    <SubObjectPropertyOf>
-        <ObjectProperty IRI="#isCommunicationInterfaceOf"/>
-        <ObjectProperty abbreviatedIRI="sosa:isHostedBy"/>
-    </SubObjectPropertyOf>
-    <SubObjectPropertyOf>
-        <ObjectProperty IRI="#isCommunicationInterfaceOf"/>
-        <ObjectProperty IRI="#isCommunicationSystemOf"/>
+        <ObjectProperty IRI="#hasSubSystem"/>
+        <ObjectProperty abbreviatedIRI="ssn:hasSubSystem"/>
     </SubObjectPropertyOf>
     <SubObjectPropertyOf>
         <ObjectProperty IRI="#isCommunicationSystemOf"/>
@@ -2271,14 +2244,6 @@
     <SubObjectPropertyOf>
         <ObjectProperty IRI="#isControlSystemOf"/>
         <ObjectProperty abbreviatedIRI="sosa:isHostedBy"/>
-    </SubObjectPropertyOf>
-    <SubObjectPropertyOf>
-        <ObjectProperty IRI="#isNetworkNodeOfPlatform"/>
-        <ObjectProperty abbreviatedIRI="sosa:isHostedBy"/>
-    </SubObjectPropertyOf>
-    <SubObjectPropertyOf>
-        <ObjectProperty IRI="#isNetworkNodeOfPlatform"/>
-        <ObjectProperty IRI="#isCommunicationSystemOf"/>
     </SubObjectPropertyOf>
     <InverseObjectProperties>
         <ObjectProperty IRI="#assignedNode"/>
@@ -2297,10 +2262,6 @@
         <ObjectProperty IRI="#isCommunicationInterfaceOf"/>
     </InverseObjectProperties>
     <InverseObjectProperties>
-        <ObjectProperty IRI="#hasCommunicationSubsystem"/>
-        <ObjectProperty IRI="#isCommunicationSubsystemOf"/>
-    </InverseObjectProperties>
-    <InverseObjectProperties>
         <ObjectProperty IRI="#hasCommunicationSystem"/>
         <ObjectProperty IRI="#isCommunicationSystemOf"/>
     </InverseObjectProperties>
@@ -2311,6 +2272,10 @@
     <InverseObjectProperties>
         <ObjectProperty IRI="#hasControlSystem"/>
         <ObjectProperty IRI="#isControlSystemOf"/>
+    </InverseObjectProperties>
+    <InverseObjectProperties>
+        <ObjectProperty IRI="#hasLink"/>
+        <ObjectProperty IRI="#isLinkOfNetwork"/>
     </InverseObjectProperties>
     <InverseObjectProperties>
         <ObjectProperty IRI="#hasMember"/>
@@ -2325,16 +2290,13 @@
         <ObjectProperty IRI="#isNodeOf"/>
     </InverseObjectProperties>
     <InverseObjectProperties>
-        <ObjectProperty IRI="#hasSubsystem"/>
+        <ObjectProperty IRI="#hasSubSystem"/>
         <ObjectProperty IRI="#isSubsystemOf"/>
     </InverseObjectProperties>
     <InverseObjectProperties>
         <ObjectProperty IRI="#performedBy"/>
         <ObjectProperty IRI="#performsOperation"/>
     </InverseObjectProperties>
-    <SymmetricObjectProperty>
-        <ObjectProperty IRI="#communicatesWith"/>
-    </SymmetricObjectProperty>
     <ObjectPropertyDomain>
         <ObjectProperty IRI="#aggregatesDataFrom"/>
         <Class IRI="#NetworkNode"/>
@@ -2377,10 +2339,6 @@
     </ObjectPropertyDomain>
     <ObjectPropertyDomain>
         <ObjectProperty IRI="#hasCommunicationInterface"/>
-        <Class IRI="#Platform"/>
-    </ObjectPropertyDomain>
-    <ObjectPropertyDomain>
-        <ObjectProperty IRI="#hasCommunicationSubsystem"/>
         <Class IRI="#CommunicationSystem"/>
     </ObjectPropertyDomain>
     <ObjectPropertyDomain>
@@ -2396,8 +2354,16 @@
         <Class IRI="#Vehicle"/>
     </ObjectPropertyDomain>
     <ObjectPropertyDomain>
+        <ObjectProperty IRI="#hasLink"/>
+        <Class IRI="#CommunicationNetwork"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyDomain>
         <ObjectProperty IRI="#hasMember"/>
         <Class IRI="#PlatformCollection"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyDomain>
+        <ObjectProperty IRI="#hasNetwork"/>
+        <Class IRI="#CommunicationEcosystem"/>
     </ObjectPropertyDomain>
     <ObjectPropertyDomain>
         <ObjectProperty IRI="#hasNetworkNode"/>
@@ -2412,7 +2378,7 @@
         <Class IRI="#CommunicationNetwork"/>
     </ObjectPropertyDomain>
     <ObjectPropertyDomain>
-        <ObjectProperty IRI="#hasReceivingSystem"/>
+        <ObjectProperty IRI="#hasReceivingInterface"/>
         <Class IRI="#CommunicationLink"/>
     </ObjectPropertyDomain>
     <ObjectPropertyDomain>
@@ -2420,19 +2386,15 @@
         <Class IRI="#NetworkNode"/>
     </ObjectPropertyDomain>
     <ObjectPropertyDomain>
-        <ObjectProperty IRI="#hasSubsystem"/>
+        <ObjectProperty IRI="#hasSubSystem"/>
         <Class abbreviatedIRI="ssn:System"/>
     </ObjectPropertyDomain>
     <ObjectPropertyDomain>
-        <ObjectProperty IRI="#hasTransmittingSystem"/>
+        <ObjectProperty IRI="#hasTransmittingInterface"/>
         <Class IRI="#CommunicationLink"/>
     </ObjectPropertyDomain>
     <ObjectPropertyDomain>
         <ObjectProperty IRI="#isCommunicationInterfaceOf"/>
-        <Class IRI="#CommunicationInterface"/>
-    </ObjectPropertyDomain>
-    <ObjectPropertyDomain>
-        <ObjectProperty IRI="#isCommunicationSubsystemOf"/>
         <Class IRI="#CommunicationInterface"/>
     </ObjectPropertyDomain>
     <ObjectPropertyDomain>
@@ -2446,6 +2408,10 @@
     <ObjectPropertyDomain>
         <ObjectProperty IRI="#isControlSystemOf"/>
         <Class IRI="#ControlSystem"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyDomain>
+        <ObjectProperty IRI="#isLinkOfNetwork"/>
+        <Class IRI="#CommunicationLink"/>
     </ObjectPropertyDomain>
     <ObjectPropertyDomain>
         <ObjectProperty IRI="#isMemberOf"/>
@@ -2492,6 +2458,10 @@
         <Class IRI="#NetworkRoleAssignment"/>
     </ObjectPropertyDomain>
     <ObjectPropertyDomain>
+        <ObjectProperty IRI="#supportsCommunicationDomain"/>
+        <Class IRI="#CommunicationChannel"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyDomain>
         <ObjectProperty IRI="#supportsCommunicationTechnology"/>
         <Class IRI="#CommunicationInterface"/>
     </ObjectPropertyDomain>
@@ -2520,12 +2490,20 @@
         <Class IRI="#CommunicationChannel"/>
     </ObjectPropertyDomain>
     <ObjectPropertyDomain>
+        <ObjectProperty IRI="#usesCommunicationSystem"/>
+        <Class IRI="#NetworkNode"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyDomain>
         <ObjectProperty IRI="#usesCommunicationTechnology"/>
-        <Class IRI="#CommunicationEntity"/>
+        <Class IRI="#CommunicationLink"/>
     </ObjectPropertyDomain>
     <ObjectPropertyDomain>
         <ObjectProperty IRI="#usesControlMode"/>
         <Class IRI="#VehicleOperation"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyDomain>
+        <ObjectProperty IRI="#usesNetworkTechnology"/>
+        <Class IRI="#CommunicationNetwork"/>
     </ObjectPropertyDomain>
     <ObjectPropertyRange>
         <ObjectProperty IRI="#aggregatesDataFrom"/>
@@ -2572,10 +2550,6 @@
         <Class IRI="#CommunicationInterface"/>
     </ObjectPropertyRange>
     <ObjectPropertyRange>
-        <ObjectProperty IRI="#hasCommunicationSubsystem"/>
-        <Class IRI="#CommunicationInterface"/>
-    </ObjectPropertyRange>
-    <ObjectPropertyRange>
         <ObjectProperty IRI="#hasCommunicationSystem"/>
         <Class IRI="#CommunicationSystem"/>
     </ObjectPropertyRange>
@@ -2588,8 +2562,16 @@
         <Class IRI="#ControlSystem"/>
     </ObjectPropertyRange>
     <ObjectPropertyRange>
+        <ObjectProperty IRI="#hasLink"/>
+        <Class IRI="#CommunicationLink"/>
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
         <ObjectProperty IRI="#hasMember"/>
         <Class IRI="#Platform"/>
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#hasNetwork"/>
+        <Class IRI="#CommunicationNetwork"/>
     </ObjectPropertyRange>
     <ObjectPropertyRange>
         <ObjectProperty IRI="#hasNetworkNode"/>
@@ -2604,27 +2586,23 @@
         <Class IRI="#NetworkNode"/>
     </ObjectPropertyRange>
     <ObjectPropertyRange>
-        <ObjectProperty IRI="#hasReceivingSystem"/>
-        <Class IRI="#CommunicationSystem"/>
+        <ObjectProperty IRI="#hasReceivingInterface"/>
+        <Class IRI="#CommunicationInterface"/>
     </ObjectPropertyRange>
     <ObjectPropertyRange>
         <ObjectProperty IRI="#hasRoleAssignment"/>
         <Class IRI="#NetworkRoleAssignment"/>
     </ObjectPropertyRange>
     <ObjectPropertyRange>
-        <ObjectProperty IRI="#hasSubsystem"/>
+        <ObjectProperty IRI="#hasSubSystem"/>
         <Class abbreviatedIRI="ssn:System"/>
     </ObjectPropertyRange>
     <ObjectPropertyRange>
-        <ObjectProperty IRI="#hasTransmittingSystem"/>
-        <Class IRI="#CommunicationSystem"/>
+        <ObjectProperty IRI="#hasTransmittingInterface"/>
+        <Class IRI="#CommunicationInterface"/>
     </ObjectPropertyRange>
     <ObjectPropertyRange>
         <ObjectProperty IRI="#isCommunicationInterfaceOf"/>
-        <Class IRI="#Platform"/>
-    </ObjectPropertyRange>
-    <ObjectPropertyRange>
-        <ObjectProperty IRI="#isCommunicationSubsystemOf"/>
         <Class IRI="#CommunicationSystem"/>
     </ObjectPropertyRange>
     <ObjectPropertyRange>
@@ -2638,6 +2616,10 @@
     <ObjectPropertyRange>
         <ObjectProperty IRI="#isControlSystemOf"/>
         <Class IRI="#Vehicle"/>
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#isLinkOfNetwork"/>
+        <Class IRI="#CommunicationNetwork"/>
     </ObjectPropertyRange>
     <ObjectPropertyRange>
         <ObjectProperty IRI="#isMemberOf"/>
@@ -2684,6 +2666,10 @@
         <Class IRI="#CommunicationNetwork"/>
     </ObjectPropertyRange>
     <ObjectPropertyRange>
+        <ObjectProperty IRI="#supportsCommunicationDomain"/>
+        <Class IRI="#OperatingDomain"/>
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
         <ObjectProperty IRI="#supportsCommunicationTechnology"/>
         <Class IRI="#CommunicationTechnology"/>
     </ObjectPropertyRange>
@@ -2712,6 +2698,10 @@
         <Class IRI="#CommunicationMedium"/>
     </ObjectPropertyRange>
     <ObjectPropertyRange>
+        <ObjectProperty IRI="#usesCommunicationSystem"/>
+        <Class IRI="#CommunicationSystem"/>
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
         <ObjectProperty IRI="#usesCommunicationTechnology"/>
         <Class IRI="#CommunicationTechnology"/>
     </ObjectPropertyRange>
@@ -2719,6 +2709,17 @@
         <ObjectProperty IRI="#usesControlMode"/>
         <Class IRI="#ControlMode"/>
     </ObjectPropertyRange>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#usesNetworkTechnology"/>
+        <Class IRI="#CommunicationTechnology"/>
+    </ObjectPropertyRange>
+    <SubObjectPropertyOf>
+        <ObjectPropertyChain>
+            <ObjectProperty IRI="#hasLink"/>
+            <ObjectProperty IRI="#usesCommunicationTechnology"/>
+        </ObjectPropertyChain>
+        <ObjectProperty IRI="#usesNetworkTechnology"/>
+    </SubObjectPropertyOf>
     <SubObjectPropertyOf>
         <ObjectPropertyChain>
             <ObjectProperty IRI="#hasRoleAssignment"/>
@@ -2789,7 +2790,7 @@
     <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
         <IRI>#ActuatorNode</IRI>
-        <Literal xml:lang="en">A network node that contains at least one SOSA actuator and performs the actuator network role.</Literal>
+        <Literal xml:lang="en">A network node that performs the actuator network role.</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
@@ -2898,8 +2899,18 @@
     </AnnotationAssertion>
     <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#CommunicationEcosystem</IRI>
+        <Literal xml:lang="en">An ecosystem comprising communication networks, platforms, systems, and related communication infrastructure.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#CommunicationEcosystem</IRI>
+        <Literal xml:lang="en">Communication ecosystem</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
         <IRI>#CommunicationEntity</IRI>
-        <Literal xml:lang="en">An entity that participates in, realizes, or organizes communication, such as a communication system, network, or link.</Literal>
+        <Literal xml:lang="en">An entity or conceptual element involved in the realization, organization, or characterization of communication, including communication systems, networks, links, channels, technologies, media, and communication ecosystems.</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
@@ -2919,7 +2930,7 @@
     <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
         <IRI>#CommunicationLink</IRI>
-        <Literal xml:lang="en">A communication entity representing information transfer between transmitting and receiving communication systems using one or more technologies and channels.</Literal>
+        <Literal xml:lang="en">A communication entity representing information transfer between transmitting and receiving communication interfaces using one or more communication technologies and channels.</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
@@ -3114,7 +3125,7 @@
     <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
         <IRI>#HybridUnderwaterCommunicationSystem</IRI>
-        <Literal xml:lang="en">An underwater communication system that uses at least two communication technologies, for example acoustic and optical communication.</Literal>
+        <Literal xml:lang="en">An underwater communication system capable of supporting multiple communication technologies through one or more communication interfaces.</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
@@ -3130,6 +3141,11 @@
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
         <IRI>#HybridUnderwaterCommunicationTechnology</IRI>
         <Literal xml:lang="en">Hybrid underwater communication technology</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#HybridUnderwaterSensorNetwork</IRI>
+        <Literal xml:lang="en">Hybrid underwater sensor network</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
@@ -3170,6 +3186,11 @@
         <AnnotationProperty abbreviatedIRI="skos:altLabel"/>
         <IRI>#InternetOfUnderwaterThings</IRI>
         <Literal xml:lang="en">IoUT</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="skos:altLabel"/>
+        <IRI>#InternetOfUnderwaterThings</IRI>
+        <Literal xml:lang="en">Subsea Internet of Things</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="skos:altLabel"/>
@@ -3249,7 +3270,7 @@
     <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
         <IRI>#MultiTechnologyCommunicationSystem</IRI>
-        <Literal xml:lang="en">A communication system that uses at least two communication technologies.</Literal>
+        <Literal xml:lang="en">A communication system capable of supporting multiple communication technologies through one or more communication interfaces.</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
@@ -3259,7 +3280,7 @@
     <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
         <IRI>#NetworkEnabledPlatform</IRI>
-        <Literal xml:lang="en">An individual platform that hosts at least one logical network node.</Literal>
+        <Literal xml:lang="en">A platform that is associated with at least one logical network node.</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
@@ -3269,7 +3290,7 @@
     <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
         <IRI>#NetworkNode</IRI>
-        <Literal xml:lang="en">A logical communication system that participates as a node in one or more communication networks. A physical platform may host one or more network nodes.</Literal>
+        <Literal xml:lang="en">A logical entity that participates as a node in one or more communication networks.</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
@@ -3509,7 +3530,7 @@
     <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
         <IRI>#SensorNode</IRI>
-        <Literal xml:lang="en">A network node that contains at least one SOSA sensor and performs the sensor network role.</Literal>
+        <Literal xml:lang="en">A network node that performs the sensor network role.</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
@@ -3547,16 +3568,6 @@
         <Literal xml:lang="en">Sink</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
-        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
-        <IRI>#SmartOceanCommunicationNetwork</IRI>
-        <Literal xml:lang="en">A communication network used to connect sensing, actuation, control, robotic, or information systems in marine, surface, coastal, seafloor, or underwater environments.</Literal>
-    </AnnotationAssertion>
-    <AnnotationAssertion>
-        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
-        <IRI>#SmartOceanCommunicationNetwork</IRI>
-        <Literal xml:lang="en">Smart ocean communication network</Literal>
-    </AnnotationAssertion>
-    <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
         <IRI>#SourceNode</IRI>
         <Literal xml:lang="en">Source node</Literal>
@@ -3580,6 +3591,11 @@
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
         <IRI>#SubmergedBuoy</IRI>
         <Literal xml:lang="en">Submerged buoy</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="skos:altLabel"/>
+        <IRI>#SubmergedBuoy</IRI>
+        <Literal xml:lang="en">Underwater Buoy</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
@@ -3742,6 +3758,16 @@
         <Literal xml:lang="en">Underwater copper cable communication technology</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#UnderwaterCopperCableSensorNetwork</IRI>
+        <Literal xml:lang="en">An underwater wired sensor network that uses at least one underwater copper cable communication technology.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#UnderwaterCopperCableSensorNetwork</IRI>
+        <Literal xml:lang="en">Underwater copper cable sensor network</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
         <IRI>#UnderwaterDockingStation</IRI>
         <Literal xml:lang="en">Underwater docking station</Literal>
@@ -3755,6 +3781,16 @@
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
         <IRI>#UnderwaterFiberOpticCommunicationTechnology</IRI>
         <Literal xml:lang="en">Underwater fiber-optic communication technology</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#UnderwaterFiberOpticSensorNetwork</IRI>
+        <Literal xml:lang="en">An underwater wired sensor network that uses at least one underwater fiber optic communication technology.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#UnderwaterFiberOpticSensorNetwork</IRI>
+        <Literal xml:lang="en">Underwater fiber optic sensor network</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
@@ -4187,24 +4223,9 @@
         <Literal xml:lang="en">forwards observation</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
-        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
-        <IRI>#hasCommunicationInterface</IRI>
-        <Literal xml:lang="en">Relates an individual platform to a communication interface that it hosts.</Literal>
-    </AnnotationAssertion>
-    <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
         <IRI>#hasCommunicationInterface</IRI>
         <Literal xml:lang="en">has communication interface</Literal>
-    </AnnotationAssertion>
-    <AnnotationAssertion>
-        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
-        <IRI>#hasCommunicationSubsystem</IRI>
-        <Literal xml:lang="en">Relates a communication system to a communication interface or subsystem that it contains.</Literal>
-    </AnnotationAssertion>
-    <AnnotationAssertion>
-        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
-        <IRI>#hasCommunicationSubsystem</IRI>
-        <Literal xml:lang="en">has communication subsystem</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
@@ -4232,9 +4253,14 @@
         <Literal xml:lang="en">has member</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#hasNetwork</IRI>
+        <Literal xml:lang="en">has network</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
         <IRI>#hasNetworkNode</IRI>
-        <Literal xml:lang="en">Relates an individual platform to a logical network node hosted by that platform.</Literal>
+        <Literal xml:lang="en">Relates a physical platform to a logical network node associated with that platform.</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
@@ -4263,13 +4289,13 @@
     </AnnotationAssertion>
     <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
-        <IRI>#hasReceivingSystem</IRI>
-        <Literal xml:lang="en">Relates a communication link to a communication system acting as a receiver for that link.</Literal>
+        <IRI>#hasReceivingInterface</IRI>
+        <Literal xml:lang="en">Relates a communication link to a communication interface acting as a receiver for that link.</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
-        <IRI>#hasReceivingSystem</IRI>
-        <Literal xml:lang="en">has receiving system</Literal>
+        <IRI>#hasReceivingInterface</IRI>
+        <Literal xml:lang="en">has receiving interface</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
@@ -4283,38 +4309,23 @@
     </AnnotationAssertion>
     <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
-        <IRI>#hasSubsystem</IRI>
+        <IRI>#hasSubSystem</IRI>
         <Literal xml:lang="en">has subsystem</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
-        <IRI>#hasTransmittingSystem</IRI>
-        <Literal xml:lang="en">Relates a communication link to a communication system acting as a transmitter for that link.</Literal>
+        <IRI>#hasTransmittingInterface</IRI>
+        <Literal xml:lang="en">Relates a communication link to a communication interface acting as a transmitter for that link.</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
-        <IRI>#hasTransmittingSystem</IRI>
-        <Literal xml:lang="en">has transmitting system</Literal>
-    </AnnotationAssertion>
-    <AnnotationAssertion>
-        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
-        <IRI>#isCommunicationInterfaceOf</IRI>
-        <Literal xml:lang="en">Relates a communication interface to the individual platform that hosts it.</Literal>
+        <IRI>#hasTransmittingInterface</IRI>
+        <Literal xml:lang="en">has transmitting interface</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
         <IRI>#isCommunicationInterfaceOf</IRI>
         <Literal xml:lang="en">is communication interface of</Literal>
-    </AnnotationAssertion>
-    <AnnotationAssertion>
-        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
-        <IRI>#isCommunicationSubsystemOf</IRI>
-        <Literal xml:lang="en">Relates a communication interface to the communication system of which it is a subsystem.</Literal>
-    </AnnotationAssertion>
-    <AnnotationAssertion>
-        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
-        <IRI>#isCommunicationSubsystemOf</IRI>
-        <Literal xml:lang="en">is communication subsystem of</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
@@ -4344,7 +4355,7 @@
     <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
         <IRI>#isNetworkNodeOfPlatform</IRI>
-        <Literal xml:lang="en">Relates a logical network node to the physical platform that hosts it.</Literal>
+        <Literal xml:lang="en">Relates a logical network node to the physical platform with which it is associated.</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
@@ -4422,6 +4433,11 @@
         <Literal xml:lang="en">role in network</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#supportsCommunicationDomain</IRI>
+        <Literal xml:lang="en">supports communication domain</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
         <IRI>#supportsCommunicationTechnology</IRI>
         <Literal xml:lang="en">Relates a communication interface to a communication technology that it is technically capable of using.</Literal>
@@ -4483,8 +4499,18 @@
     </AnnotationAssertion>
     <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#usesCommunicationSystem</IRI>
+        <Literal xml:lang="en">Relates a logical network node to a communication system that enables its communication.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#usesCommunicationSystem</IRI>
+        <Literal xml:lang="en">uses communication system</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
         <IRI>#usesCommunicationTechnology</IRI>
-        <Literal xml:lang="en">Relates a communication entity to a technology that it uses or realizes.</Literal>
+        <Literal xml:lang="en">Relates a communication link to the communication technology used for information transfer.</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
@@ -4495,6 +4521,16 @@
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
         <IRI>#usesControlMode</IRI>
         <Literal xml:lang="en">uses control mode</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#usesNetworkTechnology</IRI>
+        <Literal xml:lang="en">Relates a communication network to a communication technology used by at least one of its communication links.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#usesNetworkTechnology</IRI>
+        <Literal xml:lang="en">uses network technology</Literal>
     </AnnotationAssertion>
 </Ontology>
 
