@@ -630,24 +630,13 @@
     
 
 
-    <!-- https://www.w3id.org/SOCNO#usesChannelType -->
+    <!-- https://www.w3id.org/SOCNO#usesCommunicationChannelType -->
 
-    <owl:ObjectProperty rdf:about="https://www.w3id.org/SOCNO#usesChannelType">
+    <owl:ObjectProperty rdf:about="https://www.w3id.org/SOCNO#usesCommunicationChannelType">
         <rdfs:domain rdf:resource="https://www.w3id.org/SOCNO#CommunicationTechnology"/>
         <rdfs:range rdf:resource="https://www.w3id.org/SOCNO#CommunicationChannel"/>
-        <rdfs:comment xml:lang="en">Relates a communication technology to a channel type through which it is realized.</rdfs:comment>
-        <rdfs:label xml:lang="en">uses channel type</rdfs:label>
-    </owl:ObjectProperty>
-    
-
-
-    <!-- https://www.w3id.org/SOCNO#usesCommunicationChannel -->
-
-    <owl:ObjectProperty rdf:about="https://www.w3id.org/SOCNO#usesCommunicationChannel">
-        <rdfs:domain rdf:resource="https://www.w3id.org/SOCNO#CommunicationEntity"/>
-        <rdfs:range rdf:resource="https://www.w3id.org/SOCNO#CommunicationChannel"/>
-        <rdfs:comment xml:lang="en">Relates a communication entity to a channel used for information transfer.</rdfs:comment>
-        <rdfs:label xml:lang="en">uses communication channel</rdfs:label>
+        <rdfs:comment xml:lang="en">Relates a communication technology to a communication channel type through which it is realized.</rdfs:comment>
+        <rdfs:label xml:lang="en">uses communication channel type</rdfs:label>
     </owl:ObjectProperty>
     
 
@@ -784,7 +773,7 @@
                 <owl:intersectionOf rdf:parseType="Collection">
                     <rdf:Description rdf:about="https://www.w3id.org/SOCNO#WirelessCommunicationTechnology"/>
                     <owl:Restriction>
-                        <owl:onProperty rdf:resource="https://www.w3id.org/SOCNO#usesChannelType"/>
+                        <owl:onProperty rdf:resource="https://www.w3id.org/SOCNO#usesCommunicationChannelType"/>
                         <owl:someValuesFrom rdf:resource="https://www.w3id.org/SOCNO#AcousticCommunicationChannel"/>
                     </owl:Restriction>
                 </owl:intersectionOf>
@@ -1157,7 +1146,7 @@
                 <owl:intersectionOf rdf:parseType="Collection">
                     <rdf:Description rdf:about="https://www.w3id.org/SOCNO#WiredCommunicationTechnology"/>
                     <owl:Restriction>
-                        <owl:onProperty rdf:resource="https://www.w3id.org/SOCNO#usesChannelType"/>
+                        <owl:onProperty rdf:resource="https://www.w3id.org/SOCNO#usesCommunicationChannelType"/>
                         <owl:someValuesFrom rdf:resource="https://www.w3id.org/SOCNO#CopperCableCommunicationChannel"/>
                     </owl:Restriction>
                 </owl:intersectionOf>
@@ -1213,7 +1202,7 @@
                 <owl:intersectionOf rdf:parseType="Collection">
                     <rdf:Description rdf:about="https://www.w3id.org/SOCNO#WiredCommunicationTechnology"/>
                     <owl:Restriction>
-                        <owl:onProperty rdf:resource="https://www.w3id.org/SOCNO#usesChannelType"/>
+                        <owl:onProperty rdf:resource="https://www.w3id.org/SOCNO#usesCommunicationChannelType"/>
                         <owl:someValuesFrom rdf:resource="https://www.w3id.org/SOCNO#OpticalFiberCommunicationChannel"/>
                     </owl:Restriction>
                 </owl:intersectionOf>
@@ -1349,7 +1338,7 @@
                 <owl:intersectionOf rdf:parseType="Collection">
                     <rdf:Description rdf:about="https://www.w3id.org/SOCNO#UnderwaterCommunicationTechnology"/>
                     <owl:Restriction>
-                        <owl:onProperty rdf:resource="https://www.w3id.org/SOCNO#usesChannelType"/>
+                        <owl:onProperty rdf:resource="https://www.w3id.org/SOCNO#usesCommunicationChannelType"/>
                         <owl:minQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">2</owl:minQualifiedCardinality>
                         <owl:onClass rdf:resource="https://www.w3id.org/SOCNO#CommunicationChannel"/>
                     </owl:Restriction>
@@ -1405,7 +1394,7 @@
                 <owl:intersectionOf rdf:parseType="Collection">
                     <rdf:Description rdf:about="https://www.w3id.org/SOCNO#OpticalWirelessCommunicationTechnology"/>
                     <owl:Restriction>
-                        <owl:onProperty rdf:resource="https://www.w3id.org/SOCNO#usesChannelType"/>
+                        <owl:onProperty rdf:resource="https://www.w3id.org/SOCNO#usesCommunicationChannelType"/>
                         <owl:someValuesFrom rdf:resource="https://www.w3id.org/SOCNO#InfraredCommunicationChannel"/>
                     </owl:Restriction>
                 </owl:intersectionOf>
@@ -1484,7 +1473,7 @@
                 <owl:intersectionOf rdf:parseType="Collection">
                     <rdf:Description rdf:about="https://www.w3id.org/SOCNO#WirelessCommunicationTechnology"/>
                     <owl:Restriction>
-                        <owl:onProperty rdf:resource="https://www.w3id.org/SOCNO#usesChannelType"/>
+                        <owl:onProperty rdf:resource="https://www.w3id.org/SOCNO#usesCommunicationChannelType"/>
                         <owl:someValuesFrom rdf:resource="https://www.w3id.org/SOCNO#MagneticInductionCommunicationChannel"/>
                     </owl:Restriction>
                 </owl:intersectionOf>
@@ -1677,7 +1666,7 @@
                 <owl:intersectionOf rdf:parseType="Collection">
                     <rdf:Description rdf:about="https://www.w3id.org/SOCNO#WirelessCommunicationTechnology"/>
                     <owl:Restriction>
-                        <owl:onProperty rdf:resource="https://www.w3id.org/SOCNO#usesChannelType"/>
+                        <owl:onProperty rdf:resource="https://www.w3id.org/SOCNO#usesCommunicationChannelType"/>
                         <owl:someValuesFrom rdf:resource="https://www.w3id.org/SOCNO#OpticalCommunicationChannel"/>
                     </owl:Restriction>
                 </owl:intersectionOf>
@@ -1768,7 +1757,7 @@
                 <owl:intersectionOf rdf:parseType="Collection">
                     <rdf:Description rdf:about="https://www.w3id.org/SOCNO#WirelessCommunicationTechnology"/>
                     <owl:Restriction>
-                        <owl:onProperty rdf:resource="https://www.w3id.org/SOCNO#usesChannelType"/>
+                        <owl:onProperty rdf:resource="https://www.w3id.org/SOCNO#usesCommunicationChannelType"/>
                         <owl:someValuesFrom rdf:resource="https://www.w3id.org/SOCNO#RadioFrequencyCommunicationChannel"/>
                     </owl:Restriction>
                 </owl:intersectionOf>
@@ -2384,7 +2373,7 @@
                 <owl:intersectionOf rdf:parseType="Collection">
                     <rdf:Description rdf:about="https://www.w3id.org/SOCNO#CommunicationTechnology"/>
                     <owl:Restriction>
-                        <owl:onProperty rdf:resource="https://www.w3id.org/SOCNO#usesChannelType"/>
+                        <owl:onProperty rdf:resource="https://www.w3id.org/SOCNO#usesCommunicationChannelType"/>
                         <owl:someValuesFrom rdf:resource="https://www.w3id.org/SOCNO#UnderwaterCommunicationChannel"/>
                     </owl:Restriction>
                 </owl:intersectionOf>
@@ -2420,7 +2409,7 @@
                     <rdf:Description rdf:about="https://www.w3id.org/SOCNO#CopperCableCommunicationTechnology"/>
                     <rdf:Description rdf:about="https://www.w3id.org/SOCNO#UnderwaterWiredCommunicationTechnology"/>
                     <owl:Restriction>
-                        <owl:onProperty rdf:resource="https://www.w3id.org/SOCNO#usesChannelType"/>
+                        <owl:onProperty rdf:resource="https://www.w3id.org/SOCNO#usesCommunicationChannelType"/>
                         <owl:someValuesFrom rdf:resource="https://www.w3id.org/SOCNO#UnderwaterCopperCableCommunicationChannel"/>
                     </owl:Restriction>
                 </owl:intersectionOf>
@@ -2469,7 +2458,7 @@
                     <rdf:Description rdf:about="https://www.w3id.org/SOCNO#FiberOpticCommunicationTechnology"/>
                     <rdf:Description rdf:about="https://www.w3id.org/SOCNO#UnderwaterWiredCommunicationTechnology"/>
                     <owl:Restriction>
-                        <owl:onProperty rdf:resource="https://www.w3id.org/SOCNO#usesChannelType"/>
+                        <owl:onProperty rdf:resource="https://www.w3id.org/SOCNO#usesCommunicationChannelType"/>
                         <owl:someValuesFrom rdf:resource="https://www.w3id.org/SOCNO#UnderwaterOpticalFiberCommunicationChannel"/>
                     </owl:Restriction>
                 </owl:intersectionOf>
@@ -2541,7 +2530,7 @@
                     <rdf:Description rdf:about="https://www.w3id.org/SOCNO#InfraredCommunicationTechnology"/>
                     <rdf:Description rdf:about="https://www.w3id.org/SOCNO#UnderwaterWirelessCommunicationTechnology"/>
                     <owl:Restriction>
-                        <owl:onProperty rdf:resource="https://www.w3id.org/SOCNO#usesChannelType"/>
+                        <owl:onProperty rdf:resource="https://www.w3id.org/SOCNO#usesCommunicationChannelType"/>
                         <owl:someValuesFrom rdf:resource="https://www.w3id.org/SOCNO#UnderwaterInfraredCommunicationChannel"/>
                     </owl:Restriction>
                 </owl:intersectionOf>
@@ -2597,7 +2586,7 @@
                     <rdf:Description rdf:about="https://www.w3id.org/SOCNO#MagneticInductionCommunicationTechnology"/>
                     <rdf:Description rdf:about="https://www.w3id.org/SOCNO#UnderwaterWirelessCommunicationTechnology"/>
                     <owl:Restriction>
-                        <owl:onProperty rdf:resource="https://www.w3id.org/SOCNO#usesChannelType"/>
+                        <owl:onProperty rdf:resource="https://www.w3id.org/SOCNO#usesCommunicationChannelType"/>
                         <owl:someValuesFrom rdf:resource="https://www.w3id.org/SOCNO#UnderwaterMagneticInductionCommunicationChannel"/>
                     </owl:Restriction>
                 </owl:intersectionOf>
@@ -2705,7 +2694,7 @@
                     <rdf:Description rdf:about="https://www.w3id.org/SOCNO#RadioFrequencyCommunicationTechnology"/>
                     <rdf:Description rdf:about="https://www.w3id.org/SOCNO#UnderwaterWirelessCommunicationTechnology"/>
                     <owl:Restriction>
-                        <owl:onProperty rdf:resource="https://www.w3id.org/SOCNO#usesChannelType"/>
+                        <owl:onProperty rdf:resource="https://www.w3id.org/SOCNO#usesCommunicationChannelType"/>
                         <owl:someValuesFrom rdf:resource="https://www.w3id.org/SOCNO#UnderwaterRadioFrequencyCommunicationChannel"/>
                     </owl:Restriction>
                 </owl:intersectionOf>
@@ -2808,7 +2797,7 @@
                     <rdf:Description rdf:about="https://www.w3id.org/SOCNO#UnderwaterWirelessOpticalCommunicationTechnology"/>
                     <rdf:Description rdf:about="https://www.w3id.org/SOCNO#VisibleLightCommunicationTechnology"/>
                     <owl:Restriction>
-                        <owl:onProperty rdf:resource="https://www.w3id.org/SOCNO#usesChannelType"/>
+                        <owl:onProperty rdf:resource="https://www.w3id.org/SOCNO#usesCommunicationChannelType"/>
                         <owl:someValuesFrom rdf:resource="https://www.w3id.org/SOCNO#UnderwaterVisibleLightCommunicationChannel"/>
                     </owl:Restriction>
                 </owl:intersectionOf>
@@ -2930,7 +2919,7 @@
                     <rdf:Description rdf:about="https://www.w3id.org/SOCNO#AcousticCommunicationTechnology"/>
                     <rdf:Description rdf:about="https://www.w3id.org/SOCNO#UnderwaterWirelessCommunicationTechnology"/>
                     <owl:Restriction>
-                        <owl:onProperty rdf:resource="https://www.w3id.org/SOCNO#usesChannelType"/>
+                        <owl:onProperty rdf:resource="https://www.w3id.org/SOCNO#usesCommunicationChannelType"/>
                         <owl:someValuesFrom rdf:resource="https://www.w3id.org/SOCNO#UnderwaterAcousticCommunicationChannel"/>
                     </owl:Restriction>
                 </owl:intersectionOf>
@@ -2940,7 +2929,7 @@
         <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#UnderwaterWirelessCommunicationTechnology"/>
         <rdfs:subClassOf>
             <owl:Restriction>
-                <owl:onProperty rdf:resource="https://www.w3id.org/SOCNO#usesChannelType"/>
+                <owl:onProperty rdf:resource="https://www.w3id.org/SOCNO#usesCommunicationChannelType"/>
                 <owl:someValuesFrom rdf:resource="https://www.w3id.org/SOCNO#UnderwaterAcousticCommunicationChannel"/>
             </owl:Restriction>
         </rdfs:subClassOf>
@@ -3024,7 +3013,7 @@
                     <rdf:Description rdf:about="https://www.w3id.org/SOCNO#OpticalWirelessCommunicationTechnology"/>
                     <rdf:Description rdf:about="https://www.w3id.org/SOCNO#UnderwaterWirelessCommunicationTechnology"/>
                     <owl:Restriction>
-                        <owl:onProperty rdf:resource="https://www.w3id.org/SOCNO#usesChannelType"/>
+                        <owl:onProperty rdf:resource="https://www.w3id.org/SOCNO#usesCommunicationChannelType"/>
                         <owl:someValuesFrom rdf:resource="https://www.w3id.org/SOCNO#UnderwaterOpticalCommunicationChannel"/>
                     </owl:Restriction>
                 </owl:intersectionOf>
@@ -3140,7 +3129,7 @@
                 <owl:intersectionOf rdf:parseType="Collection">
                     <rdf:Description rdf:about="https://www.w3id.org/SOCNO#OpticalWirelessCommunicationTechnology"/>
                     <owl:Restriction>
-                        <owl:onProperty rdf:resource="https://www.w3id.org/SOCNO#usesChannelType"/>
+                        <owl:onProperty rdf:resource="https://www.w3id.org/SOCNO#usesCommunicationChannelType"/>
                         <owl:someValuesFrom rdf:resource="https://www.w3id.org/SOCNO#VisibleLightCommunicationChannel"/>
                     </owl:Restriction>
                 </owl:intersectionOf>
@@ -3178,7 +3167,7 @@
                 <owl:intersectionOf rdf:parseType="Collection">
                     <rdf:Description rdf:about="https://www.w3id.org/SOCNO#CommunicationTechnology"/>
                     <owl:Restriction>
-                        <owl:onProperty rdf:resource="https://www.w3id.org/SOCNO#usesChannelType"/>
+                        <owl:onProperty rdf:resource="https://www.w3id.org/SOCNO#usesCommunicationChannelType"/>
                         <owl:someValuesFrom rdf:resource="https://www.w3id.org/SOCNO#WiredCommunicationChannel"/>
                     </owl:Restriction>
                 </owl:intersectionOf>
@@ -3230,7 +3219,7 @@
                 <owl:intersectionOf rdf:parseType="Collection">
                     <rdf:Description rdf:about="https://www.w3id.org/SOCNO#CommunicationTechnology"/>
                     <owl:Restriction>
-                        <owl:onProperty rdf:resource="https://www.w3id.org/SOCNO#usesChannelType"/>
+                        <owl:onProperty rdf:resource="https://www.w3id.org/SOCNO#usesCommunicationChannelType"/>
                         <owl:someValuesFrom rdf:resource="https://www.w3id.org/SOCNO#WirelessCommunicationChannel"/>
                     </owl:Restriction>
                 </owl:intersectionOf>

@@ -726,10 +726,7 @@
         <ObjectProperty IRI="#transmitsObservation"/>
     </Declaration>
     <Declaration>
-        <ObjectProperty IRI="#usesChannelType"/>
-    </Declaration>
-    <Declaration>
-        <ObjectProperty IRI="#usesCommunicationChannel"/>
+        <ObjectProperty IRI="#usesCommunicationChannelType"/>
     </Declaration>
     <Declaration>
         <ObjectProperty IRI="#usesCommunicationMedium"/>
@@ -861,7 +858,7 @@
         <ObjectIntersectionOf>
             <Class IRI="#WirelessCommunicationTechnology"/>
             <ObjectSomeValuesFrom>
-                <ObjectProperty IRI="#usesChannelType"/>
+                <ObjectProperty IRI="#usesCommunicationChannelType"/>
                 <Class IRI="#AcousticCommunicationChannel"/>
             </ObjectSomeValuesFrom>
         </ObjectIntersectionOf>
@@ -962,7 +959,7 @@
         <ObjectIntersectionOf>
             <Class IRI="#WiredCommunicationTechnology"/>
             <ObjectSomeValuesFrom>
-                <ObjectProperty IRI="#usesChannelType"/>
+                <ObjectProperty IRI="#usesCommunicationChannelType"/>
                 <Class IRI="#CopperCableCommunicationChannel"/>
             </ObjectSomeValuesFrom>
         </ObjectIntersectionOf>
@@ -982,7 +979,7 @@
         <ObjectIntersectionOf>
             <Class IRI="#WiredCommunicationTechnology"/>
             <ObjectSomeValuesFrom>
-                <ObjectProperty IRI="#usesChannelType"/>
+                <ObjectProperty IRI="#usesCommunicationChannelType"/>
                 <Class IRI="#OpticalFiberCommunicationChannel"/>
             </ObjectSomeValuesFrom>
         </ObjectIntersectionOf>
@@ -1023,7 +1020,7 @@
         <ObjectIntersectionOf>
             <Class IRI="#UnderwaterCommunicationTechnology"/>
             <ObjectMinCardinality cardinality="2">
-                <ObjectProperty IRI="#usesChannelType"/>
+                <ObjectProperty IRI="#usesCommunicationChannelType"/>
                 <Class IRI="#CommunicationChannel"/>
             </ObjectMinCardinality>
         </ObjectIntersectionOf>
@@ -1040,7 +1037,7 @@
         <ObjectIntersectionOf>
             <Class IRI="#OpticalWirelessCommunicationTechnology"/>
             <ObjectSomeValuesFrom>
-                <ObjectProperty IRI="#usesChannelType"/>
+                <ObjectProperty IRI="#usesCommunicationChannelType"/>
                 <Class IRI="#InfraredCommunicationChannel"/>
             </ObjectSomeValuesFrom>
         </ObjectIntersectionOf>
@@ -1060,7 +1057,7 @@
         <ObjectIntersectionOf>
             <Class IRI="#WirelessCommunicationTechnology"/>
             <ObjectSomeValuesFrom>
-                <ObjectProperty IRI="#usesChannelType"/>
+                <ObjectProperty IRI="#usesCommunicationChannelType"/>
                 <Class IRI="#MagneticInductionCommunicationChannel"/>
             </ObjectSomeValuesFrom>
         </ObjectIntersectionOf>
@@ -1097,7 +1094,7 @@
         <ObjectIntersectionOf>
             <Class IRI="#WirelessCommunicationTechnology"/>
             <ObjectSomeValuesFrom>
-                <ObjectProperty IRI="#usesChannelType"/>
+                <ObjectProperty IRI="#usesCommunicationChannelType"/>
                 <Class IRI="#OpticalCommunicationChannel"/>
             </ObjectSomeValuesFrom>
         </ObjectIntersectionOf>
@@ -1121,7 +1118,7 @@
         <ObjectIntersectionOf>
             <Class IRI="#WirelessCommunicationTechnology"/>
             <ObjectSomeValuesFrom>
-                <ObjectProperty IRI="#usesChannelType"/>
+                <ObjectProperty IRI="#usesCommunicationChannelType"/>
                 <Class IRI="#RadioFrequencyCommunicationChannel"/>
             </ObjectSomeValuesFrom>
         </ObjectIntersectionOf>
@@ -1364,7 +1361,7 @@
         <ObjectIntersectionOf>
             <Class IRI="#CommunicationTechnology"/>
             <ObjectSomeValuesFrom>
-                <ObjectProperty IRI="#usesChannelType"/>
+                <ObjectProperty IRI="#usesCommunicationChannelType"/>
                 <Class IRI="#UnderwaterCommunicationChannel"/>
             </ObjectSomeValuesFrom>
         </ObjectIntersectionOf>
@@ -1382,7 +1379,7 @@
             <Class IRI="#CopperCableCommunicationTechnology"/>
             <Class IRI="#UnderwaterWiredCommunicationTechnology"/>
             <ObjectSomeValuesFrom>
-                <ObjectProperty IRI="#usesChannelType"/>
+                <ObjectProperty IRI="#usesCommunicationChannelType"/>
                 <Class IRI="#UnderwaterCopperCableCommunicationChannel"/>
             </ObjectSomeValuesFrom>
         </ObjectIntersectionOf>
@@ -1403,7 +1400,7 @@
             <Class IRI="#FiberOpticCommunicationTechnology"/>
             <Class IRI="#UnderwaterWiredCommunicationTechnology"/>
             <ObjectSomeValuesFrom>
-                <ObjectProperty IRI="#usesChannelType"/>
+                <ObjectProperty IRI="#usesCommunicationChannelType"/>
                 <Class IRI="#UnderwaterOpticalFiberCommunicationChannel"/>
             </ObjectSomeValuesFrom>
         </ObjectIntersectionOf>
@@ -1438,7 +1435,7 @@
             <Class IRI="#InfraredCommunicationTechnology"/>
             <Class IRI="#UnderwaterWirelessCommunicationTechnology"/>
             <ObjectSomeValuesFrom>
-                <ObjectProperty IRI="#usesChannelType"/>
+                <ObjectProperty IRI="#usesCommunicationChannelType"/>
                 <Class IRI="#UnderwaterInfraredCommunicationChannel"/>
             </ObjectSomeValuesFrom>
         </ObjectIntersectionOf>
@@ -1466,7 +1463,7 @@
             <Class IRI="#MagneticInductionCommunicationTechnology"/>
             <Class IRI="#UnderwaterWirelessCommunicationTechnology"/>
             <ObjectSomeValuesFrom>
-                <ObjectProperty IRI="#usesChannelType"/>
+                <ObjectProperty IRI="#usesCommunicationChannelType"/>
                 <Class IRI="#UnderwaterMagneticInductionCommunicationChannel"/>
             </ObjectSomeValuesFrom>
         </ObjectIntersectionOf>
@@ -1518,7 +1515,7 @@
             <Class IRI="#RadioFrequencyCommunicationTechnology"/>
             <Class IRI="#UnderwaterWirelessCommunicationTechnology"/>
             <ObjectSomeValuesFrom>
-                <ObjectProperty IRI="#usesChannelType"/>
+                <ObjectProperty IRI="#usesCommunicationChannelType"/>
                 <Class IRI="#UnderwaterRadioFrequencyCommunicationChannel"/>
             </ObjectSomeValuesFrom>
         </ObjectIntersectionOf>
@@ -1566,7 +1563,7 @@
             <Class IRI="#UnderwaterWirelessOpticalCommunicationTechnology"/>
             <Class IRI="#VisibleLightCommunicationTechnology"/>
             <ObjectSomeValuesFrom>
-                <ObjectProperty IRI="#usesChannelType"/>
+                <ObjectProperty IRI="#usesCommunicationChannelType"/>
                 <Class IRI="#UnderwaterVisibleLightCommunicationChannel"/>
             </ObjectSomeValuesFrom>
         </ObjectIntersectionOf>
@@ -1629,7 +1626,7 @@
             <Class IRI="#AcousticCommunicationTechnology"/>
             <Class IRI="#UnderwaterWirelessCommunicationTechnology"/>
             <ObjectSomeValuesFrom>
-                <ObjectProperty IRI="#usesChannelType"/>
+                <ObjectProperty IRI="#usesCommunicationChannelType"/>
                 <Class IRI="#UnderwaterAcousticCommunicationChannel"/>
             </ObjectSomeValuesFrom>
         </ObjectIntersectionOf>
@@ -1671,7 +1668,7 @@
             <Class IRI="#OpticalWirelessCommunicationTechnology"/>
             <Class IRI="#UnderwaterWirelessCommunicationTechnology"/>
             <ObjectSomeValuesFrom>
-                <ObjectProperty IRI="#usesChannelType"/>
+                <ObjectProperty IRI="#usesCommunicationChannelType"/>
                 <Class IRI="#UnderwaterOpticalCommunicationChannel"/>
             </ObjectSomeValuesFrom>
         </ObjectIntersectionOf>
@@ -1699,7 +1696,7 @@
         <ObjectIntersectionOf>
             <Class IRI="#OpticalWirelessCommunicationTechnology"/>
             <ObjectSomeValuesFrom>
-                <ObjectProperty IRI="#usesChannelType"/>
+                <ObjectProperty IRI="#usesCommunicationChannelType"/>
                 <Class IRI="#VisibleLightCommunicationChannel"/>
             </ObjectSomeValuesFrom>
         </ObjectIntersectionOf>
@@ -1709,7 +1706,7 @@
         <ObjectIntersectionOf>
             <Class IRI="#CommunicationTechnology"/>
             <ObjectSomeValuesFrom>
-                <ObjectProperty IRI="#usesChannelType"/>
+                <ObjectProperty IRI="#usesCommunicationChannelType"/>
                 <Class IRI="#WiredCommunicationChannel"/>
             </ObjectSomeValuesFrom>
         </ObjectIntersectionOf>
@@ -1733,7 +1730,7 @@
         <ObjectIntersectionOf>
             <Class IRI="#CommunicationTechnology"/>
             <ObjectSomeValuesFrom>
-                <ObjectProperty IRI="#usesChannelType"/>
+                <ObjectProperty IRI="#usesCommunicationChannelType"/>
                 <Class IRI="#WirelessCommunicationChannel"/>
             </ObjectSomeValuesFrom>
         </ObjectIntersectionOf>
@@ -2054,7 +2051,7 @@
     <SubClassOf>
         <Class IRI="#UnderwaterWirelessAcousticCommunicationTechnology"/>
         <ObjectSomeValuesFrom>
-            <ObjectProperty IRI="#usesChannelType"/>
+            <ObjectProperty IRI="#usesCommunicationChannelType"/>
             <Class IRI="#UnderwaterAcousticCommunicationChannel"/>
         </ObjectSomeValuesFrom>
     </SubClassOf>
@@ -2478,12 +2475,8 @@
         <Class IRI="#NetworkNode"/>
     </ObjectPropertyDomain>
     <ObjectPropertyDomain>
-        <ObjectProperty IRI="#usesChannelType"/>
+        <ObjectProperty IRI="#usesCommunicationChannelType"/>
         <Class IRI="#CommunicationTechnology"/>
-    </ObjectPropertyDomain>
-    <ObjectPropertyDomain>
-        <ObjectProperty IRI="#usesCommunicationChannel"/>
-        <Class IRI="#CommunicationEntity"/>
     </ObjectPropertyDomain>
     <ObjectPropertyDomain>
         <ObjectProperty IRI="#usesCommunicationMedium"/>
@@ -2686,11 +2679,7 @@
         <Class abbreviatedIRI="sosa:Observation"/>
     </ObjectPropertyRange>
     <ObjectPropertyRange>
-        <ObjectProperty IRI="#usesChannelType"/>
-        <Class IRI="#CommunicationChannel"/>
-    </ObjectPropertyRange>
-    <ObjectPropertyRange>
-        <ObjectProperty IRI="#usesCommunicationChannel"/>
+        <ObjectProperty IRI="#usesCommunicationChannelType"/>
         <Class IRI="#CommunicationChannel"/>
     </ObjectPropertyRange>
     <ObjectPropertyRange>
@@ -4469,23 +4458,13 @@
     </AnnotationAssertion>
     <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
-        <IRI>#usesChannelType</IRI>
-        <Literal xml:lang="en">Relates a communication technology to a channel type through which it is realized.</Literal>
+        <IRI>#usesCommunicationChannelType</IRI>
+        <Literal xml:lang="en">Relates a communication technology to a communication channel type through which it is realized.</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
-        <IRI>#usesChannelType</IRI>
-        <Literal xml:lang="en">uses channel type</Literal>
-    </AnnotationAssertion>
-    <AnnotationAssertion>
-        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
-        <IRI>#usesCommunicationChannel</IRI>
-        <Literal xml:lang="en">Relates a communication entity to a channel used for information transfer.</Literal>
-    </AnnotationAssertion>
-    <AnnotationAssertion>
-        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
-        <IRI>#usesCommunicationChannel</IRI>
-        <Literal xml:lang="en">uses communication channel</Literal>
+        <IRI>#usesCommunicationChannelType</IRI>
+        <Literal xml:lang="en">uses communication channel type</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
