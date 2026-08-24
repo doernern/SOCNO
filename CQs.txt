@@ -1,0 +1,141 @@
+Scope (Competency Questions)
+
+1. Platform Module
+Platform, Vehicle, Buoy, Station, OperatingDomain, PlatformCollection, Swarm, NetworkEnabledPlatform, CommunicationSystem, NetworkNode
+
+General CQs
+CQ1.01g: What type or types of platform can a given entity be classified as?
+CQ1.02g: In which domain can a given platform operates?
+CQ1.03g: Which platforms can operate in a specified operating domain?
+CQ1.04g: Which platforms are members of a given platform collection or swarm?
+CQ1.05g: Which communication systems and network nodes are associated with a given platform?
+CQ1.06g: Can a platform be inferred to be a network-enabled platform based on its association with a network node?
+
+Use-case-specific CQs
+CQ1.01u: Is a given underwater asset an vehicle, buoy, station or another type of underwater platform?
+CQ1.02u: Which control mode a given vehicle supports?
+CQ1.03u: Can a given vehicle operate underwater, at the water surface, in the air, on land, or at the seafloor?
+CQ1.04u: Which available platforms are suitable for operation in the underwater domain?
+CQ1.05u: Can a vehicle that is robotic, unmanned, and capable of underwater operation be inferred to be a UUV?
+CQ1.06u: Which UUVs belong to a given UUV swarm?
+CQ1.07u: Which communication systems and logical network nodes are hosted by or associated with a given AUV, buoy, or underwater station?
+CQ1.08u: Can a given AUV with an associated logical network node be inferred to be a network-enabled platform?
+
+2. Control & Operation Module
+Vehicle, Controller, HumanOperator, ControlSystem, RoboticControlSystem, ControlStation, ControlMode, VehicleOperation, OperatingDomain, RobotVehicle
+
+General CQs
+CQ2.01g: Which control modes does a given vehicle support?
+CQ2.02g: Which controller, control system, or control station controls a given vehicle?
+CQ2.03g: Which control system is hosted by a given vehicle?
+CQ2.04g: Which operations are performed by a given vehicle?
+CQ2.05g: Which control mode is used during a given vehicle operation?
+CQ2.06g: In which operating domain is a given vehicle operation performed?
+CQ2.07g: Can a vehicle be inferred to be a robot vehicle based on its control system?
+
+Use-case-specific CQs
+CQ2.01u: Does a given underwater vehicle support autonomous, automated, remote, or manual control?
+CQ2.02u: Which remote control station or human operator controls a given ROV?
+CQ2.03u: Does a given UUV contain a robotic control system?
+CQ2.04u: Which operations are performed by a given AUV during an underwater deployment?
+CQ2.05u: Is a given underwater vehicle operation performed autonomously or through remote operation?
+CQ2.06u: Does a given vehicle perform an operation in the underwater, surface, aerial, land, or seafloor domain?
+CQ2.07u: Can a given underwater vehicle hosting a robotic control system be inferred to be a robot vehicle?
+
+3. Network Node & Role Module
+Platform, NetworkNode, NetworkRole, NetworkRoleAssignment, CommunicationNetwork, sosa:Observation
+
+General CQs
+CQ3.01g: Which logical network nodes are associated with a given physical platform?
+CQ3.02g: Which network role or roles does a given network node perform?
+CQ3.03g: Which role does a given network node perform in a specific communication network?
+CQ3.04g: Which network nodes communicate directly or logically with a given network node?
+CQ3.05g: From which nodes does a given network node receive or aggregate data, and to which nodes does it forward data?
+CQ3.06g: Which observations are transmitted, received, forwarded, or aggregated by a given network node?
+CQ3.07g: Which network node, network role, and communication network are associated with a given network role assignment?
+
+Use-case-specific CQs
+CQ3.01u: Which logical network node represents a given AUV, surface buoy, seabed node, or shore station in a communication network?
+CQ3.02u: Does a given node act as a sensor, actuator, source, sink, relay, repeater, router, gateway, coordinator, cluster head, or edge-processing node?
+CQ3.03u: Does a given AUV act as a sensor node in one underwater network and as a relay node in another network?
+CQ3.04u: Which underwater nodes communicate with a given gateway node?
+CQ3.05u: From which sensor nodes does a sink or coordinator node collect or aggregate data?
+CQ3.06u: Which SOSA observations originating from an underwater sensor node are forwarded by a relay node and received by a sink node?
+CQ3.07u: Which role assignment specifies the role performed by a given AUV node in a particular underwater communication network?
+
+4. Communication System & Interface Module
+Platform, NetworkNode, CommunicationSystem, CommunicationInterface, CommunicationTechnology, Receiver, Transmitter, Transceiver, Modem, UnderwaterCommunicationSystem, MultiTechnologyCommunicationSystem, HybridUnderwaterCommunicationSystem, ssn:System
+
+General CQs
+CQ4.01g: Which communication system or systems are hosted by a given platform?
+CQ4.02g: Which communication system is used by a given network node?
+CQ4.03g: Which communication interfaces are part of a given communication system?
+CQ4.04g: Which communication technologies are supported by a given communication interface?
+CQ4.05g: Can a given communication interface be classified as a receiver, transmitter, transceiver, or modem?
+CQ4.06g: Can a given communication system be inferred to be an underwater communication system based on its interfaces and supported technologies?
+CQ4.07g: Which subsystems are components of a given system?
+CQ4.08g: Is a given communication system classified as a multi-technology communication system?
+
+Use-case-specific CQs
+CQ4.01u: Which communication systems are installed on a given AUV or underwater station?
+CQ4.02u: Which communication system enables a given AUV network node to participate in an underwater communication network?
+CQ4.03u: Which underwater communication technologies are supported by the modem of a given UUV?
+CQ4.04u: Can a given underwater modem both transmit and receive information and therefore be classified as a transceiver?
+CQ4.05u: Can a communication system that is both a multi-technology communication system and an underwater communication system be inferred to be a hybrid underwater communication system?
+CQ4.06u: Which communication interfaces or other subsystems are components of a given underwater communication system?
+
+5. Communication Technology, Channel & Medium Module
+CommunicationTechnology, CommunicationChannel, CommunicationMedium, OperatingDomain, WiredCommunicationTechnology, WirelessCommunicationTechnology, UnderwaterCommunicationTechnology, HybridUnderwaterCommunicationTechnology
+
+General CQs
+CQ5.01g: Which communication channel type or types are used by a given communication technology?
+CQ5.02g: Which communication medium is used by a given communication channel?
+CQ5.03g: Which operating domain is supported by a given communication channel?
+CQ5.04g: Is a given communication technology wired or wireless?
+CQ5.05g: Which communication channels does a given wireless technology use?
+CQ5.06g: Can a communication technology be classified as an underwater communication technology based on the channel types it uses?
+CQ5.07g: Can an underwater communication technology using at least two communication channel types be inferred to be a hybrid underwater communication technology?
+
+Use-case-specific CQs
+CQ5.01u: Does a given underwater communication technology use an acoustic, optical, RF, magnetic-induction, copper-cable, or optical-fiber channel?
+CQ5.02u: Does a given underwater wireless communication channel propagate through freshwater, brackish water, saline water, or seawater?
+CQ5.03u: Does a given communication channel support communication in the underwater domain?
+CQ5.04u: Is the communication between two underwater nodes realized through a wired or wireless communication technology?
+CQ5.05u: Does a given underwater wireless link use acoustic, visible-light, infrared, radio-frequency, or magnetic-induction communication?
+CQ5.06u: Can a communication technology using an underwater optical communication channel be inferred to be an underwater wireless optical communication technology?
+CQ5.07u: Can an underwater communication technology using both acoustic and optical channel types be inferred to be a hybrid underwater communication technology?
+
+6. Communication Network & Ecosystem Module
+CommunicationNetwork, CommunicationLink, CommunicationEcosystem, NetworkNode, GatewayNode, CommunicationInterface, CommunicationTechnology, OperatingDomain, UnderwaterCommunicationNetwork, WirelessSensorNetwork, WiredSensorNetwork, InternetOfUnderwaterThings
+
+General CQs
+CQ6.01g: Which network nodes participate in a given communication network?
+CQ6.02g: Which communication links belong to a given communication network?
+CQ6.03g: Which communication technologies are used within a given communication network?
+CQ6.04g: In which operating domain or domains does a given communication network operate?
+CQ6.05g: What type or types of communication or sensor network can a given network be classified as?
+CQ6.06g: Which communication networks are part of a given communication ecosystem?
+CQ6.07g: Which communication networks are connected or interconnected by a given gateway node?
+CQ6.08g: Which communication technology is used by a given communication link?
+CQ6.09g: Which communication interfaces act as the transmitting and receiving interfaces of a given communication link?
+
+Use-case-specific CQs
+CQ6.01u: Which nodes participate in a given UWSN?
+CQ6.02u: Which communication links connect the nodes of a given underwater communication network, and which interfaces act as transmitters and receivers on those links?
+CQ6.03u: Does a given underwater sensor network use acoustic, optical, RF, magnetic-induction, copper-cable, or fiber-optic communication technology?
+CQ6.04u: Does a given communication network operate in the underwater domain and therefore can be infered as an underwater communication network?
+CQ6.05u: What specific type of underwater sensor network can a given network be inferred to be based on its operating domain, nodes, and communication technologies?
+CQ6.06u: Which underwater communication networks belong to a given Internet of Underwater Things ecosystem?
+CQ6.07u: Which underwater communication network is connected by a given gateway node to a surface or external communication network?
+CQ6.08u: Which communication technology is used by the link between a given underwater sensor node and gateway node?
+
+Limitations
+The ontology does not currently represent the geographical location of sensor nodes.
+The ontology does not currently represent the deployment depth of sensors or sensor nodes.
+The ontology does not currently capture temporal information about when an observation was generated, transmitted, received, or forwarded.
+The ontology does not currently model quantitative communication-link characteristics such as bandwidth, latency, or communication range.
+The ontology does not currently represent the current availability or reachability of communication routes between sensors and gateways.
+The ontology does not currently represent the operational status or failure state of communication links.
+The ontology does not currently support determining alternative communication paths or technologies in case of a link failure, for example when an acoustic link becomes unavailable.
+The ontology does not currently support geospatial queries for identifying nodes located within a specified geographical area.
+The ontology does not currently support determining which platforms are located in proximity to critical underwater infrastructure.
