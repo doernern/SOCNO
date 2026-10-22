@@ -977,11 +977,14 @@ schema:Vehicle rdf:type owl:Class .
 
 ###  https://www.w3id.org/SOCNO#InternetOfUnderwaterThings
 :InternetOfUnderwaterThings rdf:type owl:Class ;
-                            rdfs:subClassOf :CommunicationEcosystem ,
-                                            [ rdf:type owl:Restriction ;
-                                              owl:onProperty :hasNetwork ;
-                                              owl:someValuesFrom :UnderwaterCommunicationNetwork
-                                            ] ;
+                            owl:equivalentClass [ owl:intersectionOf ( :CommunicationEcosystem
+                                                                       [ rdf:type owl:Restriction ;
+                                                                         owl:onProperty :hasNetwork ;
+                                                                         owl:someValuesFrom :UnderwaterCommunicationNetwork
+                                                                       ]
+                                                                     ) ;
+                                                  rdf:type owl:Class
+                                                ] ;
                             rdfs:comment "A heterogeneous smart-ocean communication ecosystem that connects underwater things, sensing or actuation nodes, vehicles, and gateways through underwater communication technologies and external network infrastructure."@en ;
                             rdfs:label "Internet of Underwater Things"@en ;
                             skos:altLabel "IoUT"@en ,
@@ -2008,12 +2011,6 @@ schema:Vehicle rdf:type owl:Class .
                                                                                             ) ;
                                                                          rdf:type owl:Class
                                                                        ] ;
-                                                   rdfs:subClassOf :AcousticCommunicationTechnology ,
-                                                                   :UnderwaterWirelessCommunicationTechnology ,
-                                                                   [ rdf:type owl:Restriction ;
-                                                                     owl:onProperty :usesCommunicationChannelType ;
-                                                                     owl:someValuesFrom :UnderwaterAcousticCommunicationChannel
-                                                                   ] ;
                                                    rdfs:comment "A technology family that communicates wirelessly underwater using acoustic waves."@en ;
                                                    rdfs:label "Underwater wireless acoustic communication technology"@en ;
                                                    skos:altLabel "UWAC"@en ,
