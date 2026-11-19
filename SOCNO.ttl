@@ -86,6 +86,13 @@ xsd:date rdf:type rdfs:Datatype .
 #    Object Properties
 #################################################################
 
+###  https://www.w3id.org/SOCNO#affectedEntity
+:affectedEntity rdf:type owl:ObjectProperty ;
+                rdfs:domain :ImpactAssessment ;
+                rdfs:comment "An entity determined to be affected by an event or alert, including nodes, flows or platforms."@en ;
+                rdfs:label "affected entity"@en .
+
+
 ###  https://www.w3id.org/SOCNO#aggregatesDataFrom
 :aggregatesDataFrom rdf:type owl:ObjectProperty ;
                     rdfs:domain :NetworkNode ;
@@ -100,6 +107,29 @@ xsd:date rdf:type rdfs:Datatype .
                        rdfs:range sosa:Observation ;
                        rdfs:comment "Relates a network node to a SOSA observation that it aggregates."@en ;
                        rdfs:label "aggregates observation"@en .
+
+
+###  https://www.w3id.org/SOCNO#alertForEntity
+:alertForEntity rdf:type owl:ObjectProperty ;
+                rdfs:domain :DetectionAlert ;
+                rdfs:comment "The entity identified by the monitoring or detection alert."@en ;
+                rdfs:label "alert for entity"@en .
+
+
+###  https://www.w3id.org/SOCNO#assessmentSource
+:assessmentSource rdf:type owl:ObjectProperty ;
+                  rdfs:domain :ReachabilityAssessment ;
+                  rdfs:range :NetworkNode ;
+                  rdfs:comment "The source node from which reachability is assessed."@en ;
+                  rdfs:label "assessment source"@en .
+
+
+###  https://www.w3id.org/SOCNO#assessmentTarget
+:assessmentTarget rdf:type owl:ObjectProperty ;
+                  rdfs:domain :ReachabilityAssessment ;
+                  rdfs:range :NetworkNode ;
+                  rdfs:comment "The destination node whose reachability is assessed."@en ;
+                  rdfs:label "assessment target"@en .
 
 
 ###  https://www.w3id.org/SOCNO#assignedNode
@@ -117,6 +147,14 @@ xsd:date rdf:type rdfs:Datatype .
               rdfs:range :NetworkRole ;
               rdfs:comment "Identifies the logical network role in a network role assignment."@en ;
               rdfs:label "assigned role"@en .
+
+
+###  https://www.w3id.org/SOCNO#carriedByCableSegment
+:carriedByCableSegment rdf:type owl:ObjectProperty ;
+                       rdfs:domain :CommunicationLink ;
+                       rdfs:range :CableSegment ;
+                       rdfs:comment "Relates a logical communication link to the physical cable segment that carries it."@en ;
+                       rdfs:label "carried by cable segment"@en .
 
 
 ###  https://www.w3id.org/SOCNO#communicatesWith
@@ -150,6 +188,52 @@ xsd:date rdf:type rdfs:Datatype .
           rdfs:label "controls"@en .
 
 
+###  https://www.w3id.org/SOCNO#dependencyType
+:dependencyType rdf:type owl:ObjectProperty ;
+                rdfs:domain :NetworkDependency ;
+                rdfs:range :DependencyType ;
+                rdfs:comment "Classifies the reason for an explicit dependency."@en ;
+                rdfs:label "dependency type"@en .
+
+
+###  https://www.w3id.org/SOCNO#dependentEntity
+:dependentEntity rdf:type owl:ObjectProperty ;
+                 rdfs:domain :NetworkDependency ;
+                 rdfs:comment "The entity that has a dependency."@en ;
+                 rdfs:label "dependent entity"@en .
+
+
+###  https://www.w3id.org/SOCNO#eventTarget
+:eventTarget rdf:type owl:ObjectProperty ;
+             rdfs:domain :SimulatedEvent ;
+             rdfs:comment "The entity or asset targeted by the simulated event."@en ;
+             rdfs:label "event target"@en .
+
+
+###  https://www.w3id.org/SOCNO#eventType
+:eventType rdf:type owl:ObjectProperty ;
+           rdfs:domain :SimulatedEvent ;
+           rdfs:range :IncidentType ;
+           rdfs:comment "Classifies the event that the simulator injected."@en ;
+           rdfs:label "event type"@en .
+
+
+###  https://www.w3id.org/SOCNO#flowSourceNode
+:flowSourceNode rdf:type owl:ObjectProperty ;
+                rdfs:domain :DataFlow ;
+                rdfs:range :NetworkNode ;
+                rdfs:comment "The node that produces the data flow."@en ;
+                rdfs:label "flow source node"@en .
+
+
+###  https://www.w3id.org/SOCNO#flowTargetNode
+:flowTargetNode rdf:type owl:ObjectProperty ;
+                rdfs:domain :DataFlow ;
+                rdfs:range :NetworkNode ;
+                rdfs:comment "The intended destination node of the data flow."@en ;
+                rdfs:label "flow target node"@en .
+
+
 ###  https://www.w3id.org/SOCNO#forwardsDataTo
 :forwardsDataTo rdf:type owl:ObjectProperty ;
                 owl:inverseOf :receivesDataFrom ;
@@ -165,6 +249,23 @@ xsd:date rdf:type rdfs:Datatype .
                      rdfs:range sosa:Observation ;
                      rdfs:comment "Relates a network node to a SOSA observation that it forwards."@en ;
                      rdfs:label "forwards observation"@en .
+
+
+###  https://www.w3id.org/SOCNO#hasActiveRoute
+:hasActiveRoute rdf:type owl:ObjectProperty ;
+                rdfs:subPropertyOf :hasCandidateRoute ;
+                rdfs:domain :DataFlow ;
+                rdfs:range :CommunicationRoute ;
+                rdfs:comment "The route currently selected for a data flow; absent if no route is currently usable."@en ;
+                rdfs:label "has active route"@en .
+
+
+###  https://www.w3id.org/SOCNO#hasCandidateRoute
+:hasCandidateRoute rdf:type owl:ObjectProperty ;
+                   rdfs:domain :DataFlow ;
+                   rdfs:range :CommunicationRoute ;
+                   rdfs:comment "A possible end-to-end communication route for a data flow."@en ;
+                   rdfs:label "has candidate route"@en .
 
 
 ###  https://www.w3id.org/SOCNO#hasCommunicationInterface
@@ -208,7 +309,9 @@ xsd:date rdf:type rdfs:Datatype .
 :hasLink rdf:type owl:ObjectProperty ;
          owl:inverseOf :isLinkOfNetwork ;
          rdfs:domain :CommunicationNetwork ;
-         rdfs:range :CommunicationLink .
+         rdfs:range :CommunicationLink ;
+         rdfs:comment "Relates a communication network to one of its communication links."@en ;
+         rdfs:label "has link"@en .
 
 
 ###  https://www.w3id.org/SOCNO#hasMember
@@ -255,6 +358,29 @@ xsd:date rdf:type rdfs:Datatype .
          rdfs:label "has node"@en .
 
 
+###  https://www.w3id.org/SOCNO#hasOperationalState
+:hasOperationalState rdf:type owl:ObjectProperty ;
+                     rdfs:range :OperationalState ;
+                     rdfs:comment "Relates an asset or network element to its current intrinsic operational state."@en ;
+                     rdfs:label "has operational state"@en .
+
+
+###  https://www.w3id.org/SOCNO#hasPhysicalTermination
+:hasPhysicalTermination rdf:type owl:ObjectProperty ;
+                        rdfs:domain :CableSegment ;
+                        rdfs:range :PhysicalTermination ;
+                        rdfs:comment "Relates an individual cable segment to one of its physical terminations."@en ;
+                        rdfs:label "has physical termination"@en .
+
+
+###  https://www.w3id.org/SOCNO#hasReachabilityStatus
+:hasReachabilityStatus rdf:type owl:ObjectProperty ;
+                       rdfs:domain :ReachabilityAssessment ;
+                       rdfs:range :ReachabilityStatus ;
+                       rdfs:comment "The result of the source-to-target reachability assessment."@en ;
+                       rdfs:label "has reachability status"@en .
+
+
 ###  https://www.w3id.org/SOCNO#hasReceivingInterface
 :hasReceivingInterface rdf:type owl:ObjectProperty ;
                        rdfs:domain :CommunicationLink ;
@@ -269,6 +395,21 @@ xsd:date rdf:type rdfs:Datatype .
                    rdfs:range :NetworkRoleAssignment ;
                    rdfs:comment "Relates a network node to a contextual network role assignment."@en ;
                    rdfs:label "has role assignment"@en .
+
+
+###  https://www.w3id.org/SOCNO#hasRouteHop
+:hasRouteHop rdf:type owl:ObjectProperty ;
+             rdfs:domain :CommunicationRoute ;
+             rdfs:range :RouteHop ;
+             rdfs:comment "Relates a route to a link occurrence in that route."@en ;
+             rdfs:label "has route hop"@en .
+
+
+###  https://www.w3id.org/SOCNO#hasSecurityState
+:hasSecurityState rdf:type owl:ObjectProperty ;
+                  rdfs:range :SecurityState ;
+                  rdfs:comment "Relates an entity to its current security assessment, independently of its operational state."@en ;
+                  rdfs:label "has security state"@en .
 
 
 ###  https://www.w3id.org/SOCNO#hasSubSystem
@@ -286,6 +427,30 @@ xsd:date rdf:type rdfs:Datatype .
                           rdfs:range :CommunicationInterface ;
                           rdfs:comment "Relates a communication link to a communication interface acting as a transmitter for that link."@en ;
                           rdfs:label "has transmitting interface"@en .
+
+
+###  https://www.w3id.org/SOCNO#hopLink
+:hopLink rdf:type owl:ObjectProperty ;
+         rdfs:domain :RouteHop ;
+         rdfs:range :CommunicationLink ;
+         rdfs:comment "The communication link traversed by this route hop."@en ;
+         rdfs:label "hop link"@en .
+
+
+###  https://www.w3id.org/SOCNO#impactForAlert
+:impactForAlert rdf:type owl:ObjectProperty ;
+                rdfs:domain :ImpactAssessment ;
+                rdfs:range :DetectionAlert ;
+                rdfs:comment "An impact assessment calculated for a detection alert."@en ;
+                rdfs:label "impact for alert"@en .
+
+
+###  https://www.w3id.org/SOCNO#impactForEvent
+:impactForEvent rdf:type owl:ObjectProperty ;
+                rdfs:domain :ImpactAssessment ;
+                rdfs:range :SimulatedEvent ;
+                rdfs:comment "An impact assessment calculated for an injected event."@en ;
+                rdfs:label "impact for event"@en .
 
 
 ###  https://www.w3id.org/SOCNO#isCommunicationInterfaceOf
@@ -323,7 +488,9 @@ xsd:date rdf:type rdfs:Datatype .
 ###  https://www.w3id.org/SOCNO#isLinkOfNetwork
 :isLinkOfNetwork rdf:type owl:ObjectProperty ;
                  rdfs:domain :CommunicationLink ;
-                 rdfs:range :CommunicationNetwork .
+                 rdfs:range :CommunicationNetwork ;
+                 rdfs:comment "Relates a communication link to a communication network of which it is a part."@en ;
+                 rdfs:label "is link of network"@en .
 
 
 ###  https://www.w3id.org/SOCNO#isMemberOf
@@ -354,6 +521,22 @@ xsd:date rdf:type rdfs:Datatype .
                rdfs:domain ssn:System ;
                rdfs:range ssn:System ;
                rdfs:label "is subsystem of"@en .
+
+
+###  https://www.w3id.org/SOCNO#linkSourceNode
+:linkSourceNode rdf:type owl:ObjectProperty ;
+                rdfs:domain :CommunicationLink ;
+                rdfs:range :NetworkNode ;
+                rdfs:comment "Materialized source node of a directed link; must agree with its transmitting interface."@en ;
+                rdfs:label "link source node"@en .
+
+
+###  https://www.w3id.org/SOCNO#linkTargetNode
+:linkTargetNode rdf:type owl:ObjectProperty ;
+                rdfs:domain :CommunicationLink ;
+                rdfs:range :NetworkNode ;
+                rdfs:comment "Materialized destination node of a directed link; must agree with its receiving interface."@en ;
+                rdfs:label "link target node"@en .
 
 
 ###  https://www.w3id.org/SOCNO#operatesInDomain
@@ -402,12 +585,43 @@ xsd:date rdf:type rdfs:Datatype .
                      rdfs:label "receives observation"@en .
 
 
+###  https://www.w3id.org/SOCNO#requiredEntity
+:requiredEntity rdf:type owl:ObjectProperty ;
+                rdfs:domain :NetworkDependency ;
+                rdfs:comment "The entity or asset on which another entity depends."@en ;
+                rdfs:label "required entity"@en .
+
+
 ###  https://www.w3id.org/SOCNO#roleInNetwork
 :roleInNetwork rdf:type owl:ObjectProperty ;
                rdfs:domain :NetworkRoleAssignment ;
                rdfs:range :CommunicationNetwork ;
                rdfs:comment "Identifies the communication network that provides the context for a network role assignment."@en ;
                rdfs:label "role in network"@en .
+
+
+###  https://www.w3id.org/SOCNO#runHasInjectedEvent
+:runHasInjectedEvent rdf:type owl:ObjectProperty ;
+                     rdfs:domain :SimulationRun ;
+                     rdfs:range :SimulatedEvent ;
+                     rdfs:comment "Associates a simulation run with its deliberately injected event."@en ;
+                     rdfs:label "run has injected event"@en .
+
+
+###  https://www.w3id.org/SOCNO#simulatedResultState
+:simulatedResultState rdf:type owl:ObjectProperty ;
+                      rdfs:domain :SimulatedEvent ;
+                      rdfs:range :OperationalState ;
+                      rdfs:comment "The intrinsic operational state injected as a result of this event, when applicable."@en ;
+                      rdfs:label "simulated result state"@en .
+
+
+###  https://www.w3id.org/SOCNO#simulatedSecurityState
+:simulatedSecurityState rdf:type owl:ObjectProperty ;
+                        rdfs:domain :SimulatedEvent ;
+                        rdfs:range :SecurityState ;
+                        rdfs:comment "The security state injected as a result of this event, when applicable."@en ;
+                        rdfs:label "simulated security state"@en .
 
 
 ###  https://www.w3id.org/SOCNO#supportsCommunicationDomain
@@ -436,7 +650,16 @@ xsd:date rdf:type rdfs:Datatype .
 :supportsOperatingDomain rdf:type owl:ObjectProperty ;
                          rdfs:domain :Platform ;
                          rdfs:range :OperatingDomain ;
+                         rdfs:comment "Relates a platform to an operating domain in which it is designed or capable of operating."@en ;
                          rdfs:label "supports operating domain"@en .
+
+
+###  https://www.w3id.org/SOCNO#terminationAtInterface
+:terminationAtInterface rdf:type owl:ObjectProperty ;
+                        rdfs:domain :PhysicalTermination ;
+                        rdfs:range :CommunicationInterface ;
+                        rdfs:comment "Links a cable termination to the communication interface at that endpoint."@en ;
+                        rdfs:label "termination at interface"@en .
 
 
 ###  https://www.w3id.org/SOCNO#transmitsObservation
@@ -495,6 +718,66 @@ xsd:date rdf:type rdfs:Datatype .
                                               ) ;
                        rdfs:comment "Relates a communication network to a communication technology used by at least one of its communication links."@en ;
                        rdfs:label "uses network technology"@en .
+
+
+#################################################################
+#    Data properties
+#################################################################
+
+###  https://www.w3id.org/SOCNO#alertRaisedAt
+:alertRaisedAt rdf:type owl:DatatypeProperty ;
+               rdfs:domain :DetectionAlert ;
+               rdfs:range xsd:dateTime ;
+               rdfs:comment "Timestamp at which monitoring or detection raised this alert."@en ;
+               rdfs:label "alert raised at"@en .
+
+
+###  https://www.w3id.org/SOCNO#assessedAt
+:assessedAt rdf:type owl:DatatypeProperty ;
+            rdfs:domain :ReachabilityAssessment ;
+            rdfs:range xsd:dateTime ;
+            rdfs:comment "Timestamp at which the reachability result was calculated."@en ;
+            rdfs:label "assessed at"@en .
+
+
+###  https://www.w3id.org/SOCNO#eventAt
+:eventAt rdf:type owl:DatatypeProperty ;
+         rdfs:domain :SimulatedEvent ;
+         rdfs:range xsd:dateTime ;
+         rdfs:comment "Timestamp at which the simulated event occurred."@en ;
+         rdfs:label "event at"@en .
+
+
+###  https://www.w3id.org/SOCNO#hopIndex
+:hopIndex rdf:type owl:DatatypeProperty ;
+          rdfs:domain :RouteHop ;
+          rdfs:range xsd:positiveInteger ;
+          rdfs:comment "One-based position of this route hop within its route; uniqueness is checked by the application."@en ;
+          rdfs:label "hop index"@en .
+
+
+###  https://www.w3id.org/SOCNO#impactAssessedAt
+:impactAssessedAt rdf:type owl:DatatypeProperty ;
+                  rdfs:domain :ImpactAssessment ;
+                  rdfs:range xsd:dateTime ;
+                  rdfs:comment "Timestamp of the impact calculation."@en ;
+                  rdfs:label "impact assessed at"@en .
+
+
+###  https://www.w3id.org/SOCNO#isMandatory
+:isMandatory rdf:type owl:DatatypeProperty ;
+             rdfs:domain :NetworkDependency ;
+             rdfs:range xsd:boolean ;
+             rdfs:comment "Whether the listed dependency is strictly required; routing alternatives must still be analyzed separately."@en ;
+             rdfs:label "is mandatory"@en .
+
+
+###  https://www.w3id.org/SOCNO#routePriority
+:routePriority rdf:type owl:DatatypeProperty ;
+               rdfs:domain :CommunicationRoute ;
+               rdfs:range xsd:positiveInteger ;
+               rdfs:comment "Route preference: 1 is preferred, higher values are fallback choices, provided they are usable."@en ;
+               rdfs:label "route priority"@en .
 
 
 #################################################################
@@ -656,7 +939,15 @@ schema:Vehicle rdf:type owl:Class .
 ###  https://www.w3id.org/SOCNO#CableMedium
 :CableMedium rdf:type owl:Class ;
              rdfs:subClassOf :CommunicationMedium ;
+             rdfs:comment "A type of physical transmission medium used for cable-based communication. Individual installed cable segments are represented by CableSegment."@en ;
              rdfs:label "Cable communication medium"@en .
+
+
+###  https://www.w3id.org/SOCNO#CableSegment
+:CableSegment rdf:type owl:Class ;
+              rdfs:subClassOf :PhysicalAsset ;
+              rdfs:comment "An individual installed cable segment, distinct from CableMedium, which describes a type of transmission medium."@en ;
+              rdfs:label "Cable segment"@en .
 
 
 ###  https://www.w3id.org/SOCNO#ClusterHeadNode
@@ -724,6 +1015,13 @@ schema:Vehicle rdf:type owl:Class .
                                       ] ;
                       rdfs:comment "A communication entity composed of at least two logical network nodes."@en ;
                       rdfs:label "Communication network"@en .
+
+
+###  https://www.w3id.org/SOCNO#CommunicationRoute
+:CommunicationRoute rdf:type owl:Class ;
+                    rdfs:subClassOf :CommunicationEntity ;
+                    rdfs:comment "An ordered candidate path of communication links for a data flow."@en ;
+                    rdfs:label "Communication route"@en .
 
 
 ###  https://www.w3id.org/SOCNO#CommunicationSystem
@@ -811,6 +1109,25 @@ schema:Vehicle rdf:type owl:Class .
 :CopperConductorMedium rdf:type owl:Class ;
                        rdfs:subClassOf :CableMedium ;
                        rdfs:label "Copper conductor communication medium"@en .
+
+
+###  https://www.w3id.org/SOCNO#DataFlow
+:DataFlow rdf:type owl:Class ;
+          rdfs:subClassOf :CommunicationEntity ;
+          rdfs:comment "A logical end-to-end data flow with a source and a destination."@en ;
+          rdfs:label "Data flow"@en .
+
+
+###  https://www.w3id.org/SOCNO#DependencyType
+:DependencyType rdf:type owl:Class ;
+                rdfs:comment "The category of a modeled dependency."@en ;
+                rdfs:label "Dependency type"@en .
+
+
+###  https://www.w3id.org/SOCNO#DetectionAlert
+:DetectionAlert rdf:type owl:Class ;
+                rdfs:comment "An alert produced by monitoring or detection logic, independently of injected scenario ground truth."@en ;
+                rdfs:label "Detection alert"@en .
 
 
 ###  https://www.w3id.org/SOCNO#EdgeProcessingNode
@@ -954,6 +1271,18 @@ schema:Vehicle rdf:type owl:Class .
                rdfs:label "Hybrid vehicle"@en .
 
 
+###  https://www.w3id.org/SOCNO#ImpactAssessment
+:ImpactAssessment rdf:type owl:Class ;
+                  rdfs:comment "A calculated set of entities affected by an event or alert."@en ;
+                  rdfs:label "Impact assessment"@en .
+
+
+###  https://www.w3id.org/SOCNO#IncidentType
+:IncidentType rdf:type owl:Class ;
+              rdfs:comment "The type of a simulated disturbance, fault, attack or unusual event."@en ;
+              rdfs:label "Incident type"@en .
+
+
 ###  https://www.w3id.org/SOCNO#InfraredCommunicationChannel
 :InfraredCommunicationChannel rdf:type owl:Class ;
                               rdfs:subClassOf :OpticalCommunicationChannel ;
@@ -1069,6 +1398,12 @@ schema:Vehicle rdf:type owl:Class .
                                     rdfs:label "Multi-technology communication system"@en .
 
 
+###  https://www.w3id.org/SOCNO#NetworkDependency
+:NetworkDependency rdf:type owl:Class ;
+                   rdfs:comment "An explicit dependency of one entity on another, such as power, control or physical attachment."@en ;
+                   rdfs:label "Network dependency"@en .
+
+
 ###  https://www.w3id.org/SOCNO#NetworkEnabledPlatform
 :NetworkEnabledPlatform rdf:type owl:Class ;
                         owl:equivalentClass [ owl:intersectionOf ( :Platform
@@ -1126,6 +1461,12 @@ schema:Vehicle rdf:type owl:Class .
                  rdfs:label "Operating domain"@en .
 
 
+###  https://www.w3id.org/SOCNO#OperationalState
+:OperationalState rdf:type owl:Class ;
+                  rdfs:comment "The intrinsic condition of an asset; not its reachability through a network."@en ;
+                  rdfs:label "Operational state"@en .
+
+
 ###  https://www.w3id.org/SOCNO#OpticalCommunicationChannel
 :OpticalCommunicationChannel rdf:type owl:Class ;
                              rdfs:subClassOf :WirelessCommunicationChannel ;
@@ -1163,6 +1504,20 @@ schema:Vehicle rdf:type owl:Class .
                                                             ] ;
                                         rdfs:label "Optical wireless communication technology"@en ;
                                         skos:altLabel "OWC"@en .
+
+
+###  https://www.w3id.org/SOCNO#PhysicalAsset
+:PhysicalAsset rdf:type owl:Class ;
+               rdfs:subClassOf :CommunicationEntity ;
+               rdfs:comment "An individual physical infrastructure asset that can be affected by a failure or incident."@en ;
+               rdfs:label "Physical asset"@en .
+
+
+###  https://www.w3id.org/SOCNO#PhysicalTermination
+:PhysicalTermination rdf:type owl:Class ;
+                     rdfs:subClassOf :PhysicalAsset ;
+                     rdfs:comment "An individual physical endpoint or termination of a cable segment."@en ;
+                     rdfs:label "Physical termination"@en .
 
 
 ###  https://www.w3id.org/SOCNO#Platform
@@ -1224,6 +1579,18 @@ schema:Vehicle rdf:type owl:Class .
                                                            ] ;
                                        rdfs:label "Radio-frequency communication technology"@en ;
                                        skos:altLabel "RF communication"@en .
+
+
+###  https://www.w3id.org/SOCNO#ReachabilityAssessment
+:ReachabilityAssessment rdf:type owl:Class ;
+                        rdfs:comment "A time-stamped assessment of directed network reachability from one node to another."@en ;
+                        rdfs:label "Reachability assessment"@en .
+
+
+###  https://www.w3id.org/SOCNO#ReachabilityStatus
+:ReachabilityStatus rdf:type owl:Class ;
+                    rdfs:comment "A result category for a directed reachability assessment."@en ;
+                    rdfs:label "Reachability status"@en .
 
 
 ###  https://www.w3id.org/SOCNO#Receiver
@@ -1298,6 +1665,12 @@ schema:Vehicle rdf:type owl:Class .
                       rdfs:label "Robotic control system"@en .
 
 
+###  https://www.w3id.org/SOCNO#RouteHop
+:RouteHop rdf:type owl:Class ;
+          rdfs:comment "A link occurrence at a defined position in a communication route."@en ;
+          rdfs:label "Route hop"@en .
+
+
 ###  https://www.w3id.org/SOCNO#RouterNode
 :RouterNode rdf:type owl:Class ;
             owl:equivalentClass [ owl:intersectionOf ( :NetworkNode
@@ -1346,6 +1719,12 @@ schema:Vehicle rdf:type owl:Class .
                 rdfs:label "Seawater communication medium"@en .
 
 
+###  https://www.w3id.org/SOCNO#SecurityState
+:SecurityState rdf:type owl:Class ;
+               rdfs:comment "The current assessment of whether an entity is compromised."@en ;
+               rdfs:label "Security state"@en .
+
+
 ###  https://www.w3id.org/SOCNO#SensorNode
 :SensorNode rdf:type owl:Class ;
             owl:equivalentClass [ owl:intersectionOf ( :NetworkNode
@@ -1364,6 +1743,18 @@ schema:Vehicle rdf:type owl:Class .
 :ShoreStation rdf:type owl:Class ;
               rdfs:subClassOf :LandBasedStation ;
               rdfs:label "Shore station"@en .
+
+
+###  https://www.w3id.org/SOCNO#SimulatedEvent
+:SimulatedEvent rdf:type owl:Class ;
+                rdfs:comment "A deliberately injected simulated event, representing scenario ground truth."@en ;
+                rdfs:label "Simulated event"@en .
+
+
+###  https://www.w3id.org/SOCNO#SimulationRun
+:SimulationRun rdf:type owl:Class ;
+               rdfs:comment "One execution of a simulation scenario with one or more injected events."@en ;
+               rdfs:label "Simulation run"@en .
 
 
 ###  https://www.w3id.org/SOCNO#SinkNode
@@ -2281,11 +2672,32 @@ schema:Vehicle rdf:type owl:Class .
                        rdfs:label "Autonomous control mode"@en .
 
 
+###  https://www.w3id.org/SOCNO#CableCut
+:CableCut rdf:type owl:NamedIndividual ,
+                   :IncidentType ;
+          rdfs:comment "A physical separation or break in an installed cable segment."@en ;
+          rdfs:label "Cable cut"@en .
+
+
 ###  https://www.w3id.org/SOCNO#ClusterHeadRole
 :ClusterHeadRole rdf:type owl:NamedIndividual ,
                           :NetworkRole ;
                  rdfs:label "Cluster head network role"@en ;
                  skos:altLabel "Cluster head"@en .
+
+
+###  https://www.w3id.org/SOCNO#ConfirmedCompromise
+:ConfirmedCompromise rdf:type owl:NamedIndividual ,
+                              :SecurityState ;
+                     rdfs:comment "A compromise has been confirmed."@en ;
+                     rdfs:label "Confirmed compromise"@en .
+
+
+###  https://www.w3id.org/SOCNO#ControlDependency
+:ControlDependency rdf:type owl:NamedIndividual ,
+                            :DependencyType ;
+                   rdfs:comment "A dependency on an entity for control functions."@en ;
+                   rdfs:label "Control dependency"@en .
 
 
 ###  https://www.w3id.org/SOCNO#CoordinatorRole
@@ -2295,11 +2707,32 @@ schema:Vehicle rdf:type owl:Class .
                  skos:altLabel "Coordinator"@en .
 
 
+###  https://www.w3id.org/SOCNO#DataTransport
+:DataTransport rdf:type owl:NamedIndividual ,
+                        :DependencyType ;
+               rdfs:comment "An explicit transport dependency, which may have alternative routes."@en ;
+               rdfs:label "Data transport dependency"@en .
+
+
+###  https://www.w3id.org/SOCNO#Degraded
+:Degraded rdf:type owl:NamedIndividual ,
+                   :OperationalState ;
+          rdfs:comment "The asset remains operational but has a known impairment."@en ;
+          rdfs:label "Degraded"@en .
+
+
 ###  https://www.w3id.org/SOCNO#EdgeProcessingRole
 :EdgeProcessingRole rdf:type owl:NamedIndividual ,
                              :NetworkRole ;
                     rdfs:label "Edge processing network role"@en ;
                     skos:altLabel "Edge processor"@en .
+
+
+###  https://www.w3id.org/SOCNO#Failed
+:Failed rdf:type owl:NamedIndividual ,
+                 :OperationalState ;
+        rdfs:comment "The asset is not performing its intended function."@en ;
+        rdfs:label "Failed"@en .
 
 
 ###  https://www.w3id.org/SOCNO#GatewayRole
@@ -2309,16 +2742,79 @@ schema:Vehicle rdf:type owl:Class .
              skos:altLabel "Gateway"@en .
 
 
+###  https://www.w3id.org/SOCNO#Intrusion
+:Intrusion rdf:type owl:NamedIndividual ,
+                    :IncidentType ;
+           rdfs:comment "An unauthorized intrusion or compromise attempt."@en ;
+           rdfs:label "Intrusion"@en .
+
+
 ###  https://www.w3id.org/SOCNO#LandDomain
 :LandDomain rdf:type owl:NamedIndividual ,
                      :OperatingDomain ;
             rdfs:label "Land operating domain"@en .
 
 
+###  https://www.w3id.org/SOCNO#LinkDisruption
+:LinkDisruption rdf:type owl:NamedIndividual ,
+                         :IncidentType ;
+                rdfs:comment "A loss of communication on a logical link."@en ;
+                rdfs:label "Link disruption"@en .
+
+
 ###  https://www.w3id.org/SOCNO#ManualControlMode
 :ManualControlMode rdf:type owl:NamedIndividual ,
                             :ControlMode ;
                    rdfs:label "Manual control mode"@en .
+
+
+###  https://www.w3id.org/SOCNO#NoCompromiseKnown
+:NoCompromiseKnown rdf:type owl:NamedIndividual ,
+                            :SecurityState ;
+                   rdfs:comment "No compromise is currently known; this does not prove that the entity is secure."@en ;
+                   rdfs:label "No compromise known"@en .
+
+
+###  https://www.w3id.org/SOCNO#NodeFailure
+:NodeFailure rdf:type owl:NamedIndividual ,
+                      :IncidentType ;
+             rdfs:comment "A failure of a network node."@en ;
+             rdfs:label "Node failure"@en .
+
+
+###  https://www.w3id.org/SOCNO#Operational
+:Operational rdf:type owl:NamedIndividual ,
+                      :OperationalState ;
+             rdfs:comment "The asset is operating as intended."@en ;
+             rdfs:label "Operational"@en .
+
+
+###  https://www.w3id.org/SOCNO#PhysicalAttachment
+:PhysicalAttachment rdf:type owl:NamedIndividual ,
+                             :DependencyType ;
+                    rdfs:comment "A dependency based on physical attachment or hosting."@en ;
+                    rdfs:label "Physical attachment"@en .
+
+
+###  https://www.w3id.org/SOCNO#PhysicalDamage
+:PhysicalDamage rdf:type owl:NamedIndividual ,
+                         :IncidentType ;
+                rdfs:comment "Physical damage to an infrastructure component."@en ;
+                rdfs:label "Physical damage"@en .
+
+
+###  https://www.w3id.org/SOCNO#PowerSupply
+:PowerSupply rdf:type owl:NamedIndividual ,
+                      :DependencyType ;
+             rdfs:comment "A dependency on an entity for electrical power."@en ;
+             rdfs:label "Power supply"@en .
+
+
+###  https://www.w3id.org/SOCNO#Reachable
+:Reachable rdf:type owl:NamedIndividual ,
+                    :ReachabilityStatus ;
+           rdfs:comment "The target node is reachable from the stated source node."@en ;
+           rdfs:label "Reachable"@en .
 
 
 ###  https://www.w3id.org/SOCNO#RelayRole
@@ -2381,10 +2877,52 @@ schema:Vehicle rdf:type owl:Class .
                rdfs:label "Water-surface operating domain"@en .
 
 
+###  https://www.w3id.org/SOCNO#SuspectedCompromise
+:SuspectedCompromise rdf:type owl:NamedIndividual ,
+                              :SecurityState ;
+                     rdfs:comment "A compromise is suspected but not confirmed."@en ;
+                     rdfs:label "Suspected compromise"@en .
+
+
 ###  https://www.w3id.org/SOCNO#UnderwaterDomain
 :UnderwaterDomain rdf:type owl:NamedIndividual ,
                            :OperatingDomain ;
                   rdfs:label "Underwater operating domain"@en .
+
+
+###  https://www.w3id.org/SOCNO#UnknownCondition
+:UnknownCondition rdf:type owl:NamedIndividual ,
+                           :OperationalState ;
+                  rdfs:comment "The intrinsic operational condition cannot currently be determined."@en ;
+                  rdfs:label "Unknown condition"@en .
+
+
+###  https://www.w3id.org/SOCNO#UnknownReachability
+:UnknownReachability rdf:type owl:NamedIndividual ,
+                              :ReachabilityStatus ;
+                     rdfs:comment "The available topology information is insufficient for a reachability decision."@en ;
+                     rdfs:label "Unknown reachability"@en .
+
+
+###  https://www.w3id.org/SOCNO#UnknownSecurityState
+:UnknownSecurityState rdf:type owl:NamedIndividual ,
+                               :SecurityState ;
+                      rdfs:comment "No sufficient information is available to assess compromise."@en ;
+                      rdfs:label "Unknown security state"@en .
+
+
+###  https://www.w3id.org/SOCNO#Unreachable
+:Unreachable rdf:type owl:NamedIndividual ,
+                      :ReachabilityStatus ;
+             rdfs:comment "No usable path to the target exists in the assessed network topology."@en ;
+             rdfs:label "Unreachable"@en .
+
+
+###  https://www.w3id.org/SOCNO#UnusualBehavior
+:UnusualBehavior rdf:type owl:NamedIndividual ,
+                          :IncidentType ;
+                 rdfs:comment "Observed unusual behavior; by itself it is not evidence of an attack."@en ;
+                 rdfs:label "Unusual behavior"@en .
 
 
 #################################################################
@@ -2430,6 +2968,32 @@ schema:Vehicle rdf:type owl:Class .
                         :AutonomousControlMode
                         :ManualControlMode
                         :RemoteOperationMode
+                      )
+] .
+
+
+[ rdf:type owl:AllDifferent ;
+  owl:distinctMembers ( :ConfirmedCompromise
+                        :NoCompromiseKnown
+                        :SuspectedCompromise
+                        :UnknownSecurityState
+                      )
+] .
+
+
+[ rdf:type owl:AllDifferent ;
+  owl:distinctMembers ( :Degraded
+                        :Failed
+                        :Operational
+                        :UnknownCondition
+                      )
+] .
+
+
+[ rdf:type owl:AllDifferent ;
+  owl:distinctMembers ( :Reachable
+                        :UnknownReachability
+                        :Unreachable
                       )
 ] .
 

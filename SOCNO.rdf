@@ -133,6 +133,16 @@
     
 
 
+    <!-- https://www.w3id.org/SOCNO#affectedEntity -->
+
+    <owl:ObjectProperty rdf:about="https://www.w3id.org/SOCNO#affectedEntity">
+        <rdfs:domain rdf:resource="https://www.w3id.org/SOCNO#ImpactAssessment"/>
+        <rdfs:comment xml:lang="en">An entity determined to be affected by an event or alert, including nodes, flows or platforms.</rdfs:comment>
+        <rdfs:label xml:lang="en">affected entity</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
     <!-- https://www.w3id.org/SOCNO#aggregatesDataFrom -->
 
     <owl:ObjectProperty rdf:about="https://www.w3id.org/SOCNO#aggregatesDataFrom">
@@ -151,6 +161,38 @@
         <rdfs:range rdf:resource="http://www.w3.org/ns/sosa/Observation"/>
         <rdfs:comment xml:lang="en">Relates a network node to a SOSA observation that it aggregates.</rdfs:comment>
         <rdfs:label xml:lang="en">aggregates observation</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://www.w3id.org/SOCNO#alertForEntity -->
+
+    <owl:ObjectProperty rdf:about="https://www.w3id.org/SOCNO#alertForEntity">
+        <rdfs:domain rdf:resource="https://www.w3id.org/SOCNO#DetectionAlert"/>
+        <rdfs:comment xml:lang="en">The entity identified by the monitoring or detection alert.</rdfs:comment>
+        <rdfs:label xml:lang="en">alert for entity</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://www.w3id.org/SOCNO#assessmentSource -->
+
+    <owl:ObjectProperty rdf:about="https://www.w3id.org/SOCNO#assessmentSource">
+        <rdfs:domain rdf:resource="https://www.w3id.org/SOCNO#ReachabilityAssessment"/>
+        <rdfs:range rdf:resource="https://www.w3id.org/SOCNO#NetworkNode"/>
+        <rdfs:comment xml:lang="en">The source node from which reachability is assessed.</rdfs:comment>
+        <rdfs:label xml:lang="en">assessment source</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://www.w3id.org/SOCNO#assessmentTarget -->
+
+    <owl:ObjectProperty rdf:about="https://www.w3id.org/SOCNO#assessmentTarget">
+        <rdfs:domain rdf:resource="https://www.w3id.org/SOCNO#ReachabilityAssessment"/>
+        <rdfs:range rdf:resource="https://www.w3id.org/SOCNO#NetworkNode"/>
+        <rdfs:comment xml:lang="en">The destination node whose reachability is assessed.</rdfs:comment>
+        <rdfs:label xml:lang="en">assessment target</rdfs:label>
     </owl:ObjectProperty>
     
 
@@ -174,6 +216,17 @@
         <rdfs:range rdf:resource="https://www.w3id.org/SOCNO#NetworkRole"/>
         <rdfs:comment xml:lang="en">Identifies the logical network role in a network role assignment.</rdfs:comment>
         <rdfs:label xml:lang="en">assigned role</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://www.w3id.org/SOCNO#carriedByCableSegment -->
+
+    <owl:ObjectProperty rdf:about="https://www.w3id.org/SOCNO#carriedByCableSegment">
+        <rdfs:domain rdf:resource="https://www.w3id.org/SOCNO#CommunicationLink"/>
+        <rdfs:range rdf:resource="https://www.w3id.org/SOCNO#CableSegment"/>
+        <rdfs:comment xml:lang="en">Relates a logical communication link to the physical cable segment that carries it.</rdfs:comment>
+        <rdfs:label xml:lang="en">carried by cable segment</rdfs:label>
     </owl:ObjectProperty>
     
 
@@ -221,6 +274,70 @@
     
 
 
+    <!-- https://www.w3id.org/SOCNO#dependencyType -->
+
+    <owl:ObjectProperty rdf:about="https://www.w3id.org/SOCNO#dependencyType">
+        <rdfs:domain rdf:resource="https://www.w3id.org/SOCNO#NetworkDependency"/>
+        <rdfs:range rdf:resource="https://www.w3id.org/SOCNO#DependencyType"/>
+        <rdfs:comment xml:lang="en">Classifies the reason for an explicit dependency.</rdfs:comment>
+        <rdfs:label xml:lang="en">dependency type</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://www.w3id.org/SOCNO#dependentEntity -->
+
+    <owl:ObjectProperty rdf:about="https://www.w3id.org/SOCNO#dependentEntity">
+        <rdfs:domain rdf:resource="https://www.w3id.org/SOCNO#NetworkDependency"/>
+        <rdfs:comment xml:lang="en">The entity that has a dependency.</rdfs:comment>
+        <rdfs:label xml:lang="en">dependent entity</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://www.w3id.org/SOCNO#eventTarget -->
+
+    <owl:ObjectProperty rdf:about="https://www.w3id.org/SOCNO#eventTarget">
+        <rdfs:domain rdf:resource="https://www.w3id.org/SOCNO#SimulatedEvent"/>
+        <rdfs:comment xml:lang="en">The entity or asset targeted by the simulated event.</rdfs:comment>
+        <rdfs:label xml:lang="en">event target</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://www.w3id.org/SOCNO#eventType -->
+
+    <owl:ObjectProperty rdf:about="https://www.w3id.org/SOCNO#eventType">
+        <rdfs:domain rdf:resource="https://www.w3id.org/SOCNO#SimulatedEvent"/>
+        <rdfs:range rdf:resource="https://www.w3id.org/SOCNO#IncidentType"/>
+        <rdfs:comment xml:lang="en">Classifies the event that the simulator injected.</rdfs:comment>
+        <rdfs:label xml:lang="en">event type</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://www.w3id.org/SOCNO#flowSourceNode -->
+
+    <owl:ObjectProperty rdf:about="https://www.w3id.org/SOCNO#flowSourceNode">
+        <rdfs:domain rdf:resource="https://www.w3id.org/SOCNO#DataFlow"/>
+        <rdfs:range rdf:resource="https://www.w3id.org/SOCNO#NetworkNode"/>
+        <rdfs:comment xml:lang="en">The node that produces the data flow.</rdfs:comment>
+        <rdfs:label xml:lang="en">flow source node</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://www.w3id.org/SOCNO#flowTargetNode -->
+
+    <owl:ObjectProperty rdf:about="https://www.w3id.org/SOCNO#flowTargetNode">
+        <rdfs:domain rdf:resource="https://www.w3id.org/SOCNO#DataFlow"/>
+        <rdfs:range rdf:resource="https://www.w3id.org/SOCNO#NetworkNode"/>
+        <rdfs:comment xml:lang="en">The intended destination node of the data flow.</rdfs:comment>
+        <rdfs:label xml:lang="en">flow target node</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
     <!-- https://www.w3id.org/SOCNO#forwardsDataTo -->
 
     <owl:ObjectProperty rdf:about="https://www.w3id.org/SOCNO#forwardsDataTo">
@@ -240,6 +357,29 @@
         <rdfs:range rdf:resource="http://www.w3.org/ns/sosa/Observation"/>
         <rdfs:comment xml:lang="en">Relates a network node to a SOSA observation that it forwards.</rdfs:comment>
         <rdfs:label xml:lang="en">forwards observation</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://www.w3id.org/SOCNO#hasActiveRoute -->
+
+    <owl:ObjectProperty rdf:about="https://www.w3id.org/SOCNO#hasActiveRoute">
+        <rdfs:subPropertyOf rdf:resource="https://www.w3id.org/SOCNO#hasCandidateRoute"/>
+        <rdfs:domain rdf:resource="https://www.w3id.org/SOCNO#DataFlow"/>
+        <rdfs:range rdf:resource="https://www.w3id.org/SOCNO#CommunicationRoute"/>
+        <rdfs:comment xml:lang="en">The route currently selected for a data flow; absent if no route is currently usable.</rdfs:comment>
+        <rdfs:label xml:lang="en">has active route</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://www.w3id.org/SOCNO#hasCandidateRoute -->
+
+    <owl:ObjectProperty rdf:about="https://www.w3id.org/SOCNO#hasCandidateRoute">
+        <rdfs:domain rdf:resource="https://www.w3id.org/SOCNO#DataFlow"/>
+        <rdfs:range rdf:resource="https://www.w3id.org/SOCNO#CommunicationRoute"/>
+        <rdfs:comment xml:lang="en">A possible end-to-end communication route for a data flow.</rdfs:comment>
+        <rdfs:label xml:lang="en">has candidate route</rdfs:label>
     </owl:ObjectProperty>
     
 
@@ -299,6 +439,8 @@
         <owl:inverseOf rdf:resource="https://www.w3id.org/SOCNO#isLinkOfNetwork"/>
         <rdfs:domain rdf:resource="https://www.w3id.org/SOCNO#CommunicationNetwork"/>
         <rdfs:range rdf:resource="https://www.w3id.org/SOCNO#CommunicationLink"/>
+        <rdfs:comment xml:lang="en">Relates a communication network to one of its communication links.</rdfs:comment>
+        <rdfs:label xml:lang="en">has link</rdfs:label>
     </owl:ObjectProperty>
     
 
@@ -363,6 +505,38 @@
     
 
 
+    <!-- https://www.w3id.org/SOCNO#hasOperationalState -->
+
+    <owl:ObjectProperty rdf:about="https://www.w3id.org/SOCNO#hasOperationalState">
+        <rdfs:range rdf:resource="https://www.w3id.org/SOCNO#OperationalState"/>
+        <rdfs:comment xml:lang="en">Relates an asset or network element to its current intrinsic operational state.</rdfs:comment>
+        <rdfs:label xml:lang="en">has operational state</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://www.w3id.org/SOCNO#hasPhysicalTermination -->
+
+    <owl:ObjectProperty rdf:about="https://www.w3id.org/SOCNO#hasPhysicalTermination">
+        <rdfs:domain rdf:resource="https://www.w3id.org/SOCNO#CableSegment"/>
+        <rdfs:range rdf:resource="https://www.w3id.org/SOCNO#PhysicalTermination"/>
+        <rdfs:comment xml:lang="en">Relates an individual cable segment to one of its physical terminations.</rdfs:comment>
+        <rdfs:label xml:lang="en">has physical termination</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://www.w3id.org/SOCNO#hasReachabilityStatus -->
+
+    <owl:ObjectProperty rdf:about="https://www.w3id.org/SOCNO#hasReachabilityStatus">
+        <rdfs:domain rdf:resource="https://www.w3id.org/SOCNO#ReachabilityAssessment"/>
+        <rdfs:range rdf:resource="https://www.w3id.org/SOCNO#ReachabilityStatus"/>
+        <rdfs:comment xml:lang="en">The result of the source-to-target reachability assessment.</rdfs:comment>
+        <rdfs:label xml:lang="en">has reachability status</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
     <!-- https://www.w3id.org/SOCNO#hasReceivingInterface -->
 
     <owl:ObjectProperty rdf:about="https://www.w3id.org/SOCNO#hasReceivingInterface">
@@ -381,6 +555,27 @@
         <rdfs:range rdf:resource="https://www.w3id.org/SOCNO#NetworkRoleAssignment"/>
         <rdfs:comment xml:lang="en">Relates a network node to a contextual network role assignment.</rdfs:comment>
         <rdfs:label xml:lang="en">has role assignment</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://www.w3id.org/SOCNO#hasRouteHop -->
+
+    <owl:ObjectProperty rdf:about="https://www.w3id.org/SOCNO#hasRouteHop">
+        <rdfs:domain rdf:resource="https://www.w3id.org/SOCNO#CommunicationRoute"/>
+        <rdfs:range rdf:resource="https://www.w3id.org/SOCNO#RouteHop"/>
+        <rdfs:comment xml:lang="en">Relates a route to a link occurrence in that route.</rdfs:comment>
+        <rdfs:label xml:lang="en">has route hop</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://www.w3id.org/SOCNO#hasSecurityState -->
+
+    <owl:ObjectProperty rdf:about="https://www.w3id.org/SOCNO#hasSecurityState">
+        <rdfs:range rdf:resource="https://www.w3id.org/SOCNO#SecurityState"/>
+        <rdfs:comment xml:lang="en">Relates an entity to its current security assessment, independently of its operational state.</rdfs:comment>
+        <rdfs:label xml:lang="en">has security state</rdfs:label>
     </owl:ObjectProperty>
     
 
@@ -404,6 +599,39 @@
         <rdfs:range rdf:resource="https://www.w3id.org/SOCNO#CommunicationInterface"/>
         <rdfs:comment xml:lang="en">Relates a communication link to a communication interface acting as a transmitter for that link.</rdfs:comment>
         <rdfs:label xml:lang="en">has transmitting interface</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://www.w3id.org/SOCNO#hopLink -->
+
+    <owl:ObjectProperty rdf:about="https://www.w3id.org/SOCNO#hopLink">
+        <rdfs:domain rdf:resource="https://www.w3id.org/SOCNO#RouteHop"/>
+        <rdfs:range rdf:resource="https://www.w3id.org/SOCNO#CommunicationLink"/>
+        <rdfs:comment xml:lang="en">The communication link traversed by this route hop.</rdfs:comment>
+        <rdfs:label xml:lang="en">hop link</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://www.w3id.org/SOCNO#impactForAlert -->
+
+    <owl:ObjectProperty rdf:about="https://www.w3id.org/SOCNO#impactForAlert">
+        <rdfs:domain rdf:resource="https://www.w3id.org/SOCNO#ImpactAssessment"/>
+        <rdfs:range rdf:resource="https://www.w3id.org/SOCNO#DetectionAlert"/>
+        <rdfs:comment xml:lang="en">An impact assessment calculated for a detection alert.</rdfs:comment>
+        <rdfs:label xml:lang="en">impact for alert</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://www.w3id.org/SOCNO#impactForEvent -->
+
+    <owl:ObjectProperty rdf:about="https://www.w3id.org/SOCNO#impactForEvent">
+        <rdfs:domain rdf:resource="https://www.w3id.org/SOCNO#ImpactAssessment"/>
+        <rdfs:range rdf:resource="https://www.w3id.org/SOCNO#SimulatedEvent"/>
+        <rdfs:comment xml:lang="en">An impact assessment calculated for an injected event.</rdfs:comment>
+        <rdfs:label xml:lang="en">impact for event</rdfs:label>
     </owl:ObjectProperty>
     
 
@@ -457,6 +685,8 @@
     <owl:ObjectProperty rdf:about="https://www.w3id.org/SOCNO#isLinkOfNetwork">
         <rdfs:domain rdf:resource="https://www.w3id.org/SOCNO#CommunicationLink"/>
         <rdfs:range rdf:resource="https://www.w3id.org/SOCNO#CommunicationNetwork"/>
+        <rdfs:comment xml:lang="en">Relates a communication link to a communication network of which it is a part.</rdfs:comment>
+        <rdfs:label xml:lang="en">is link of network</rdfs:label>
     </owl:ObjectProperty>
     
 
@@ -499,6 +729,28 @@
         <rdfs:domain rdf:resource="http://www.w3.org/ns/ssn/System"/>
         <rdfs:range rdf:resource="http://www.w3.org/ns/ssn/System"/>
         <rdfs:label xml:lang="en">is subsystem of</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://www.w3id.org/SOCNO#linkSourceNode -->
+
+    <owl:ObjectProperty rdf:about="https://www.w3id.org/SOCNO#linkSourceNode">
+        <rdfs:domain rdf:resource="https://www.w3id.org/SOCNO#CommunicationLink"/>
+        <rdfs:range rdf:resource="https://www.w3id.org/SOCNO#NetworkNode"/>
+        <rdfs:comment xml:lang="en">Materialized source node of a directed link; must agree with its transmitting interface.</rdfs:comment>
+        <rdfs:label xml:lang="en">link source node</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://www.w3id.org/SOCNO#linkTargetNode -->
+
+    <owl:ObjectProperty rdf:about="https://www.w3id.org/SOCNO#linkTargetNode">
+        <rdfs:domain rdf:resource="https://www.w3id.org/SOCNO#CommunicationLink"/>
+        <rdfs:range rdf:resource="https://www.w3id.org/SOCNO#NetworkNode"/>
+        <rdfs:comment xml:lang="en">Materialized destination node of a directed link; must agree with its receiving interface.</rdfs:comment>
+        <rdfs:label xml:lang="en">link target node</rdfs:label>
     </owl:ObjectProperty>
     
 
@@ -567,6 +819,16 @@
     
 
 
+    <!-- https://www.w3id.org/SOCNO#requiredEntity -->
+
+    <owl:ObjectProperty rdf:about="https://www.w3id.org/SOCNO#requiredEntity">
+        <rdfs:domain rdf:resource="https://www.w3id.org/SOCNO#NetworkDependency"/>
+        <rdfs:comment xml:lang="en">The entity or asset on which another entity depends.</rdfs:comment>
+        <rdfs:label xml:lang="en">required entity</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
     <!-- https://www.w3id.org/SOCNO#roleInNetwork -->
 
     <owl:ObjectProperty rdf:about="https://www.w3id.org/SOCNO#roleInNetwork">
@@ -574,6 +836,39 @@
         <rdfs:range rdf:resource="https://www.w3id.org/SOCNO#CommunicationNetwork"/>
         <rdfs:comment xml:lang="en">Identifies the communication network that provides the context for a network role assignment.</rdfs:comment>
         <rdfs:label xml:lang="en">role in network</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://www.w3id.org/SOCNO#runHasInjectedEvent -->
+
+    <owl:ObjectProperty rdf:about="https://www.w3id.org/SOCNO#runHasInjectedEvent">
+        <rdfs:domain rdf:resource="https://www.w3id.org/SOCNO#SimulationRun"/>
+        <rdfs:range rdf:resource="https://www.w3id.org/SOCNO#SimulatedEvent"/>
+        <rdfs:comment xml:lang="en">Associates a simulation run with its deliberately injected event.</rdfs:comment>
+        <rdfs:label xml:lang="en">run has injected event</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://www.w3id.org/SOCNO#simulatedResultState -->
+
+    <owl:ObjectProperty rdf:about="https://www.w3id.org/SOCNO#simulatedResultState">
+        <rdfs:domain rdf:resource="https://www.w3id.org/SOCNO#SimulatedEvent"/>
+        <rdfs:range rdf:resource="https://www.w3id.org/SOCNO#OperationalState"/>
+        <rdfs:comment xml:lang="en">The intrinsic operational state injected as a result of this event, when applicable.</rdfs:comment>
+        <rdfs:label xml:lang="en">simulated result state</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://www.w3id.org/SOCNO#simulatedSecurityState -->
+
+    <owl:ObjectProperty rdf:about="https://www.w3id.org/SOCNO#simulatedSecurityState">
+        <rdfs:domain rdf:resource="https://www.w3id.org/SOCNO#SimulatedEvent"/>
+        <rdfs:range rdf:resource="https://www.w3id.org/SOCNO#SecurityState"/>
+        <rdfs:comment xml:lang="en">The security state injected as a result of this event, when applicable.</rdfs:comment>
+        <rdfs:label xml:lang="en">simulated security state</rdfs:label>
     </owl:ObjectProperty>
     
 
@@ -614,7 +909,19 @@
     <owl:ObjectProperty rdf:about="https://www.w3id.org/SOCNO#supportsOperatingDomain">
         <rdfs:domain rdf:resource="https://www.w3id.org/SOCNO#Platform"/>
         <rdfs:range rdf:resource="https://www.w3id.org/SOCNO#OperatingDomain"/>
+        <rdfs:comment xml:lang="en">Relates a platform to an operating domain in which it is designed or capable of operating.</rdfs:comment>
         <rdfs:label xml:lang="en">supports operating domain</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://www.w3id.org/SOCNO#terminationAtInterface -->
+
+    <owl:ObjectProperty rdf:about="https://www.w3id.org/SOCNO#terminationAtInterface">
+        <rdfs:domain rdf:resource="https://www.w3id.org/SOCNO#PhysicalTermination"/>
+        <rdfs:range rdf:resource="https://www.w3id.org/SOCNO#CommunicationInterface"/>
+        <rdfs:comment xml:lang="en">Links a cable termination to the communication interface at that endpoint.</rdfs:comment>
+        <rdfs:label xml:lang="en">termination at interface</rdfs:label>
     </owl:ObjectProperty>
     
 
@@ -696,6 +1003,94 @@
         <rdfs:comment xml:lang="en">Relates a communication network to a communication technology used by at least one of its communication links.</rdfs:comment>
         <rdfs:label xml:lang="en">uses network technology</rdfs:label>
     </owl:ObjectProperty>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Data properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- https://www.w3id.org/SOCNO#alertRaisedAt -->
+
+    <owl:DatatypeProperty rdf:about="https://www.w3id.org/SOCNO#alertRaisedAt">
+        <rdfs:domain rdf:resource="https://www.w3id.org/SOCNO#DetectionAlert"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime"/>
+        <rdfs:comment xml:lang="en">Timestamp at which monitoring or detection raised this alert.</rdfs:comment>
+        <rdfs:label xml:lang="en">alert raised at</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://www.w3id.org/SOCNO#assessedAt -->
+
+    <owl:DatatypeProperty rdf:about="https://www.w3id.org/SOCNO#assessedAt">
+        <rdfs:domain rdf:resource="https://www.w3id.org/SOCNO#ReachabilityAssessment"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime"/>
+        <rdfs:comment xml:lang="en">Timestamp at which the reachability result was calculated.</rdfs:comment>
+        <rdfs:label xml:lang="en">assessed at</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://www.w3id.org/SOCNO#eventAt -->
+
+    <owl:DatatypeProperty rdf:about="https://www.w3id.org/SOCNO#eventAt">
+        <rdfs:domain rdf:resource="https://www.w3id.org/SOCNO#SimulatedEvent"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime"/>
+        <rdfs:comment xml:lang="en">Timestamp at which the simulated event occurred.</rdfs:comment>
+        <rdfs:label xml:lang="en">event at</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://www.w3id.org/SOCNO#hopIndex -->
+
+    <owl:DatatypeProperty rdf:about="https://www.w3id.org/SOCNO#hopIndex">
+        <rdfs:domain rdf:resource="https://www.w3id.org/SOCNO#RouteHop"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#positiveInteger"/>
+        <rdfs:comment xml:lang="en">One-based position of this route hop within its route; uniqueness is checked by the application.</rdfs:comment>
+        <rdfs:label xml:lang="en">hop index</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://www.w3id.org/SOCNO#impactAssessedAt -->
+
+    <owl:DatatypeProperty rdf:about="https://www.w3id.org/SOCNO#impactAssessedAt">
+        <rdfs:domain rdf:resource="https://www.w3id.org/SOCNO#ImpactAssessment"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime"/>
+        <rdfs:comment xml:lang="en">Timestamp of the impact calculation.</rdfs:comment>
+        <rdfs:label xml:lang="en">impact assessed at</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://www.w3id.org/SOCNO#isMandatory -->
+
+    <owl:DatatypeProperty rdf:about="https://www.w3id.org/SOCNO#isMandatory">
+        <rdfs:domain rdf:resource="https://www.w3id.org/SOCNO#NetworkDependency"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#boolean"/>
+        <rdfs:comment xml:lang="en">Whether the listed dependency is strictly required; routing alternatives must still be analyzed separately.</rdfs:comment>
+        <rdfs:label xml:lang="en">is mandatory</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://www.w3id.org/SOCNO#routePriority -->
+
+    <owl:DatatypeProperty rdf:about="https://www.w3id.org/SOCNO#routePriority">
+        <rdfs:domain rdf:resource="https://www.w3id.org/SOCNO#CommunicationRoute"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#positiveInteger"/>
+        <rdfs:comment xml:lang="en">Route preference: 1 is preferred, higher values are fallback choices, provided they are usable.</rdfs:comment>
+        <rdfs:label xml:lang="en">route priority</rdfs:label>
+    </owl:DatatypeProperty>
     
 
 
@@ -936,7 +1331,18 @@
 
     <owl:Class rdf:about="https://www.w3id.org/SOCNO#CableMedium">
         <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#CommunicationMedium"/>
+        <rdfs:comment xml:lang="en">A type of physical transmission medium used for cable-based communication. Individual installed cable segments are represented by CableSegment.</rdfs:comment>
         <rdfs:label xml:lang="en">Cable communication medium</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- https://www.w3id.org/SOCNO#CableSegment -->
+
+    <owl:Class rdf:about="https://www.w3id.org/SOCNO#CableSegment">
+        <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#PhysicalAsset"/>
+        <rdfs:comment xml:lang="en">An individual installed cable segment, distinct from CableMedium, which describes a type of transmission medium.</rdfs:comment>
+        <rdfs:label xml:lang="en">Cable segment</rdfs:label>
     </owl:Class>
     
 
@@ -1033,6 +1439,16 @@
         </rdfs:subClassOf>
         <rdfs:comment xml:lang="en">A communication entity composed of at least two logical network nodes.</rdfs:comment>
         <rdfs:label xml:lang="en">Communication network</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- https://www.w3id.org/SOCNO#CommunicationRoute -->
+
+    <owl:Class rdf:about="https://www.w3id.org/SOCNO#CommunicationRoute">
+        <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#CommunicationEntity"/>
+        <rdfs:comment xml:lang="en">An ordered candidate path of communication links for a data flow.</rdfs:comment>
+        <rdfs:label xml:lang="en">Communication route</rdfs:label>
     </owl:Class>
     
 
@@ -1162,6 +1578,34 @@
     <owl:Class rdf:about="https://www.w3id.org/SOCNO#CopperConductorMedium">
         <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#CableMedium"/>
         <rdfs:label xml:lang="en">Copper conductor communication medium</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- https://www.w3id.org/SOCNO#DataFlow -->
+
+    <owl:Class rdf:about="https://www.w3id.org/SOCNO#DataFlow">
+        <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#CommunicationEntity"/>
+        <rdfs:comment xml:lang="en">A logical end-to-end data flow with a source and a destination.</rdfs:comment>
+        <rdfs:label xml:lang="en">Data flow</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- https://www.w3id.org/SOCNO#DependencyType -->
+
+    <owl:Class rdf:about="https://www.w3id.org/SOCNO#DependencyType">
+        <rdfs:comment xml:lang="en">The category of a modeled dependency.</rdfs:comment>
+        <rdfs:label xml:lang="en">Dependency type</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- https://www.w3id.org/SOCNO#DetectionAlert -->
+
+    <owl:Class rdf:about="https://www.w3id.org/SOCNO#DetectionAlert">
+        <rdfs:comment xml:lang="en">An alert produced by monitoring or detection logic, independently of injected scenario ground truth.</rdfs:comment>
+        <rdfs:label xml:lang="en">Detection alert</rdfs:label>
     </owl:Class>
     
 
@@ -1376,6 +1820,24 @@
     
 
 
+    <!-- https://www.w3id.org/SOCNO#ImpactAssessment -->
+
+    <owl:Class rdf:about="https://www.w3id.org/SOCNO#ImpactAssessment">
+        <rdfs:comment xml:lang="en">A calculated set of entities affected by an event or alert.</rdfs:comment>
+        <rdfs:label xml:lang="en">Impact assessment</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- https://www.w3id.org/SOCNO#IncidentType -->
+
+    <owl:Class rdf:about="https://www.w3id.org/SOCNO#IncidentType">
+        <rdfs:comment xml:lang="en">The type of a simulated disturbance, fault, attack or unusual event.</rdfs:comment>
+        <rdfs:label xml:lang="en">Incident type</rdfs:label>
+    </owl:Class>
+    
+
+
     <!-- https://www.w3id.org/SOCNO#InfraredCommunicationChannel -->
 
     <owl:Class rdf:about="https://www.w3id.org/SOCNO#InfraredCommunicationChannel">
@@ -1409,13 +1871,17 @@
     <!-- https://www.w3id.org/SOCNO#InternetOfUnderwaterThings -->
 
     <owl:Class rdf:about="https://www.w3id.org/SOCNO#InternetOfUnderwaterThings">
-        <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#CommunicationEcosystem"/>
-        <rdfs:subClassOf>
-            <owl:Restriction>
-                <owl:onProperty rdf:resource="https://www.w3id.org/SOCNO#hasNetwork"/>
-                <owl:someValuesFrom rdf:resource="https://www.w3id.org/SOCNO#UnderwaterCommunicationNetwork"/>
-            </owl:Restriction>
-        </rdfs:subClassOf>
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="https://www.w3id.org/SOCNO#CommunicationEcosystem"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="https://www.w3id.org/SOCNO#hasNetwork"/>
+                        <owl:someValuesFrom rdf:resource="https://www.w3id.org/SOCNO#UnderwaterCommunicationNetwork"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
         <rdfs:comment xml:lang="en">A heterogeneous smart-ocean communication ecosystem that connects underwater things, sensing or actuation nodes, vehicles, and gateways through underwater communication technologies and external network infrastructure.</rdfs:comment>
         <rdfs:label xml:lang="en">Internet of Underwater Things</rdfs:label>
         <skos:altLabel xml:lang="en">IoUT</skos:altLabel>
@@ -1538,6 +2004,15 @@
     
 
 
+    <!-- https://www.w3id.org/SOCNO#NetworkDependency -->
+
+    <owl:Class rdf:about="https://www.w3id.org/SOCNO#NetworkDependency">
+        <rdfs:comment xml:lang="en">An explicit dependency of one entity on another, such as power, control or physical attachment.</rdfs:comment>
+        <rdfs:label xml:lang="en">Network dependency</rdfs:label>
+    </owl:Class>
+    
+
+
     <!-- https://www.w3id.org/SOCNO#NetworkEnabledPlatform -->
 
     <owl:Class rdf:about="https://www.w3id.org/SOCNO#NetworkEnabledPlatform">
@@ -1621,6 +2096,15 @@
     
 
 
+    <!-- https://www.w3id.org/SOCNO#OperationalState -->
+
+    <owl:Class rdf:about="https://www.w3id.org/SOCNO#OperationalState">
+        <rdfs:comment xml:lang="en">The intrinsic condition of an asset; not its reachability through a network.</rdfs:comment>
+        <rdfs:label xml:lang="en">Operational state</rdfs:label>
+    </owl:Class>
+    
+
+
     <!-- https://www.w3id.org/SOCNO#OpticalCommunicationChannel -->
 
     <owl:Class rdf:about="https://www.w3id.org/SOCNO#OpticalCommunicationChannel">
@@ -1674,6 +2158,26 @@
         </owl:equivalentClass>
         <rdfs:label xml:lang="en">Optical wireless communication technology</rdfs:label>
         <skos:altLabel xml:lang="en">OWC</skos:altLabel>
+    </owl:Class>
+    
+
+
+    <!-- https://www.w3id.org/SOCNO#PhysicalAsset -->
+
+    <owl:Class rdf:about="https://www.w3id.org/SOCNO#PhysicalAsset">
+        <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#CommunicationEntity"/>
+        <rdfs:comment xml:lang="en">An individual physical infrastructure asset that can be affected by a failure or incident.</rdfs:comment>
+        <rdfs:label xml:lang="en">Physical asset</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- https://www.w3id.org/SOCNO#PhysicalTermination -->
+
+    <owl:Class rdf:about="https://www.w3id.org/SOCNO#PhysicalTermination">
+        <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#PhysicalAsset"/>
+        <rdfs:comment xml:lang="en">An individual physical endpoint or termination of a cable segment.</rdfs:comment>
+        <rdfs:label xml:lang="en">Physical termination</rdfs:label>
     </owl:Class>
     
 
@@ -1765,6 +2269,24 @@
         </owl:equivalentClass>
         <rdfs:label xml:lang="en">Radio-frequency communication technology</rdfs:label>
         <skos:altLabel xml:lang="en">RF communication</skos:altLabel>
+    </owl:Class>
+    
+
+
+    <!-- https://www.w3id.org/SOCNO#ReachabilityAssessment -->
+
+    <owl:Class rdf:about="https://www.w3id.org/SOCNO#ReachabilityAssessment">
+        <rdfs:comment xml:lang="en">A time-stamped assessment of directed network reachability from one node to another.</rdfs:comment>
+        <rdfs:label xml:lang="en">Reachability assessment</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- https://www.w3id.org/SOCNO#ReachabilityStatus -->
+
+    <owl:Class rdf:about="https://www.w3id.org/SOCNO#ReachabilityStatus">
+        <rdfs:comment xml:lang="en">A result category for a directed reachability assessment.</rdfs:comment>
+        <rdfs:label xml:lang="en">Reachability status</rdfs:label>
     </owl:Class>
     
 
@@ -1874,6 +2396,15 @@
     
 
 
+    <!-- https://www.w3id.org/SOCNO#RouteHop -->
+
+    <owl:Class rdf:about="https://www.w3id.org/SOCNO#RouteHop">
+        <rdfs:comment xml:lang="en">A link occurrence at a defined position in a communication route.</rdfs:comment>
+        <rdfs:label xml:lang="en">Route hop</rdfs:label>
+    </owl:Class>
+    
+
+
     <!-- https://www.w3id.org/SOCNO#RouterNode -->
 
     <owl:Class rdf:about="https://www.w3id.org/SOCNO#RouterNode">
@@ -1944,6 +2475,15 @@
     
 
 
+    <!-- https://www.w3id.org/SOCNO#SecurityState -->
+
+    <owl:Class rdf:about="https://www.w3id.org/SOCNO#SecurityState">
+        <rdfs:comment xml:lang="en">The current assessment of whether an entity is compromised.</rdfs:comment>
+        <rdfs:label xml:lang="en">Security state</rdfs:label>
+    </owl:Class>
+    
+
+
     <!-- https://www.w3id.org/SOCNO#SensorNode -->
 
     <owl:Class rdf:about="https://www.w3id.org/SOCNO#SensorNode">
@@ -1969,6 +2509,24 @@
     <owl:Class rdf:about="https://www.w3id.org/SOCNO#ShoreStation">
         <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#LandBasedStation"/>
         <rdfs:label xml:lang="en">Shore station</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- https://www.w3id.org/SOCNO#SimulatedEvent -->
+
+    <owl:Class rdf:about="https://www.w3id.org/SOCNO#SimulatedEvent">
+        <rdfs:comment xml:lang="en">A deliberately injected simulated event, representing scenario ground truth.</rdfs:comment>
+        <rdfs:label xml:lang="en">Simulated event</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- https://www.w3id.org/SOCNO#SimulationRun -->
+
+    <owl:Class rdf:about="https://www.w3id.org/SOCNO#SimulationRun">
+        <rdfs:comment xml:lang="en">One execution of a simulation scenario with one or more injected events.</rdfs:comment>
+        <rdfs:label xml:lang="en">Simulation run</rdfs:label>
     </owl:Class>
     
 
@@ -2925,14 +3483,6 @@
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#AcousticCommunicationTechnology"/>
-        <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#UnderwaterWirelessCommunicationTechnology"/>
-        <rdfs:subClassOf>
-            <owl:Restriction>
-                <owl:onProperty rdf:resource="https://www.w3id.org/SOCNO#usesCommunicationChannelType"/>
-                <owl:someValuesFrom rdf:resource="https://www.w3id.org/SOCNO#UnderwaterAcousticCommunicationChannel"/>
-            </owl:Restriction>
-        </rdfs:subClassOf>
         <rdfs:comment xml:lang="en">A technology family that communicates wirelessly underwater using acoustic waves.</rdfs:comment>
         <rdfs:label xml:lang="en">Underwater wireless acoustic communication technology</rdfs:label>
         <skos:altLabel xml:lang="en">UWAC</skos:altLabel>
@@ -3325,12 +3875,42 @@
     
 
 
+    <!-- https://www.w3id.org/SOCNO#CableCut -->
+
+    <owl:NamedIndividual rdf:about="https://www.w3id.org/SOCNO#CableCut">
+        <rdf:type rdf:resource="https://www.w3id.org/SOCNO#IncidentType"/>
+        <rdfs:comment xml:lang="en">A physical separation or break in an installed cable segment.</rdfs:comment>
+        <rdfs:label xml:lang="en">Cable cut</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
     <!-- https://www.w3id.org/SOCNO#ClusterHeadRole -->
 
     <owl:NamedIndividual rdf:about="https://www.w3id.org/SOCNO#ClusterHeadRole">
         <rdf:type rdf:resource="https://www.w3id.org/SOCNO#NetworkRole"/>
         <rdfs:label xml:lang="en">Cluster head network role</rdfs:label>
         <skos:altLabel xml:lang="en">Cluster head</skos:altLabel>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://www.w3id.org/SOCNO#ConfirmedCompromise -->
+
+    <owl:NamedIndividual rdf:about="https://www.w3id.org/SOCNO#ConfirmedCompromise">
+        <rdf:type rdf:resource="https://www.w3id.org/SOCNO#SecurityState"/>
+        <rdfs:comment xml:lang="en">A compromise has been confirmed.</rdfs:comment>
+        <rdfs:label xml:lang="en">Confirmed compromise</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://www.w3id.org/SOCNO#ControlDependency -->
+
+    <owl:NamedIndividual rdf:about="https://www.w3id.org/SOCNO#ControlDependency">
+        <rdf:type rdf:resource="https://www.w3id.org/SOCNO#DependencyType"/>
+        <rdfs:comment xml:lang="en">A dependency on an entity for control functions.</rdfs:comment>
+        <rdfs:label xml:lang="en">Control dependency</rdfs:label>
     </owl:NamedIndividual>
     
 
@@ -3345,12 +3925,42 @@
     
 
 
+    <!-- https://www.w3id.org/SOCNO#DataTransport -->
+
+    <owl:NamedIndividual rdf:about="https://www.w3id.org/SOCNO#DataTransport">
+        <rdf:type rdf:resource="https://www.w3id.org/SOCNO#DependencyType"/>
+        <rdfs:comment xml:lang="en">An explicit transport dependency, which may have alternative routes.</rdfs:comment>
+        <rdfs:label xml:lang="en">Data transport dependency</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://www.w3id.org/SOCNO#Degraded -->
+
+    <owl:NamedIndividual rdf:about="https://www.w3id.org/SOCNO#Degraded">
+        <rdf:type rdf:resource="https://www.w3id.org/SOCNO#OperationalState"/>
+        <rdfs:comment xml:lang="en">The asset remains operational but has a known impairment.</rdfs:comment>
+        <rdfs:label xml:lang="en">Degraded</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
     <!-- https://www.w3id.org/SOCNO#EdgeProcessingRole -->
 
     <owl:NamedIndividual rdf:about="https://www.w3id.org/SOCNO#EdgeProcessingRole">
         <rdf:type rdf:resource="https://www.w3id.org/SOCNO#NetworkRole"/>
         <rdfs:label xml:lang="en">Edge processing network role</rdfs:label>
         <skos:altLabel xml:lang="en">Edge processor</skos:altLabel>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://www.w3id.org/SOCNO#Failed -->
+
+    <owl:NamedIndividual rdf:about="https://www.w3id.org/SOCNO#Failed">
+        <rdf:type rdf:resource="https://www.w3id.org/SOCNO#OperationalState"/>
+        <rdfs:comment xml:lang="en">The asset is not performing its intended function.</rdfs:comment>
+        <rdfs:label xml:lang="en">Failed</rdfs:label>
     </owl:NamedIndividual>
     
 
@@ -3365,6 +3975,16 @@
     
 
 
+    <!-- https://www.w3id.org/SOCNO#Intrusion -->
+
+    <owl:NamedIndividual rdf:about="https://www.w3id.org/SOCNO#Intrusion">
+        <rdf:type rdf:resource="https://www.w3id.org/SOCNO#IncidentType"/>
+        <rdfs:comment xml:lang="en">An unauthorized intrusion or compromise attempt.</rdfs:comment>
+        <rdfs:label xml:lang="en">Intrusion</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
     <!-- https://www.w3id.org/SOCNO#LandDomain -->
 
     <owl:NamedIndividual rdf:about="https://www.w3id.org/SOCNO#LandDomain">
@@ -3374,11 +3994,91 @@
     
 
 
+    <!-- https://www.w3id.org/SOCNO#LinkDisruption -->
+
+    <owl:NamedIndividual rdf:about="https://www.w3id.org/SOCNO#LinkDisruption">
+        <rdf:type rdf:resource="https://www.w3id.org/SOCNO#IncidentType"/>
+        <rdfs:comment xml:lang="en">A loss of communication on a logical link.</rdfs:comment>
+        <rdfs:label xml:lang="en">Link disruption</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
     <!-- https://www.w3id.org/SOCNO#ManualControlMode -->
 
     <owl:NamedIndividual rdf:about="https://www.w3id.org/SOCNO#ManualControlMode">
         <rdf:type rdf:resource="https://www.w3id.org/SOCNO#ControlMode"/>
         <rdfs:label xml:lang="en">Manual control mode</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://www.w3id.org/SOCNO#NoCompromiseKnown -->
+
+    <owl:NamedIndividual rdf:about="https://www.w3id.org/SOCNO#NoCompromiseKnown">
+        <rdf:type rdf:resource="https://www.w3id.org/SOCNO#SecurityState"/>
+        <rdfs:comment xml:lang="en">No compromise is currently known; this does not prove that the entity is secure.</rdfs:comment>
+        <rdfs:label xml:lang="en">No compromise known</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://www.w3id.org/SOCNO#NodeFailure -->
+
+    <owl:NamedIndividual rdf:about="https://www.w3id.org/SOCNO#NodeFailure">
+        <rdf:type rdf:resource="https://www.w3id.org/SOCNO#IncidentType"/>
+        <rdfs:comment xml:lang="en">A failure of a network node.</rdfs:comment>
+        <rdfs:label xml:lang="en">Node failure</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://www.w3id.org/SOCNO#Operational -->
+
+    <owl:NamedIndividual rdf:about="https://www.w3id.org/SOCNO#Operational">
+        <rdf:type rdf:resource="https://www.w3id.org/SOCNO#OperationalState"/>
+        <rdfs:comment xml:lang="en">The asset is operating as intended.</rdfs:comment>
+        <rdfs:label xml:lang="en">Operational</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://www.w3id.org/SOCNO#PhysicalAttachment -->
+
+    <owl:NamedIndividual rdf:about="https://www.w3id.org/SOCNO#PhysicalAttachment">
+        <rdf:type rdf:resource="https://www.w3id.org/SOCNO#DependencyType"/>
+        <rdfs:comment xml:lang="en">A dependency based on physical attachment or hosting.</rdfs:comment>
+        <rdfs:label xml:lang="en">Physical attachment</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://www.w3id.org/SOCNO#PhysicalDamage -->
+
+    <owl:NamedIndividual rdf:about="https://www.w3id.org/SOCNO#PhysicalDamage">
+        <rdf:type rdf:resource="https://www.w3id.org/SOCNO#IncidentType"/>
+        <rdfs:comment xml:lang="en">Physical damage to an infrastructure component.</rdfs:comment>
+        <rdfs:label xml:lang="en">Physical damage</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://www.w3id.org/SOCNO#PowerSupply -->
+
+    <owl:NamedIndividual rdf:about="https://www.w3id.org/SOCNO#PowerSupply">
+        <rdf:type rdf:resource="https://www.w3id.org/SOCNO#DependencyType"/>
+        <rdfs:comment xml:lang="en">A dependency on an entity for electrical power.</rdfs:comment>
+        <rdfs:label xml:lang="en">Power supply</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://www.w3id.org/SOCNO#Reachable -->
+
+    <owl:NamedIndividual rdf:about="https://www.w3id.org/SOCNO#Reachable">
+        <rdf:type rdf:resource="https://www.w3id.org/SOCNO#ReachabilityStatus"/>
+        <rdfs:comment xml:lang="en">The target node is reachable from the stated source node.</rdfs:comment>
+        <rdfs:label xml:lang="en">Reachable</rdfs:label>
     </owl:NamedIndividual>
     
 
@@ -3470,11 +4170,71 @@
     
 
 
+    <!-- https://www.w3id.org/SOCNO#SuspectedCompromise -->
+
+    <owl:NamedIndividual rdf:about="https://www.w3id.org/SOCNO#SuspectedCompromise">
+        <rdf:type rdf:resource="https://www.w3id.org/SOCNO#SecurityState"/>
+        <rdfs:comment xml:lang="en">A compromise is suspected but not confirmed.</rdfs:comment>
+        <rdfs:label xml:lang="en">Suspected compromise</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
     <!-- https://www.w3id.org/SOCNO#UnderwaterDomain -->
 
     <owl:NamedIndividual rdf:about="https://www.w3id.org/SOCNO#UnderwaterDomain">
         <rdf:type rdf:resource="https://www.w3id.org/SOCNO#OperatingDomain"/>
         <rdfs:label xml:lang="en">Underwater operating domain</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://www.w3id.org/SOCNO#UnknownCondition -->
+
+    <owl:NamedIndividual rdf:about="https://www.w3id.org/SOCNO#UnknownCondition">
+        <rdf:type rdf:resource="https://www.w3id.org/SOCNO#OperationalState"/>
+        <rdfs:comment xml:lang="en">The intrinsic operational condition cannot currently be determined.</rdfs:comment>
+        <rdfs:label xml:lang="en">Unknown condition</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://www.w3id.org/SOCNO#UnknownReachability -->
+
+    <owl:NamedIndividual rdf:about="https://www.w3id.org/SOCNO#UnknownReachability">
+        <rdf:type rdf:resource="https://www.w3id.org/SOCNO#ReachabilityStatus"/>
+        <rdfs:comment xml:lang="en">The available topology information is insufficient for a reachability decision.</rdfs:comment>
+        <rdfs:label xml:lang="en">Unknown reachability</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://www.w3id.org/SOCNO#UnknownSecurityState -->
+
+    <owl:NamedIndividual rdf:about="https://www.w3id.org/SOCNO#UnknownSecurityState">
+        <rdf:type rdf:resource="https://www.w3id.org/SOCNO#SecurityState"/>
+        <rdfs:comment xml:lang="en">No sufficient information is available to assess compromise.</rdfs:comment>
+        <rdfs:label xml:lang="en">Unknown security state</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://www.w3id.org/SOCNO#Unreachable -->
+
+    <owl:NamedIndividual rdf:about="https://www.w3id.org/SOCNO#Unreachable">
+        <rdf:type rdf:resource="https://www.w3id.org/SOCNO#ReachabilityStatus"/>
+        <rdfs:comment xml:lang="en">No usable path to the target exists in the assessed network topology.</rdfs:comment>
+        <rdfs:label xml:lang="en">Unreachable</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://www.w3id.org/SOCNO#UnusualBehavior -->
+
+    <owl:NamedIndividual rdf:about="https://www.w3id.org/SOCNO#UnusualBehavior">
+        <rdf:type rdf:resource="https://www.w3id.org/SOCNO#IncidentType"/>
+        <rdfs:comment xml:lang="en">Observed unusual behavior; by itself it is not evidence of an attack.</rdfs:comment>
+        <rdfs:label xml:lang="en">Unusual behavior</rdfs:label>
     </owl:NamedIndividual>
     
 
@@ -3528,6 +4288,32 @@
             <rdf:Description rdf:about="https://www.w3id.org/SOCNO#AutonomousControlMode"/>
             <rdf:Description rdf:about="https://www.w3id.org/SOCNO#ManualControlMode"/>
             <rdf:Description rdf:about="https://www.w3id.org/SOCNO#RemoteOperationMode"/>
+        </owl:distinctMembers>
+    </rdf:Description>
+    <rdf:Description>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDifferent"/>
+        <owl:distinctMembers rdf:parseType="Collection">
+            <rdf:Description rdf:about="https://www.w3id.org/SOCNO#ConfirmedCompromise"/>
+            <rdf:Description rdf:about="https://www.w3id.org/SOCNO#NoCompromiseKnown"/>
+            <rdf:Description rdf:about="https://www.w3id.org/SOCNO#SuspectedCompromise"/>
+            <rdf:Description rdf:about="https://www.w3id.org/SOCNO#UnknownSecurityState"/>
+        </owl:distinctMembers>
+    </rdf:Description>
+    <rdf:Description>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDifferent"/>
+        <owl:distinctMembers rdf:parseType="Collection">
+            <rdf:Description rdf:about="https://www.w3id.org/SOCNO#Degraded"/>
+            <rdf:Description rdf:about="https://www.w3id.org/SOCNO#Failed"/>
+            <rdf:Description rdf:about="https://www.w3id.org/SOCNO#Operational"/>
+            <rdf:Description rdf:about="https://www.w3id.org/SOCNO#UnknownCondition"/>
+        </owl:distinctMembers>
+    </rdf:Description>
+    <rdf:Description>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDifferent"/>
+        <owl:distinctMembers rdf:parseType="Collection">
+            <rdf:Description rdf:about="https://www.w3id.org/SOCNO#Reachable"/>
+            <rdf:Description rdf:about="https://www.w3id.org/SOCNO#UnknownReachability"/>
+            <rdf:Description rdf:about="https://www.w3id.org/SOCNO#Unreachable"/>
         </owl:distinctMembers>
     </rdf:Description>
 </rdf:RDF>

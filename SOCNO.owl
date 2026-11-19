@@ -147,6 +147,9 @@
         <Class IRI="#CableMedium"/>
     </Declaration>
     <Declaration>
+        <Class IRI="#CableSegment"/>
+    </Declaration>
+    <Declaration>
         <Class IRI="#ClusterHeadNode"/>
     </Declaration>
     <Declaration>
@@ -169,6 +172,9 @@
     </Declaration>
     <Declaration>
         <Class IRI="#CommunicationNetwork"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#CommunicationRoute"/>
     </Declaration>
     <Declaration>
         <Class IRI="#CommunicationSystem"/>
@@ -199,6 +205,15 @@
     </Declaration>
     <Declaration>
         <Class IRI="#CopperConductorMedium"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#DataFlow"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#DependencyType"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#DetectionAlert"/>
     </Declaration>
     <Declaration>
         <Class IRI="#EdgeProcessingNode"/>
@@ -246,6 +261,12 @@
         <Class IRI="#HybridVehicle"/>
     </Declaration>
     <Declaration>
+        <Class IRI="#ImpactAssessment"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#IncidentType"/>
+    </Declaration>
+    <Declaration>
         <Class IRI="#InfraredCommunicationChannel"/>
     </Declaration>
     <Declaration>
@@ -282,6 +303,9 @@
         <Class IRI="#MultiTechnologyCommunicationSystem"/>
     </Declaration>
     <Declaration>
+        <Class IRI="#NetworkDependency"/>
+    </Declaration>
+    <Declaration>
         <Class IRI="#NetworkEnabledPlatform"/>
     </Declaration>
     <Declaration>
@@ -297,6 +321,9 @@
         <Class IRI="#OperatingDomain"/>
     </Declaration>
     <Declaration>
+        <Class IRI="#OperationalState"/>
+    </Declaration>
+    <Declaration>
         <Class IRI="#OpticalCommunicationChannel"/>
     </Declaration>
     <Declaration>
@@ -307,6 +334,12 @@
     </Declaration>
     <Declaration>
         <Class IRI="#OpticalWirelessCommunicationTechnology"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#PhysicalAsset"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#PhysicalTermination"/>
     </Declaration>
     <Declaration>
         <Class IRI="#Platform"/>
@@ -330,6 +363,12 @@
         <Class IRI="#RadioFrequencyCommunicationTechnology"/>
     </Declaration>
     <Declaration>
+        <Class IRI="#ReachabilityAssessment"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#ReachabilityStatus"/>
+    </Declaration>
+    <Declaration>
         <Class IRI="#Receiver"/>
     </Declaration>
     <Declaration>
@@ -351,6 +390,9 @@
         <Class IRI="#RoboticControlSystem"/>
     </Declaration>
     <Declaration>
+        <Class IRI="#RouteHop"/>
+    </Declaration>
+    <Declaration>
         <Class IRI="#RouterNode"/>
     </Declaration>
     <Declaration>
@@ -366,10 +408,19 @@
         <Class IRI="#SeawaterMedium"/>
     </Declaration>
     <Declaration>
+        <Class IRI="#SecurityState"/>
+    </Declaration>
+    <Declaration>
         <Class IRI="#SensorNode"/>
     </Declaration>
     <Declaration>
         <Class IRI="#ShoreStation"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#SimulatedEvent"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#SimulationRun"/>
     </Declaration>
     <Declaration>
         <Class IRI="#SinkNode"/>
@@ -591,16 +642,31 @@
         <Class IRI="#WirelessSensorNetwork"/>
     </Declaration>
     <Declaration>
+        <ObjectProperty IRI="#affectedEntity"/>
+    </Declaration>
+    <Declaration>
         <ObjectProperty IRI="#aggregatesDataFrom"/>
     </Declaration>
     <Declaration>
         <ObjectProperty IRI="#aggregatesObservation"/>
     </Declaration>
     <Declaration>
+        <ObjectProperty IRI="#alertForEntity"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#assessmentSource"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#assessmentTarget"/>
+    </Declaration>
+    <Declaration>
         <ObjectProperty IRI="#assignedNode"/>
     </Declaration>
     <Declaration>
         <ObjectProperty IRI="#assignedRole"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#carriedByCableSegment"/>
     </Declaration>
     <Declaration>
         <ObjectProperty IRI="#communicatesWith"/>
@@ -615,10 +681,34 @@
         <ObjectProperty IRI="#controls"/>
     </Declaration>
     <Declaration>
+        <ObjectProperty IRI="#dependencyType"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#dependentEntity"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#eventTarget"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#eventType"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#flowSourceNode"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#flowTargetNode"/>
+    </Declaration>
+    <Declaration>
         <ObjectProperty IRI="#forwardsDataTo"/>
     </Declaration>
     <Declaration>
         <ObjectProperty IRI="#forwardsObservation"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#hasActiveRoute"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#hasCandidateRoute"/>
     </Declaration>
     <Declaration>
         <ObjectProperty IRI="#hasCommunicationInterface"/>
@@ -651,16 +741,40 @@
         <ObjectProperty IRI="#hasNode"/>
     </Declaration>
     <Declaration>
+        <ObjectProperty IRI="#hasOperationalState"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#hasPhysicalTermination"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#hasReachabilityStatus"/>
+    </Declaration>
+    <Declaration>
         <ObjectProperty IRI="#hasReceivingInterface"/>
     </Declaration>
     <Declaration>
         <ObjectProperty IRI="#hasRoleAssignment"/>
     </Declaration>
     <Declaration>
+        <ObjectProperty IRI="#hasRouteHop"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#hasSecurityState"/>
+    </Declaration>
+    <Declaration>
         <ObjectProperty IRI="#hasSubSystem"/>
     </Declaration>
     <Declaration>
         <ObjectProperty IRI="#hasTransmittingInterface"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#hopLink"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#impactForAlert"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#impactForEvent"/>
     </Declaration>
     <Declaration>
         <ObjectProperty IRI="#isCommunicationInterfaceOf"/>
@@ -690,6 +804,12 @@
         <ObjectProperty IRI="#isSubsystemOf"/>
     </Declaration>
     <Declaration>
+        <ObjectProperty IRI="#linkSourceNode"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#linkTargetNode"/>
+    </Declaration>
+    <Declaration>
         <ObjectProperty IRI="#operatesInDomain"/>
     </Declaration>
     <Declaration>
@@ -708,7 +828,19 @@
         <ObjectProperty IRI="#receivesObservation"/>
     </Declaration>
     <Declaration>
+        <ObjectProperty IRI="#requiredEntity"/>
+    </Declaration>
+    <Declaration>
         <ObjectProperty IRI="#roleInNetwork"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#runHasInjectedEvent"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#simulatedResultState"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#simulatedSecurityState"/>
     </Declaration>
     <Declaration>
         <ObjectProperty IRI="#supportsCommunicationDomain"/>
@@ -721,6 +853,9 @@
     </Declaration>
     <Declaration>
         <ObjectProperty IRI="#supportsOperatingDomain"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#terminationAtInterface"/>
     </Declaration>
     <Declaration>
         <ObjectProperty IRI="#transmitsObservation"/>
@@ -744,6 +879,27 @@
         <ObjectProperty IRI="#usesNetworkTechnology"/>
     </Declaration>
     <Declaration>
+        <DataProperty IRI="#alertRaisedAt"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="#assessedAt"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="#eventAt"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="#hopIndex"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="#impactAssessedAt"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="#isMandatory"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="#routePriority"/>
+    </Declaration>
+    <Declaration>
         <NamedIndividual IRI="https://orcid.org/0000-0003-3458-4748"/>
     </Declaration>
     <Declaration>
@@ -762,22 +918,67 @@
         <NamedIndividual IRI="#AutonomousControlMode"/>
     </Declaration>
     <Declaration>
+        <NamedIndividual IRI="#CableCut"/>
+    </Declaration>
+    <Declaration>
         <NamedIndividual IRI="#ClusterHeadRole"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#ConfirmedCompromise"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#ControlDependency"/>
     </Declaration>
     <Declaration>
         <NamedIndividual IRI="#CoordinatorRole"/>
     </Declaration>
     <Declaration>
+        <NamedIndividual IRI="#DataTransport"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#Degraded"/>
+    </Declaration>
+    <Declaration>
         <NamedIndividual IRI="#EdgeProcessingRole"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#Failed"/>
     </Declaration>
     <Declaration>
         <NamedIndividual IRI="#GatewayRole"/>
     </Declaration>
     <Declaration>
+        <NamedIndividual IRI="#Intrusion"/>
+    </Declaration>
+    <Declaration>
         <NamedIndividual IRI="#LandDomain"/>
     </Declaration>
     <Declaration>
+        <NamedIndividual IRI="#LinkDisruption"/>
+    </Declaration>
+    <Declaration>
         <NamedIndividual IRI="#ManualControlMode"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#NoCompromiseKnown"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#NodeFailure"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#Operational"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#PhysicalAttachment"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#PhysicalDamage"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#PowerSupply"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#Reachable"/>
     </Declaration>
     <Declaration>
         <NamedIndividual IRI="#RelayRole"/>
@@ -807,7 +1008,25 @@
         <NamedIndividual IRI="#SurfaceDomain"/>
     </Declaration>
     <Declaration>
+        <NamedIndividual IRI="#SuspectedCompromise"/>
+    </Declaration>
+    <Declaration>
         <NamedIndividual IRI="#UnderwaterDomain"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#UnknownCondition"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#UnknownReachability"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#UnknownSecurityState"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#Unreachable"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#UnusualBehavior"/>
     </Declaration>
     <Declaration>
         <AnnotationProperty IRI="http://purl.org/dc/terms/abstract"/>
@@ -1039,6 +1258,16 @@
             <ObjectSomeValuesFrom>
                 <ObjectProperty IRI="#usesCommunicationChannelType"/>
                 <Class IRI="#InfraredCommunicationChannel"/>
+            </ObjectSomeValuesFrom>
+        </ObjectIntersectionOf>
+    </EquivalentClasses>
+    <EquivalentClasses>
+        <Class IRI="#InternetOfUnderwaterThings"/>
+        <ObjectIntersectionOf>
+            <Class IRI="#CommunicationEcosystem"/>
+            <ObjectSomeValuesFrom>
+                <ObjectProperty IRI="#hasNetwork"/>
+                <Class IRI="#UnderwaterCommunicationNetwork"/>
             </ObjectSomeValuesFrom>
         </ObjectIntersectionOf>
     </EquivalentClasses>
@@ -1786,6 +2015,10 @@
         <Class IRI="#CommunicationMedium"/>
     </SubClassOf>
     <SubClassOf>
+        <Class IRI="#CableSegment"/>
+        <Class IRI="#PhysicalAsset"/>
+    </SubClassOf>
+    <SubClassOf>
         <Class IRI="#CommunicationChannel"/>
         <Class IRI="#CommunicationEntity"/>
     </SubClassOf>
@@ -1821,6 +2054,10 @@
         </ObjectMinCardinality>
     </SubClassOf>
     <SubClassOf>
+        <Class IRI="#CommunicationRoute"/>
+        <Class IRI="#CommunicationEntity"/>
+    </SubClassOf>
+    <SubClassOf>
         <Class IRI="#CommunicationSystem"/>
         <Class abbreviatedIRI="ssn:System"/>
     </SubClassOf>
@@ -1843,6 +2080,10 @@
     <SubClassOf>
         <Class IRI="#CopperConductorMedium"/>
         <Class IRI="#CableMedium"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#DataFlow"/>
+        <Class IRI="#CommunicationEntity"/>
     </SubClassOf>
     <SubClassOf>
         <Class IRI="#ElectromagneticCommunicationChannel"/>
@@ -1875,17 +2116,6 @@
     <SubClassOf>
         <Class IRI="#InfraredCommunicationChannel"/>
         <Class IRI="#OpticalCommunicationChannel"/>
-    </SubClassOf>
-    <SubClassOf>
-        <Class IRI="#InternetOfUnderwaterThings"/>
-        <Class IRI="#CommunicationEcosystem"/>
-    </SubClassOf>
-    <SubClassOf>
-        <Class IRI="#InternetOfUnderwaterThings"/>
-        <ObjectSomeValuesFrom>
-            <ObjectProperty IRI="#hasNetwork"/>
-            <Class IRI="#UnderwaterCommunicationNetwork"/>
-        </ObjectSomeValuesFrom>
     </SubClassOf>
     <SubClassOf>
         <Class IRI="#LAUV"/>
@@ -1950,6 +2180,14 @@
     <SubClassOf>
         <Class IRI="#OpticalFiberMedium"/>
         <Class IRI="#CableMedium"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#PhysicalAsset"/>
+        <Class IRI="#CommunicationEntity"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#PhysicalTermination"/>
+        <Class IRI="#PhysicalAsset"/>
     </SubClassOf>
     <SubClassOf>
         <Class IRI="#Platform"/>
@@ -2041,21 +2279,6 @@
         <Class IRI="#UnderwaterStation"/>
     </SubClassOf>
     <SubClassOf>
-        <Class IRI="#UnderwaterWirelessAcousticCommunicationTechnology"/>
-        <Class IRI="#AcousticCommunicationTechnology"/>
-    </SubClassOf>
-    <SubClassOf>
-        <Class IRI="#UnderwaterWirelessAcousticCommunicationTechnology"/>
-        <Class IRI="#UnderwaterWirelessCommunicationTechnology"/>
-    </SubClassOf>
-    <SubClassOf>
-        <Class IRI="#UnderwaterWirelessAcousticCommunicationTechnology"/>
-        <ObjectSomeValuesFrom>
-            <ObjectProperty IRI="#usesCommunicationChannelType"/>
-            <Class IRI="#UnderwaterAcousticCommunicationChannel"/>
-        </ObjectSomeValuesFrom>
-    </SubClassOf>
-    <SubClassOf>
         <Class IRI="#UnmannedVehicle"/>
         <Class IRI="#Vehicle"/>
     </SubClassOf>
@@ -2121,28 +2344,88 @@
         <NamedIndividual IRI="#AutonomousControlMode"/>
     </ClassAssertion>
     <ClassAssertion>
+        <Class IRI="#IncidentType"/>
+        <NamedIndividual IRI="#CableCut"/>
+    </ClassAssertion>
+    <ClassAssertion>
         <Class IRI="#NetworkRole"/>
         <NamedIndividual IRI="#ClusterHeadRole"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#SecurityState"/>
+        <NamedIndividual IRI="#ConfirmedCompromise"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#DependencyType"/>
+        <NamedIndividual IRI="#ControlDependency"/>
     </ClassAssertion>
     <ClassAssertion>
         <Class IRI="#NetworkRole"/>
         <NamedIndividual IRI="#CoordinatorRole"/>
     </ClassAssertion>
     <ClassAssertion>
+        <Class IRI="#DependencyType"/>
+        <NamedIndividual IRI="#DataTransport"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#OperationalState"/>
+        <NamedIndividual IRI="#Degraded"/>
+    </ClassAssertion>
+    <ClassAssertion>
         <Class IRI="#NetworkRole"/>
         <NamedIndividual IRI="#EdgeProcessingRole"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#OperationalState"/>
+        <NamedIndividual IRI="#Failed"/>
     </ClassAssertion>
     <ClassAssertion>
         <Class IRI="#NetworkRole"/>
         <NamedIndividual IRI="#GatewayRole"/>
     </ClassAssertion>
     <ClassAssertion>
+        <Class IRI="#IncidentType"/>
+        <NamedIndividual IRI="#Intrusion"/>
+    </ClassAssertion>
+    <ClassAssertion>
         <Class IRI="#OperatingDomain"/>
         <NamedIndividual IRI="#LandDomain"/>
     </ClassAssertion>
     <ClassAssertion>
+        <Class IRI="#IncidentType"/>
+        <NamedIndividual IRI="#LinkDisruption"/>
+    </ClassAssertion>
+    <ClassAssertion>
         <Class IRI="#ControlMode"/>
         <NamedIndividual IRI="#ManualControlMode"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#SecurityState"/>
+        <NamedIndividual IRI="#NoCompromiseKnown"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#IncidentType"/>
+        <NamedIndividual IRI="#NodeFailure"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#OperationalState"/>
+        <NamedIndividual IRI="#Operational"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#DependencyType"/>
+        <NamedIndividual IRI="#PhysicalAttachment"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#IncidentType"/>
+        <NamedIndividual IRI="#PhysicalDamage"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#DependencyType"/>
+        <NamedIndividual IRI="#PowerSupply"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#ReachabilityStatus"/>
+        <NamedIndividual IRI="#Reachable"/>
     </ClassAssertion>
     <ClassAssertion>
         <Class IRI="#NetworkRole"/>
@@ -2181,8 +2464,32 @@
         <NamedIndividual IRI="#SurfaceDomain"/>
     </ClassAssertion>
     <ClassAssertion>
+        <Class IRI="#SecurityState"/>
+        <NamedIndividual IRI="#SuspectedCompromise"/>
+    </ClassAssertion>
+    <ClassAssertion>
         <Class IRI="#OperatingDomain"/>
         <NamedIndividual IRI="#UnderwaterDomain"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#OperationalState"/>
+        <NamedIndividual IRI="#UnknownCondition"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#ReachabilityStatus"/>
+        <NamedIndividual IRI="#UnknownReachability"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#SecurityState"/>
+        <NamedIndividual IRI="#UnknownSecurityState"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#ReachabilityStatus"/>
+        <NamedIndividual IRI="#Unreachable"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#IncidentType"/>
+        <NamedIndividual IRI="#UnusualBehavior"/>
     </ClassAssertion>
     <DifferentIndividuals>
         <NamedIndividual IRI="#ActuatorRole"/>
@@ -2210,6 +2517,27 @@
         <NamedIndividual IRI="#ManualControlMode"/>
         <NamedIndividual IRI="#RemoteOperationMode"/>
     </DifferentIndividuals>
+    <DifferentIndividuals>
+        <NamedIndividual IRI="#ConfirmedCompromise"/>
+        <NamedIndividual IRI="#NoCompromiseKnown"/>
+        <NamedIndividual IRI="#SuspectedCompromise"/>
+        <NamedIndividual IRI="#UnknownSecurityState"/>
+    </DifferentIndividuals>
+    <DifferentIndividuals>
+        <NamedIndividual IRI="#Degraded"/>
+        <NamedIndividual IRI="#Failed"/>
+        <NamedIndividual IRI="#Operational"/>
+        <NamedIndividual IRI="#UnknownCondition"/>
+    </DifferentIndividuals>
+    <DifferentIndividuals>
+        <NamedIndividual IRI="#Reachable"/>
+        <NamedIndividual IRI="#UnknownReachability"/>
+        <NamedIndividual IRI="#Unreachable"/>
+    </DifferentIndividuals>
+    <SubObjectPropertyOf>
+        <ObjectProperty IRI="#hasActiveRoute"/>
+        <ObjectProperty IRI="#hasCandidateRoute"/>
+    </SubObjectPropertyOf>
     <SubObjectPropertyOf>
         <ObjectProperty IRI="#hasCommunicationInterface"/>
         <ObjectProperty abbreviatedIRI="ssn:hasSubSystem"/>
@@ -2295,6 +2623,10 @@
         <ObjectProperty IRI="#performsOperation"/>
     </InverseObjectProperties>
     <ObjectPropertyDomain>
+        <ObjectProperty IRI="#affectedEntity"/>
+        <Class IRI="#ImpactAssessment"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyDomain>
         <ObjectProperty IRI="#aggregatesDataFrom"/>
         <Class IRI="#NetworkNode"/>
     </ObjectPropertyDomain>
@@ -2303,12 +2635,28 @@
         <Class IRI="#NetworkNode"/>
     </ObjectPropertyDomain>
     <ObjectPropertyDomain>
+        <ObjectProperty IRI="#alertForEntity"/>
+        <Class IRI="#DetectionAlert"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyDomain>
+        <ObjectProperty IRI="#assessmentSource"/>
+        <Class IRI="#ReachabilityAssessment"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyDomain>
+        <ObjectProperty IRI="#assessmentTarget"/>
+        <Class IRI="#ReachabilityAssessment"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyDomain>
         <ObjectProperty IRI="#assignedNode"/>
         <Class IRI="#NetworkRoleAssignment"/>
     </ObjectPropertyDomain>
     <ObjectPropertyDomain>
         <ObjectProperty IRI="#assignedRole"/>
         <Class IRI="#NetworkRoleAssignment"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyDomain>
+        <ObjectProperty IRI="#carriedByCableSegment"/>
+        <Class IRI="#CommunicationLink"/>
     </ObjectPropertyDomain>
     <ObjectPropertyDomain>
         <ObjectProperty IRI="#communicatesWith"/>
@@ -2327,12 +2675,44 @@
         <Class IRI="#Controller"/>
     </ObjectPropertyDomain>
     <ObjectPropertyDomain>
+        <ObjectProperty IRI="#dependencyType"/>
+        <Class IRI="#NetworkDependency"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyDomain>
+        <ObjectProperty IRI="#dependentEntity"/>
+        <Class IRI="#NetworkDependency"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyDomain>
+        <ObjectProperty IRI="#eventTarget"/>
+        <Class IRI="#SimulatedEvent"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyDomain>
+        <ObjectProperty IRI="#eventType"/>
+        <Class IRI="#SimulatedEvent"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyDomain>
+        <ObjectProperty IRI="#flowSourceNode"/>
+        <Class IRI="#DataFlow"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyDomain>
+        <ObjectProperty IRI="#flowTargetNode"/>
+        <Class IRI="#DataFlow"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyDomain>
         <ObjectProperty IRI="#forwardsDataTo"/>
         <Class IRI="#NetworkNode"/>
     </ObjectPropertyDomain>
     <ObjectPropertyDomain>
         <ObjectProperty IRI="#forwardsObservation"/>
         <Class IRI="#NetworkNode"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyDomain>
+        <ObjectProperty IRI="#hasActiveRoute"/>
+        <Class IRI="#DataFlow"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyDomain>
+        <ObjectProperty IRI="#hasCandidateRoute"/>
+        <Class IRI="#DataFlow"/>
     </ObjectPropertyDomain>
     <ObjectPropertyDomain>
         <ObjectProperty IRI="#hasCommunicationInterface"/>
@@ -2375,6 +2755,14 @@
         <Class IRI="#CommunicationNetwork"/>
     </ObjectPropertyDomain>
     <ObjectPropertyDomain>
+        <ObjectProperty IRI="#hasPhysicalTermination"/>
+        <Class IRI="#CableSegment"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyDomain>
+        <ObjectProperty IRI="#hasReachabilityStatus"/>
+        <Class IRI="#ReachabilityAssessment"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyDomain>
         <ObjectProperty IRI="#hasReceivingInterface"/>
         <Class IRI="#CommunicationLink"/>
     </ObjectPropertyDomain>
@@ -2383,12 +2771,28 @@
         <Class IRI="#NetworkNode"/>
     </ObjectPropertyDomain>
     <ObjectPropertyDomain>
+        <ObjectProperty IRI="#hasRouteHop"/>
+        <Class IRI="#CommunicationRoute"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyDomain>
         <ObjectProperty IRI="#hasSubSystem"/>
         <Class abbreviatedIRI="ssn:System"/>
     </ObjectPropertyDomain>
     <ObjectPropertyDomain>
         <ObjectProperty IRI="#hasTransmittingInterface"/>
         <Class IRI="#CommunicationLink"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyDomain>
+        <ObjectProperty IRI="#hopLink"/>
+        <Class IRI="#RouteHop"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyDomain>
+        <ObjectProperty IRI="#impactForAlert"/>
+        <Class IRI="#ImpactAssessment"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyDomain>
+        <ObjectProperty IRI="#impactForEvent"/>
+        <Class IRI="#ImpactAssessment"/>
     </ObjectPropertyDomain>
     <ObjectPropertyDomain>
         <ObjectProperty IRI="#isCommunicationInterfaceOf"/>
@@ -2427,6 +2831,14 @@
         <Class abbreviatedIRI="ssn:System"/>
     </ObjectPropertyDomain>
     <ObjectPropertyDomain>
+        <ObjectProperty IRI="#linkSourceNode"/>
+        <Class IRI="#CommunicationLink"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyDomain>
+        <ObjectProperty IRI="#linkTargetNode"/>
+        <Class IRI="#CommunicationLink"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyDomain>
         <ObjectProperty IRI="#operatesInDomain"/>
         <Class IRI="#VehicleOperation"/>
     </ObjectPropertyDomain>
@@ -2451,8 +2863,24 @@
         <Class IRI="#NetworkNode"/>
     </ObjectPropertyDomain>
     <ObjectPropertyDomain>
+        <ObjectProperty IRI="#requiredEntity"/>
+        <Class IRI="#NetworkDependency"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyDomain>
         <ObjectProperty IRI="#roleInNetwork"/>
         <Class IRI="#NetworkRoleAssignment"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyDomain>
+        <ObjectProperty IRI="#runHasInjectedEvent"/>
+        <Class IRI="#SimulationRun"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyDomain>
+        <ObjectProperty IRI="#simulatedResultState"/>
+        <Class IRI="#SimulatedEvent"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyDomain>
+        <ObjectProperty IRI="#simulatedSecurityState"/>
+        <Class IRI="#SimulatedEvent"/>
     </ObjectPropertyDomain>
     <ObjectPropertyDomain>
         <ObjectProperty IRI="#supportsCommunicationDomain"/>
@@ -2469,6 +2897,10 @@
     <ObjectPropertyDomain>
         <ObjectProperty IRI="#supportsOperatingDomain"/>
         <Class IRI="#Platform"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyDomain>
+        <ObjectProperty IRI="#terminationAtInterface"/>
+        <Class IRI="#PhysicalTermination"/>
     </ObjectPropertyDomain>
     <ObjectPropertyDomain>
         <ObjectProperty IRI="#transmitsObservation"/>
@@ -2507,12 +2939,24 @@
         <Class abbreviatedIRI="sosa:Observation"/>
     </ObjectPropertyRange>
     <ObjectPropertyRange>
+        <ObjectProperty IRI="#assessmentSource"/>
+        <Class IRI="#NetworkNode"/>
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#assessmentTarget"/>
+        <Class IRI="#NetworkNode"/>
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
         <ObjectProperty IRI="#assignedNode"/>
         <Class IRI="#NetworkNode"/>
     </ObjectPropertyRange>
     <ObjectPropertyRange>
         <ObjectProperty IRI="#assignedRole"/>
         <Class IRI="#NetworkRole"/>
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#carriedByCableSegment"/>
+        <Class IRI="#CableSegment"/>
     </ObjectPropertyRange>
     <ObjectPropertyRange>
         <ObjectProperty IRI="#communicatesWith"/>
@@ -2531,12 +2975,36 @@
         <Class IRI="#Vehicle"/>
     </ObjectPropertyRange>
     <ObjectPropertyRange>
+        <ObjectProperty IRI="#dependencyType"/>
+        <Class IRI="#DependencyType"/>
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#eventType"/>
+        <Class IRI="#IncidentType"/>
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#flowSourceNode"/>
+        <Class IRI="#NetworkNode"/>
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#flowTargetNode"/>
+        <Class IRI="#NetworkNode"/>
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
         <ObjectProperty IRI="#forwardsDataTo"/>
         <Class IRI="#NetworkNode"/>
     </ObjectPropertyRange>
     <ObjectPropertyRange>
         <ObjectProperty IRI="#forwardsObservation"/>
         <Class abbreviatedIRI="sosa:Observation"/>
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#hasActiveRoute"/>
+        <Class IRI="#CommunicationRoute"/>
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#hasCandidateRoute"/>
+        <Class IRI="#CommunicationRoute"/>
     </ObjectPropertyRange>
     <ObjectPropertyRange>
         <ObjectProperty IRI="#hasCommunicationInterface"/>
@@ -2579,6 +3047,18 @@
         <Class IRI="#NetworkNode"/>
     </ObjectPropertyRange>
     <ObjectPropertyRange>
+        <ObjectProperty IRI="#hasOperationalState"/>
+        <Class IRI="#OperationalState"/>
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#hasPhysicalTermination"/>
+        <Class IRI="#PhysicalTermination"/>
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#hasReachabilityStatus"/>
+        <Class IRI="#ReachabilityStatus"/>
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
         <ObjectProperty IRI="#hasReceivingInterface"/>
         <Class IRI="#CommunicationInterface"/>
     </ObjectPropertyRange>
@@ -2587,12 +3067,32 @@
         <Class IRI="#NetworkRoleAssignment"/>
     </ObjectPropertyRange>
     <ObjectPropertyRange>
+        <ObjectProperty IRI="#hasRouteHop"/>
+        <Class IRI="#RouteHop"/>
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#hasSecurityState"/>
+        <Class IRI="#SecurityState"/>
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
         <ObjectProperty IRI="#hasSubSystem"/>
         <Class abbreviatedIRI="ssn:System"/>
     </ObjectPropertyRange>
     <ObjectPropertyRange>
         <ObjectProperty IRI="#hasTransmittingInterface"/>
         <Class IRI="#CommunicationInterface"/>
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#hopLink"/>
+        <Class IRI="#CommunicationLink"/>
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#impactForAlert"/>
+        <Class IRI="#DetectionAlert"/>
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#impactForEvent"/>
+        <Class IRI="#SimulatedEvent"/>
     </ObjectPropertyRange>
     <ObjectPropertyRange>
         <ObjectProperty IRI="#isCommunicationInterfaceOf"/>
@@ -2631,6 +3131,14 @@
         <Class abbreviatedIRI="ssn:System"/>
     </ObjectPropertyRange>
     <ObjectPropertyRange>
+        <ObjectProperty IRI="#linkSourceNode"/>
+        <Class IRI="#NetworkNode"/>
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#linkTargetNode"/>
+        <Class IRI="#NetworkNode"/>
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
         <ObjectProperty IRI="#operatesInDomain"/>
         <Class IRI="#OperatingDomain"/>
     </ObjectPropertyRange>
@@ -2659,6 +3167,18 @@
         <Class IRI="#CommunicationNetwork"/>
     </ObjectPropertyRange>
     <ObjectPropertyRange>
+        <ObjectProperty IRI="#runHasInjectedEvent"/>
+        <Class IRI="#SimulatedEvent"/>
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#simulatedResultState"/>
+        <Class IRI="#OperationalState"/>
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#simulatedSecurityState"/>
+        <Class IRI="#SecurityState"/>
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
         <ObjectProperty IRI="#supportsCommunicationDomain"/>
         <Class IRI="#OperatingDomain"/>
     </ObjectPropertyRange>
@@ -2673,6 +3193,10 @@
     <ObjectPropertyRange>
         <ObjectProperty IRI="#supportsOperatingDomain"/>
         <Class IRI="#OperatingDomain"/>
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#terminationAtInterface"/>
+        <Class IRI="#CommunicationInterface"/>
     </ObjectPropertyRange>
     <ObjectPropertyRange>
         <ObjectProperty IRI="#transmitsObservation"/>
@@ -2716,6 +3240,62 @@
         </ObjectPropertyChain>
         <ObjectProperty IRI="#hasNetworkRole"/>
     </SubObjectPropertyOf>
+    <DataPropertyDomain>
+        <DataProperty IRI="#alertRaisedAt"/>
+        <Class IRI="#DetectionAlert"/>
+    </DataPropertyDomain>
+    <DataPropertyDomain>
+        <DataProperty IRI="#assessedAt"/>
+        <Class IRI="#ReachabilityAssessment"/>
+    </DataPropertyDomain>
+    <DataPropertyDomain>
+        <DataProperty IRI="#eventAt"/>
+        <Class IRI="#SimulatedEvent"/>
+    </DataPropertyDomain>
+    <DataPropertyDomain>
+        <DataProperty IRI="#hopIndex"/>
+        <Class IRI="#RouteHop"/>
+    </DataPropertyDomain>
+    <DataPropertyDomain>
+        <DataProperty IRI="#impactAssessedAt"/>
+        <Class IRI="#ImpactAssessment"/>
+    </DataPropertyDomain>
+    <DataPropertyDomain>
+        <DataProperty IRI="#isMandatory"/>
+        <Class IRI="#NetworkDependency"/>
+    </DataPropertyDomain>
+    <DataPropertyDomain>
+        <DataProperty IRI="#routePriority"/>
+        <Class IRI="#CommunicationRoute"/>
+    </DataPropertyDomain>
+    <DataPropertyRange>
+        <DataProperty IRI="#alertRaisedAt"/>
+        <Datatype abbreviatedIRI="xsd:dateTime"/>
+    </DataPropertyRange>
+    <DataPropertyRange>
+        <DataProperty IRI="#assessedAt"/>
+        <Datatype abbreviatedIRI="xsd:dateTime"/>
+    </DataPropertyRange>
+    <DataPropertyRange>
+        <DataProperty IRI="#eventAt"/>
+        <Datatype abbreviatedIRI="xsd:dateTime"/>
+    </DataPropertyRange>
+    <DataPropertyRange>
+        <DataProperty IRI="#hopIndex"/>
+        <Datatype abbreviatedIRI="xsd:positiveInteger"/>
+    </DataPropertyRange>
+    <DataPropertyRange>
+        <DataProperty IRI="#impactAssessedAt"/>
+        <Datatype abbreviatedIRI="xsd:dateTime"/>
+    </DataPropertyRange>
+    <DataPropertyRange>
+        <DataProperty IRI="#isMandatory"/>
+        <Datatype abbreviatedIRI="xsd:boolean"/>
+    </DataPropertyRange>
+    <DataPropertyRange>
+        <DataProperty IRI="#routePriority"/>
+        <Datatype abbreviatedIRI="xsd:positiveInteger"/>
+    </DataPropertyRange>
     <AnnotationAssertion>
         <AnnotationProperty IRI="http://xmlns.com/foaf/0.1/homepage"/>
         <IRI>https://orcid.org/0000-0003-3458-4748</IRI>
@@ -2857,9 +3437,34 @@
         <Literal xml:lang="en">Buoy</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#CableCut</IRI>
+        <Literal xml:lang="en">A physical separation or break in an installed cable segment.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#CableCut</IRI>
+        <Literal xml:lang="en">Cable cut</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#CableMedium</IRI>
+        <Literal xml:lang="en">A type of physical transmission medium used for cable-based communication. Individual installed cable segments are represented by CableSegment.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
         <IRI>#CableMedium</IRI>
         <Literal xml:lang="en">Cable communication medium</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#CableSegment</IRI>
+        <Literal xml:lang="en">An individual installed cable segment, distinct from CableMedium, which describes a type of transmission medium.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#CableSegment</IRI>
+        <Literal xml:lang="en">Cable segment</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
@@ -2948,6 +3553,16 @@
     </AnnotationAssertion>
     <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#CommunicationRoute</IRI>
+        <Literal xml:lang="en">An ordered candidate path of communication links for a data flow.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#CommunicationRoute</IRI>
+        <Literal xml:lang="en">Communication route</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
         <IRI>#CommunicationSystem</IRI>
         <Literal xml:lang="en">A technical SSN system that transmits, receives, processes, or forwards information.</Literal>
     </AnnotationAssertion>
@@ -2965,6 +3580,26 @@
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
         <IRI>#CommunicationTechnology</IRI>
         <Literal xml:lang="en">Communication technology</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#ConfirmedCompromise</IRI>
+        <Literal xml:lang="en">A compromise has been confirmed.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#ConfirmedCompromise</IRI>
+        <Literal xml:lang="en">Confirmed compromise</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#ControlDependency</IRI>
+        <Literal xml:lang="en">A dependency on an entity for control functions.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#ControlDependency</IRI>
+        <Literal xml:lang="en">Control dependency</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
@@ -3017,6 +3652,56 @@
         <Literal xml:lang="en">Copper conductor communication medium</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#DataFlow</IRI>
+        <Literal xml:lang="en">A logical end-to-end data flow with a source and a destination.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#DataFlow</IRI>
+        <Literal xml:lang="en">Data flow</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#DataTransport</IRI>
+        <Literal xml:lang="en">An explicit transport dependency, which may have alternative routes.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#DataTransport</IRI>
+        <Literal xml:lang="en">Data transport dependency</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#Degraded</IRI>
+        <Literal xml:lang="en">The asset remains operational but has a known impairment.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#Degraded</IRI>
+        <Literal xml:lang="en">Degraded</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#DependencyType</IRI>
+        <Literal xml:lang="en">The category of a modeled dependency.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#DependencyType</IRI>
+        <Literal xml:lang="en">Dependency type</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#DetectionAlert</IRI>
+        <Literal xml:lang="en">An alert produced by monitoring or detection logic, independently of injected scenario ground truth.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#DetectionAlert</IRI>
+        <Literal xml:lang="en">Detection alert</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
         <IRI>#EdgeProcessingNode</IRI>
         <Literal xml:lang="en">Edge processing node</Literal>
@@ -3035,6 +3720,16 @@
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
         <IRI>#ElectromagneticCommunicationChannel</IRI>
         <Literal xml:lang="en">Electromagnetic communication channel</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#Failed</IRI>
+        <Literal xml:lang="en">The asset is not performing its intended function.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#Failed</IRI>
+        <Literal xml:lang="en">Failed</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
@@ -3142,6 +3837,26 @@
         <Literal xml:lang="en">Hybrid vehicle</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#ImpactAssessment</IRI>
+        <Literal xml:lang="en">A calculated set of entities affected by an event or alert.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#ImpactAssessment</IRI>
+        <Literal xml:lang="en">Impact assessment</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#IncidentType</IRI>
+        <Literal xml:lang="en">The type of a simulated disturbance, fault, attack or unusual event.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#IncidentType</IRI>
+        <Literal xml:lang="en">Incident type</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
         <IRI>#InfraredCommunicationChannel</IRI>
         <Literal xml:lang="en">Infrared communication channel</Literal>
@@ -3192,6 +3907,16 @@
         <Literal xml:lang="en">Underwater Internet of Things</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#Intrusion</IRI>
+        <Literal xml:lang="en">An unauthorized intrusion or compromise attempt.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#Intrusion</IRI>
+        <Literal xml:lang="en">Intrusion</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
         <IRI>#LAUV</IRI>
         <Literal xml:lang="en">Light autonomous underwater vehicle</Literal>
@@ -3210,6 +3935,16 @@
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
         <IRI>#LandDomain</IRI>
         <Literal xml:lang="en">Land operating domain</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#LinkDisruption</IRI>
+        <Literal xml:lang="en">A loss of communication on a logical link.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#LinkDisruption</IRI>
+        <Literal xml:lang="en">Link disruption</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
@@ -3268,6 +4003,16 @@
     </AnnotationAssertion>
     <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#NetworkDependency</IRI>
+        <Literal xml:lang="en">An explicit dependency of one entity on another, such as power, control or physical attachment.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#NetworkDependency</IRI>
+        <Literal xml:lang="en">Network dependency</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
         <IRI>#NetworkEnabledPlatform</IRI>
         <Literal xml:lang="en">A platform that is associated with at least one logical network node.</Literal>
     </AnnotationAssertion>
@@ -3307,9 +4052,49 @@
         <Literal xml:lang="en">Network role assignment</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#NoCompromiseKnown</IRI>
+        <Literal xml:lang="en">No compromise is currently known; this does not prove that the entity is secure.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#NoCompromiseKnown</IRI>
+        <Literal xml:lang="en">No compromise known</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#NodeFailure</IRI>
+        <Literal xml:lang="en">A failure of a network node.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#NodeFailure</IRI>
+        <Literal xml:lang="en">Node failure</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
         <IRI>#OperatingDomain</IRI>
         <Literal xml:lang="en">Operating domain</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#Operational</IRI>
+        <Literal xml:lang="en">The asset is operating as intended.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#Operational</IRI>
+        <Literal xml:lang="en">Operational</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#OperationalState</IRI>
+        <Literal xml:lang="en">The intrinsic condition of an asset; not its reachability through a network.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#OperationalState</IRI>
+        <Literal xml:lang="en">Operational state</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
@@ -3337,6 +4122,46 @@
         <Literal xml:lang="en">OWC</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#PhysicalAsset</IRI>
+        <Literal xml:lang="en">An individual physical infrastructure asset that can be affected by a failure or incident.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#PhysicalAsset</IRI>
+        <Literal xml:lang="en">Physical asset</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#PhysicalAttachment</IRI>
+        <Literal xml:lang="en">A dependency based on physical attachment or hosting.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#PhysicalAttachment</IRI>
+        <Literal xml:lang="en">Physical attachment</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#PhysicalDamage</IRI>
+        <Literal xml:lang="en">Physical damage to an infrastructure component.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#PhysicalDamage</IRI>
+        <Literal xml:lang="en">Physical damage</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#PhysicalTermination</IRI>
+        <Literal xml:lang="en">An individual physical endpoint or termination of a cable segment.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#PhysicalTermination</IRI>
+        <Literal xml:lang="en">Physical termination</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
         <IRI>#Platform</IRI>
         <Literal xml:lang="en">Platform</Literal>
@@ -3345,6 +4170,16 @@
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
         <IRI>#PlatformCollection</IRI>
         <Literal xml:lang="en">Platform collection</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#PowerSupply</IRI>
+        <Literal xml:lang="en">A dependency on an entity for electrical power.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#PowerSupply</IRI>
+        <Literal xml:lang="en">Power supply</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
@@ -3395,6 +4230,36 @@
         <AnnotationProperty abbreviatedIRI="skos:altLabel"/>
         <IRI>#RadioFrequencyCommunicationTechnology</IRI>
         <Literal xml:lang="en">RF communication</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#ReachabilityAssessment</IRI>
+        <Literal xml:lang="en">A time-stamped assessment of directed network reachability from one node to another.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#ReachabilityAssessment</IRI>
+        <Literal xml:lang="en">Reachability assessment</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#ReachabilityStatus</IRI>
+        <Literal xml:lang="en">A result category for a directed reachability assessment.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#ReachabilityStatus</IRI>
+        <Literal xml:lang="en">Reachability status</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#Reachable</IRI>
+        <Literal xml:lang="en">The target node is reachable from the stated source node.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#Reachable</IRI>
+        <Literal xml:lang="en">Reachable</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
@@ -3468,6 +4333,16 @@
     </AnnotationAssertion>
     <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#RouteHop</IRI>
+        <Literal xml:lang="en">A link occurrence at a defined position in a communication route.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#RouteHop</IRI>
+        <Literal xml:lang="en">Route hop</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
         <IRI>#RouterNode</IRI>
         <Literal xml:lang="en">A node that selects forwarding paths between network nodes or subnetworks.</Literal>
     </AnnotationAssertion>
@@ -3518,6 +4393,16 @@
     </AnnotationAssertion>
     <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#SecurityState</IRI>
+        <Literal xml:lang="en">The current assessment of whether an entity is compromised.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#SecurityState</IRI>
+        <Literal xml:lang="en">Security state</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
         <IRI>#SensorNode</IRI>
         <Literal xml:lang="en">A network node that performs the sensor network role.</Literal>
     </AnnotationAssertion>
@@ -3540,6 +4425,26 @@
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
         <IRI>#ShoreStation</IRI>
         <Literal xml:lang="en">Shore station</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#SimulatedEvent</IRI>
+        <Literal xml:lang="en">A deliberately injected simulated event, representing scenario ground truth.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#SimulatedEvent</IRI>
+        <Literal xml:lang="en">Simulated event</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#SimulationRun</IRI>
+        <Literal xml:lang="en">One execution of a simulation scenario with one or more injected events.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#SimulationRun</IRI>
+        <Literal xml:lang="en">Simulation run</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
@@ -3605,6 +4510,16 @@
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
         <IRI>#SurfaceVehicle</IRI>
         <Literal xml:lang="en">Surface vehicle</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#SuspectedCompromise</IRI>
+        <Literal xml:lang="en">A compromise is suspected but not confirmed.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#SuspectedCompromise</IRI>
+        <Literal xml:lang="en">Suspected compromise</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
@@ -4022,6 +4937,36 @@
         <Literal xml:lang="en">UWSNs</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#UnknownCondition</IRI>
+        <Literal xml:lang="en">The intrinsic operational condition cannot currently be determined.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#UnknownCondition</IRI>
+        <Literal xml:lang="en">Unknown condition</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#UnknownReachability</IRI>
+        <Literal xml:lang="en">The available topology information is insufficient for a reachability decision.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#UnknownReachability</IRI>
+        <Literal xml:lang="en">Unknown reachability</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#UnknownSecurityState</IRI>
+        <Literal xml:lang="en">No sufficient information is available to assess compromise.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#UnknownSecurityState</IRI>
+        <Literal xml:lang="en">Unknown security state</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
         <IRI>#UnmannedVehicle</IRI>
         <Literal xml:lang="en">Unmanned vehicle</Literal>
@@ -4035,6 +4980,26 @@
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
         <IRI>#UnmotorizedVessel</IRI>
         <Literal xml:lang="en">Unmotorized vessel</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#Unreachable</IRI>
+        <Literal xml:lang="en">No usable path to the target exists in the assessed network topology.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#Unreachable</IRI>
+        <Literal xml:lang="en">Unreachable</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#UnusualBehavior</IRI>
+        <Literal xml:lang="en">Observed unusual behavior; by itself it is not evidence of an attack.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#UnusualBehavior</IRI>
+        <Literal xml:lang="en">Unusual behavior</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
@@ -4123,6 +5088,16 @@
     </AnnotationAssertion>
     <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#affectedEntity</IRI>
+        <Literal xml:lang="en">An entity determined to be affected by an event or alert, including nodes, flows or platforms.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#affectedEntity</IRI>
+        <Literal xml:lang="en">affected entity</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
         <IRI>#aggregatesDataFrom</IRI>
         <Literal xml:lang="en">Relates a sink, coordinator, or aggregation node to nodes from which it collects or aggregates data.</Literal>
     </AnnotationAssertion>
@@ -4143,6 +5118,56 @@
     </AnnotationAssertion>
     <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#alertForEntity</IRI>
+        <Literal xml:lang="en">The entity identified by the monitoring or detection alert.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#alertForEntity</IRI>
+        <Literal xml:lang="en">alert for entity</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#alertRaisedAt</IRI>
+        <Literal xml:lang="en">Timestamp at which monitoring or detection raised this alert.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#alertRaisedAt</IRI>
+        <Literal xml:lang="en">alert raised at</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#assessedAt</IRI>
+        <Literal xml:lang="en">Timestamp at which the reachability result was calculated.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#assessedAt</IRI>
+        <Literal xml:lang="en">assessed at</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#assessmentSource</IRI>
+        <Literal xml:lang="en">The source node from which reachability is assessed.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#assessmentSource</IRI>
+        <Literal xml:lang="en">assessment source</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#assessmentTarget</IRI>
+        <Literal xml:lang="en">The destination node whose reachability is assessed.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#assessmentTarget</IRI>
+        <Literal xml:lang="en">assessment target</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
         <IRI>#assignedNode</IRI>
         <Literal xml:lang="en">Identifies the network node participating in a network role assignment.</Literal>
     </AnnotationAssertion>
@@ -4160,6 +5185,16 @@
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
         <IRI>#assignedRole</IRI>
         <Literal xml:lang="en">assigned role</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#carriedByCableSegment</IRI>
+        <Literal xml:lang="en">Relates a logical communication link to the physical cable segment that carries it.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#carriedByCableSegment</IRI>
+        <Literal xml:lang="en">carried by cable segment</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
@@ -4193,6 +5228,76 @@
     </AnnotationAssertion>
     <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#dependencyType</IRI>
+        <Literal xml:lang="en">Classifies the reason for an explicit dependency.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#dependencyType</IRI>
+        <Literal xml:lang="en">dependency type</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#dependentEntity</IRI>
+        <Literal xml:lang="en">The entity that has a dependency.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#dependentEntity</IRI>
+        <Literal xml:lang="en">dependent entity</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#eventAt</IRI>
+        <Literal xml:lang="en">Timestamp at which the simulated event occurred.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#eventAt</IRI>
+        <Literal xml:lang="en">event at</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#eventTarget</IRI>
+        <Literal xml:lang="en">The entity or asset targeted by the simulated event.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#eventTarget</IRI>
+        <Literal xml:lang="en">event target</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#eventType</IRI>
+        <Literal xml:lang="en">Classifies the event that the simulator injected.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#eventType</IRI>
+        <Literal xml:lang="en">event type</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#flowSourceNode</IRI>
+        <Literal xml:lang="en">The node that produces the data flow.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#flowSourceNode</IRI>
+        <Literal xml:lang="en">flow source node</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#flowTargetNode</IRI>
+        <Literal xml:lang="en">The intended destination node of the data flow.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#flowTargetNode</IRI>
+        <Literal xml:lang="en">flow target node</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
         <IRI>#forwardsDataTo</IRI>
         <Literal xml:lang="en">Relates a forwarding network node to another node to which it forwards data.</Literal>
     </AnnotationAssertion>
@@ -4210,6 +5315,26 @@
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
         <IRI>#forwardsObservation</IRI>
         <Literal xml:lang="en">forwards observation</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#hasActiveRoute</IRI>
+        <Literal xml:lang="en">The route currently selected for a data flow; absent if no route is currently usable.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#hasActiveRoute</IRI>
+        <Literal xml:lang="en">has active route</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#hasCandidateRoute</IRI>
+        <Literal xml:lang="en">A possible end-to-end communication route for a data flow.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#hasCandidateRoute</IRI>
+        <Literal xml:lang="en">has candidate route</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
@@ -4235,6 +5360,16 @@
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
         <IRI>#hasControlSystem</IRI>
         <Literal xml:lang="en">has control system</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#hasLink</IRI>
+        <Literal xml:lang="en">Relates a communication network to one of its communication links.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#hasLink</IRI>
+        <Literal xml:lang="en">has link</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
@@ -4278,6 +5413,36 @@
     </AnnotationAssertion>
     <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#hasOperationalState</IRI>
+        <Literal xml:lang="en">Relates an asset or network element to its current intrinsic operational state.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#hasOperationalState</IRI>
+        <Literal xml:lang="en">has operational state</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#hasPhysicalTermination</IRI>
+        <Literal xml:lang="en">Relates an individual cable segment to one of its physical terminations.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#hasPhysicalTermination</IRI>
+        <Literal xml:lang="en">has physical termination</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#hasReachabilityStatus</IRI>
+        <Literal xml:lang="en">The result of the source-to-target reachability assessment.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#hasReachabilityStatus</IRI>
+        <Literal xml:lang="en">has reachability status</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
         <IRI>#hasReceivingInterface</IRI>
         <Literal xml:lang="en">Relates a communication link to a communication interface acting as a receiver for that link.</Literal>
     </AnnotationAssertion>
@@ -4297,6 +5462,26 @@
         <Literal xml:lang="en">has role assignment</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#hasRouteHop</IRI>
+        <Literal xml:lang="en">Relates a route to a link occurrence in that route.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#hasRouteHop</IRI>
+        <Literal xml:lang="en">has route hop</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#hasSecurityState</IRI>
+        <Literal xml:lang="en">Relates an entity to its current security assessment, independently of its operational state.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#hasSecurityState</IRI>
+        <Literal xml:lang="en">has security state</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
         <IRI>#hasSubSystem</IRI>
         <Literal xml:lang="en">has subsystem</Literal>
@@ -4310,6 +5495,56 @@
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
         <IRI>#hasTransmittingInterface</IRI>
         <Literal xml:lang="en">has transmitting interface</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#hopIndex</IRI>
+        <Literal xml:lang="en">One-based position of this route hop within its route; uniqueness is checked by the application.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#hopIndex</IRI>
+        <Literal xml:lang="en">hop index</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#hopLink</IRI>
+        <Literal xml:lang="en">The communication link traversed by this route hop.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#hopLink</IRI>
+        <Literal xml:lang="en">hop link</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#impactAssessedAt</IRI>
+        <Literal xml:lang="en">Timestamp of the impact calculation.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#impactAssessedAt</IRI>
+        <Literal xml:lang="en">impact assessed at</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#impactForAlert</IRI>
+        <Literal xml:lang="en">An impact assessment calculated for a detection alert.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#impactForAlert</IRI>
+        <Literal xml:lang="en">impact for alert</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#impactForEvent</IRI>
+        <Literal xml:lang="en">An impact assessment calculated for an injected event.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#impactForEvent</IRI>
+        <Literal xml:lang="en">impact for event</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
@@ -4335,6 +5570,26 @@
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
         <IRI>#isControlSystemOf</IRI>
         <Literal xml:lang="en">is control system of</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#isLinkOfNetwork</IRI>
+        <Literal xml:lang="en">Relates a communication link to a communication network of which it is a part.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#isLinkOfNetwork</IRI>
+        <Literal xml:lang="en">is link of network</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#isMandatory</IRI>
+        <Literal xml:lang="en">Whether the listed dependency is strictly required; routing alternatives must still be analyzed separately.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#isMandatory</IRI>
+        <Literal xml:lang="en">is mandatory</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
@@ -4365,6 +5620,26 @@
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
         <IRI>#isSubsystemOf</IRI>
         <Literal xml:lang="en">is subsystem of</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#linkSourceNode</IRI>
+        <Literal xml:lang="en">Materialized source node of a directed link; must agree with its transmitting interface.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#linkSourceNode</IRI>
+        <Literal xml:lang="en">link source node</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#linkTargetNode</IRI>
+        <Literal xml:lang="en">Materialized destination node of a directed link; must agree with its receiving interface.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#linkTargetNode</IRI>
+        <Literal xml:lang="en">link target node</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
@@ -4413,6 +5688,16 @@
     </AnnotationAssertion>
     <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#requiredEntity</IRI>
+        <Literal xml:lang="en">The entity or asset on which another entity depends.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#requiredEntity</IRI>
+        <Literal xml:lang="en">required entity</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
         <IRI>#roleInNetwork</IRI>
         <Literal xml:lang="en">Identifies the communication network that provides the context for a network role assignment.</Literal>
     </AnnotationAssertion>
@@ -4420,6 +5705,46 @@
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
         <IRI>#roleInNetwork</IRI>
         <Literal xml:lang="en">role in network</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#routePriority</IRI>
+        <Literal xml:lang="en">Route preference: 1 is preferred, higher values are fallback choices, provided they are usable.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#routePriority</IRI>
+        <Literal xml:lang="en">route priority</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#runHasInjectedEvent</IRI>
+        <Literal xml:lang="en">Associates a simulation run with its deliberately injected event.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#runHasInjectedEvent</IRI>
+        <Literal xml:lang="en">run has injected event</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#simulatedResultState</IRI>
+        <Literal xml:lang="en">The intrinsic operational state injected as a result of this event, when applicable.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#simulatedResultState</IRI>
+        <Literal xml:lang="en">simulated result state</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#simulatedSecurityState</IRI>
+        <Literal xml:lang="en">The security state injected as a result of this event, when applicable.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#simulatedSecurityState</IRI>
+        <Literal xml:lang="en">simulated security state</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
@@ -4442,9 +5767,24 @@
         <Literal xml:lang="en">supports control mode</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#supportsOperatingDomain</IRI>
+        <Literal xml:lang="en">Relates a platform to an operating domain in which it is designed or capable of operating.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
         <IRI>#supportsOperatingDomain</IRI>
         <Literal xml:lang="en">supports operating domain</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#terminationAtInterface</IRI>
+        <Literal xml:lang="en">Links a cable termination to the communication interface at that endpoint.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#terminationAtInterface</IRI>
+        <Literal xml:lang="en">termination at interface</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
