@@ -1,0 +1,15 @@
+.env
+.env.*
+!.env.example
+node_modules/
+*.log
+__pycache__/
+*.pyc
+.venv/
+
+# Node-RED user data and encrypted credentials from local runs
+/node-red/state/
+/node-red/flows_cred.json
+
+# Local Fuseki database if mounted inside the checkout
+/fuseki/databases/

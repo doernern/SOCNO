@@ -1,0 +1,330 @@
+<div ref="fullscreenRoot" class="socno-root" lang="en">
+    <header class="socno-header">
+      <div>
+        <div class="socno-eyebrow">SEASEC / KNOWLEDGE GRAPH LAB</div>
+        <h1>SOCNO Simulator</h1>
+        <p>Network topology, dependencies and failure simulation</p>
+      </div>
+      <div class="socno-actions">
+        <span class="socno-server" :class="error ? 'warn' : ''">{{ error ? '● ERROR' : (loading ? '● CONNECTING' : '● FUSEKI READY') }}</span>
+        <button class="btn socno-btn" @click="refresh" :disabled="busy">Refresh</button>
+        <button class="btn socno-btn socno-danger-outline" @click="reset" :disabled="busy">Reset simulation</button>
+        <button class="btn socno-btn socno-danger-outline" @click="restoreExample" :disabled="busy">Restore example KG</button>
+        <button class="btn socno-btn" @click="exportScenario" :disabled="busy">Export scenario</button>
+        <button class="btn socno-btn" @click="$refs.scenarioFile.click()" :disabled="busy">Import scenario</button>
+        <input ref="scenarioFile" type="file" hidden accept=".trig,application/trig" @change="importScenario($event.target)" />
+      </div>
+    </header>
+
+    <div v-if="error" role="alert" class="alert alert-danger socno-message socno-message-error">{{ error }}</div>
+    <div v-if="notice" role="status" class="alert alert-info socno-message socno-message-info">{{ notice }}</div>
+
+    <div class="socno-stats" v-if="state">
+      <div class="socno-stat"><div class="socno-stat-label">Network nodes</div><div class="socno-stat-value">{{ state.counts.nodes }}</div></div>
+      <div class="socno-stat"><div class="socno-stat-label">Communication links</div><div class="socno-stat-value">{{ state.counts.links }}</div></div>
+      <div class="socno-stat"><div class="socno-stat-label">Disconnected flows</div><div class="socno-stat-value" :class="{'socno-text-danger': state.counts.disconnectedFlows > 0}">{{ state.counts.disconnectedFlows }}</div></div>
+      <div class="socno-stat"><div class="socno-stat-label">Flows on backup</div><div class="socno-stat-value" :class="{'socno-text-success': state.counts.reroutedFlows > 0}">{{ state.counts.reroutedFlows }}</div></div>
+    </div>
+
+    <nav class="socno-tabs" aria-label="Simulator views">
+      <button v-for="item in tabs" :key="item.key" :class="{'socno-active':tab === item.key}" :aria-current="tab === item.key ? 'page' : undefined" @click="changeTab(item.key)">{{ item.label }}</button>
+    </nav>
+
+    <section v-if="tab === 'topology'" ref="topologyPanel" class="socno-two-col fullscreen-workspace">
+      <div class="card socno-card socno-graph-card">
+        <div class="socno-card-head"><div><h2>Network topology</h2><p>Directed links, physical cables and platforms</p></div></div>
+        <div class="topology-key" aria-label="Topology legend">
+          <div><strong>Selected flow</strong><span><i class="key-path active"></i>Active path</span><span><i class="key-path alternative"></i>Alternative path</span><span><i class="key-path inactive"></i>Available link on a disconnected path</span><span><i class="key-path disconnected"></i>Unavailable link on a disconnected path</span></div>
+          <div><strong>Instances</strong><span><i class="key-node"></i>Network node</span><span><i class="key-node platform"></i>Platform</span><span><i class="key-node cable"></i>Cable segment</span><span><i class="key-node failed"></i>Failed instance</span></div>
+          <div><strong>Event target</strong><span><i class="key-event failure"></i>Operational failure</span><span><i class="key-event security"></i>Suspected intrusion</span><span><i class="key-event observation"></i>Unusual behaviour</span></div>
+          <div><strong>Links &amp; relationships</strong><span><i class="key-line"></i>Available link</span><span><i class="key-line failed"></i>Unavailable link</span><span><i class="key-line cable"></i>Physical cable (Cable for …)</span><span><i class="key-line host"></i>Hosting (hasNetworkNode)</span><span><i class="key-line dependency"></i>Mandatory dependency</span><span><i class="key-line optional"></i>Optional dependency (e.g. DataTransport)</span><span v-if="showCommunication"><i class="key-line media"></i>Communication technology, channel or medium relationship</span></div>
+        </div>
+        <div class="socno-graph-tools">
+          <label>Highlight flow <select class="form-select" v-model="selectedFlowId" @change="renderGraph"><option value="">Entire network</option><option v-for="flow in flows" :key="flow.id" :value="flow.id">{{ flow.label }}</option></select></label>
+          <label>Highlight network <select class="form-select" v-model="topologyNetwork" @change="renderGraph"><option value="">All networks</option><option v-for="n in networks" :key="n.id" :value="n.id">{{n.label}}</option></select></label>
+          <label class="layer-toggle"><input class="form-check-input" type="checkbox" v-model="showSupport" @change="renderGraph" /> Cables, platforms &amp; dependencies</label>
+          <label class="layer-toggle"><input class="form-check-input" type="checkbox" v-model="showCommunication" @change="renderGraph" /> Technologies, channels &amp; media</label>
+          <div class="topology-actions"><button class="btn socno-btn socno-small" @click="fitGraph">Fit to view</button><button class="btn socno-btn socno-small" @click="toggleFullscreen()">{{ fullscreenPanel === 'topologyPanel' ? 'Exit fullscreen' : 'Fullscreen' }}</button></div>
+        </div>
+        <div ref="graph" title="Scroll to zoom at the pointer. Drag to pan. Shift-scroll moves horizontally." class="socno-graph" @wheel.capture.prevent.stop="wheelCanvas($event,true)"><div v-if="!graphReady" class="socno-graph-placeholder">Loading topology…</div></div>
+        <p v-if="flows.find(f=>f.id===selectedFlowId)?.status==='unreachable'" class="socno-hint">Disconnected flow · Showing the configured paths and any available endpoints.</p>
+        <div class="socno-hint">Select a node, cable or link to inspect it. Dotted lines show the physical cable supporting each link.</div>
+      </div>
+      <div class="socno-sidebar fullscreen-overlay" :class="{'fs-folded':overlayCollapsed}">
+        <button v-if="fullscreenPanel" class="btn socno-btn fs-toggle" :aria-expanded="!overlayCollapsed" @click="overlayCollapsed=!overlayCollapsed">{{overlayCollapsed ? 'Show inspector' : 'Hide inspector'}}</button>
+        <div class="card socno-card"><div class="socno-card-head"><h2>Inspector</h2></div>
+          <div v-if="selected" class="socno-selected">
+            <div class="socno-item-type">{{ selected.type }} <small>rdf:type</small></div>
+            <h3>{{ selected.label }}</h3><p>{{ selected.description || 'No description' }}</p>
+            <dl><dt>Operational state <small>hasOperationalState</small></dt><dd><span :class="'socno-pill ' + stateClass(selected.status)">{{ translateState(selected.status) }}</span>
+              <span v-if="selectedOperationalEvent"> · {{eventName(selectedOperationalEvent.type)}}</span>
+              <small v-else-if="selected.status==='Failed'">No simulated state change recorded for this failure.</small>
+            </dd>
+            <template v-if="selectedLinkIssues.length"><dt>Link availability</dt><dd><ul class="mb-0 ps-3"><li v-for="issue in selectedLinkIssues" :key="issue">{{issue}}</li></ul></dd></template>
+            <template v-if="memberships.has(selected.id)"><dt>Member of <small>hasNode / hasLink</small></dt><dd>{{memberships.get(selected.id).map(labelFor).join(', ')}}</dd></template><dt>Security state <small>hasSecurityState</small></dt><dd>{{ selected.security }}</dd><template v-if="selected.cable"><dt>Physical cable <small>carriedByCableSegment</small></dt><dd>{{ labelFor(selected.cable) }}</dd></template><template v-if="selected.source"><dt>Source <small>{{selected.type==='DataFlow' ? 'flowSourceNode' : 'linkSourceNode'}}</small></dt><dd>{{ labelFor(selected.source) }}</dd><dt>Target <small>{{selected.type==='DataFlow' ? 'flowTargetNode' : 'linkTargetNode'}}</small></dt><dd>{{ labelFor(selected.target) }}</dd></template></dl>
+            <div v-if="selectedEvents.length" class="socno-connected"><strong>Events targeting this instance</strong>
+              <div v-for="ev in selectedEvents" :key="ev.id"><b>{{eventName(ev.type)}}</b> · {{formatDate(ev.timestamp)}}<small v-if="ev.description">{{ev.description}}</small></div>
+            </div>
+            <div v-if="selected.type === 'CableSegment'" class="socno-connected"><strong>Links carried by this cable <small>carriedByCableSegment</small></strong><small v-for="l in cableLinks(selected.id)" :key="l.id">⟶ {{l.label}}</small><small v-if="!cableLinks(selected.id).length">No links assigned</small><strong>Dependent flows</strong><small v-for="f in cableFlows(selected.id)" :key="f.id">⟶ {{f.label}} ({{flowStatusName(f.status)}})</small><small v-if="!cableFlows(selected.id).length">No dependent flows</small></div>
+            <button v-if="selected.catalog" class="btn socno-btn socno-full" @click="editItem(selected)">Edit in Instance Catalog</button>
+            <button v-if="simulationItems.some(e=>e.id===selected.id)" class="btn socno-btn socno-primary socno-full" @click="chooseAttackTarget(selected.id)">Use in simulation</button>
+          </div><p v-else class="socno-muted">Select an element in the diagram to see its details.</p>
+        </div>
+        <div class="card socno-card"><h2>Platforms by operating domain</h2><p class="socno-muted">Resources are filtered by operating domain. Capability, distance and location are outside this model.</p>
+          <label class="socno-field">Operating domain <small>supportsOperatingDomain</small><select class="form-select" v-model="domainFilter"><option value="">All operating domains</option><option v-for="domain in domains" :value="domain" :key="domain">{{ domain }}</option></select></label>
+          <div class="socno-resource" v-for="vehicle in filteredVehicles" :key="vehicle.id"><span class="socno-resource-icon">{{ vehicle.types.includes('Buoy') ? '◉' : '▣' }}</span><div><b>{{vehicle.label}}</b><small>{{ vehicle.type }} · {{ (vehicle.operatingDomains || []).join(', ') || 'No domain assigned' }}</small></div><span :class="'socno-pill ' + stateClass(vehicle.status)">{{translateState(vehicle.status)}}</span></div>
+          <p v-if="filteredVehicles.length === 0" class="socno-muted">No matching resources.</p>
+        </div>
+      </div>
+    </section>
+
+    <section v-else-if="tab === 'entities' || simulating" aria-label="Graph workspace">
+      <nav v-if="!simulating" class="author-tabs" aria-label="Instance tools">
+        <button v-for="tool in tools" :key="tool" :aria-pressed="workspace === tool" @click="workspace = tool">{{ tool }}</button>
+      </nav>
+      <div ref="networkPanel" class="author-layout fullscreen-workspace" :class="{'with-catalog': !simulating && workspace === 'Catalog', 'with-network': simulating || workspace === 'Network'}">
+        <aside v-if="!simulating && workspace === 'Catalog'" class="concept-nav socno-card" aria-label="Concepts">
+          <label class="socno-field catalog-search">Find a concept<input class="form-control" v-model="conceptFilter" type="search" placeholder="Class name" /></label>
+          <p v-if="!filteredGroups.length" class="empty-list">No matching classes.</p>
+          <div v-for="group in filteredGroups" :key="group.name" class="concept-group">
+            <h3><button class="group-toggle" type="button" :aria-expanded="!collapsedGroups[group.name]" @click="collapsedGroups[group.name]=!collapsedGroups[group.name]">{{group.name}} <span aria-hidden="true">{{collapsedGroups[group.name] ? '▸' : '▾'}}</span></button></h3>
+            <button v-for="type in group.types" v-show="!collapsedGroups[group.name]" :key="type" :aria-pressed="concept === type" @click="selectConcept(type)">
+              <span>{{ words(type) }}</span><span class="concept-count">{{ instancesOf(type).length }}</span>
+            </button>
+          </div>
+        </aside>
+        <section v-if="simulating || workspace === 'Network'" class="card socno-card network-editor">
+          <h2>{{ simulating ? 'Simulation network' : 'Network editor' }}</h2>
+          <div v-if="!simulating" class="author-tabs net-tools" aria-label="Graph editing mode">
+            <button v-for="mode in Object.keys(modeDescriptions)" :key="mode" type="button" :aria-pressed="networkMode === mode" @click="setNetworkMode(mode)">{{mode}}</button>
+          </div>
+          <p v-if="!simulating" class="socno-muted">{{modeDescriptions[networkMode]}}</p>
+          <div class="net-layout" :class="{'simulation-canvas':simulating}">
+            <aside v-if="!simulating" class="net-palette"><label class="socno-field">Catalog instances<input type="search" v-model="paletteFilter" placeholder="Find an instance" /></label>
+              <p class="socno-muted">{{ palette.length ? 'Drag onto the canvas or click to place.' : (paletteFilter ? 'No matching unplaced instances.' : 'All instances for this mode are on the canvas.') }}</p>
+              <div class="net-palette-items"><button v-for="e in palette" :key="e.id" type="button" draggable="true" @dragstart="startPaletteDrag($event,e.id)" @click="placeInstance(e.id)">
+                <strong>{{e.label}}</strong><small>{{words(e.type)}}</small></button></div>
+            </aside>
+            <div class="net-stage" title="Scroll to zoom at the pointer. Drag to pan. Shift-scroll moves horizontally.">
+              <div class="net-controls"><button v-if="simulating && fullscreenPanel" type="button" class="btn socno-btn socno-small" @click="changeTab('topology')">Topology</button><button class="btn socno-btn socno-small" @click="fitNetwork">Fit to view</button><button class="btn socno-btn socno-small" @click="toggleFullscreen()">{{ fullscreenPanel === 'networkPanel' ? 'Exit fullscreen' : 'Fullscreen' }}</button></div>
+              <div v-if="!simulating" class="net-state-legend" aria-label="Network editing states"><span class="available">Selectable</span><span class="existing">Already connected</span><span class="selected">Selected</span></div>
+              <div v-if="simulating" class="sim-legend" role="group" aria-label="Target legend"><span class="eligible">Eligible target</span><span class="selected">Selected target</span><span class="past">Target in event history</span></div>
+              <svg ref="networkCanvas" class="net-canvas" :view-box.camel="camera.join(' ')" role="group" :aria-label="simulating ? 'Simulation targets' : 'Editable network topology'" @wheel.prevent="wheelCanvas($event,false)" @dragover.prevent @drop.prevent="dropInstance" @pointerdown="beginPan" @pointermove="moveNetworkPointer" @pointerup="endNetworkPointer" @lostpointercapture="draggingGraph = null" @pointercancel="draggingGraph = null">
+                <defs><marker id="net-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="context-stroke"/></marker></defs>
+                <g v-for="e in boardEdges" :key="e.key" tabindex="0" role="button" :aria-label="e.label" @keydown.enter.prevent="pickGraphEdge(e)" @keydown.space.prevent="pickGraphEdge(e)" :class="['net-edge',e.kind,{chosen:e.chosen}]" @click.stop="pickGraphEdge(e)">
+                  <title>{{e.label}}</title><path :d="e.path" class="edge-hit"/><path :d="e.path" class="edge-line" marker-end="url(#net-arrow)"/>
+                  <text v-if="simulating || ['relationship','dependency'].includes(e.kind)" :x="e.x" :y="e.y">{{e.label}}</text>
+                </g>
+                <g v-for="e in boardItems" :key="e.id" tabindex="0" role="button" :aria-label="e.label" :data-instance="e.id" :transform="'translate('+canvasPositions[e.id].x+' '+canvasPositions[e.id].y+')'" :class="['net-node',simulating ? simulationStyle(e) : editorStyle(e)]" @pointerdown.stop="beginNodeDrag($event,e.id)" @click.stop="!$event.detail && pickGraphItem(e)" @keydown.enter.prevent="pickGraphItem(e)" @keydown.space.prevent="pickGraphItem(e)">
+                  <title>{{e.label}} · {{words(e.type)}}</title><rect x="-68" y="-20" width="136" height="40" rx="7"/><text text-anchor="middle" y="-2">{{shortLabel(e.label)}}</text><text class="node-type" text-anchor="middle" y="12">{{!simulating && networkMode==='Route' && e.id===routeFlow?.source ? 'Source node' : !simulating && networkMode==='Route' && e.id===routeFlow?.target ? 'Target node' : words(e.type)}}</text>
+                </g>
+                <circle v-if="pressPoint" class="net-press" :cx="pressPoint.x" :cy="pressPoint.y" :r="pressPoint.r" />
+              </svg>
+            </div>
+          </div>
+        </section>
+        <div class="author-content fullscreen-overlay" :class="{single: simulating || workspace !== 'Catalog','fs-folded':overlayCollapsed}">
+          <button v-if="fullscreenPanel" class="btn socno-btn fs-toggle" :aria-expanded="!overlayCollapsed" @click="overlayCollapsed=!overlayCollapsed">{{overlayCollapsed ? 'Show editor' : 'Hide editor'}}</button>
+          <div v-if="fullscreenPanel && (error || notice)" role="status" :class="error ? 'alert alert-danger' : 'alert alert-info'">{{error || notice}}</div>
+          <template v-if="simulating">
+            <form class="card socno-card editor-card" @submit.prevent="triggerEvent">
+              <fieldset :disabled="busy">
+                <h2>Simulate an event</h2>
+                <label class="socno-field">Event type <small>eventType</small><select class="form-select" v-model="incident.type" @change="incident.target=''"><option value="">Choose an event type</option><option v-for="t in eventTypes" :value="t" :key="t">{{eventName(t)}}</option></select></label>
+                <p class="socno-field">Target instance <small>eventTarget</small><br>{{incident.target ? labelFor(incident.target) : (incident.type ? 'Select a highlighted instance on the canvas.' : 'Choose an event type first.')}}</p>
+                <p v-if="incident.type" class="socno-hint">{{incidentEffect(incident.type)}}</p>
+                <label class="socno-field">Comment <small>rdfs:comment</small><textarea class="form-control" v-model="incident.description" maxlength="800"></textarea></label>
+                <button class="btn socno-btn socno-primary" type="submit" :disabled="!eligibleTargetIds.has(incident.target)">{{incident.id ? 'Save event changes' : 'Run simulation'}}</button>
+                <button v-if="incident.id" class="btn socno-btn socno-danger-outline" type="button" @click="deleteEvent">Delete event</button>
+                <button v-if="incident.type || incident.id" class="btn socno-btn" type="button" @click="openEvent()">New event</button>
+              </fieldset>
+            </form>
+            <section v-if="savedEvent" class="card socno-card"><h2>Recorded result</h2>
+              <p><strong>{{savedEvent.result?.targetLabel || labelFor(savedEvent.target)}}</strong> · {{eventName(savedEvent.type)}}</p>
+              <template v-if="savedEvent.result">
+                <p v-if="savedEvent.result.property"><small>{{savedEvent.result.property}}</small><br>{{words(savedEvent.result.previous || 'Unspecified')}} → {{words(savedEvent.result.value)}}</p>
+                <p v-else>Observation recorded. No state change.</p>
+                <h3>Affected flows</h3>
+                <p v-if="!savedEvent.result.flows.length">No flow changed its route or route availability.</p>
+                <div v-for="f in savedEvent.result.flows" :key="f.id" class="socno-row"><div><strong>{{f.label}}</strong><small>{{flowStatusName(f.status)}}<template v-if="f.route"> · {{f.route}}</template></small><small v-if="f.lost.length">Lost routes: {{f.lost.join(', ')}}</small></div></div>
+              </template>
+              <p v-else>{{savedEvent.operational || savedEvent.security || 'Observation only'}} · Detailed flow results were not recorded for this event.</p>
+            </section>
+            <section class="card socno-card"><h2>Event history</h2><p v-if="!events.length" class="socno-muted">No events recorded.</p>
+              <button v-for="ev in events" :key="ev.id" class="event-entry" type="button" :disabled="busy" :aria-pressed="incident.id===ev.id" @click="openEvent(incident.id===ev.id ? null : ev)">
+                <strong>{{eventName(ev.type)}} · {{labelFor(ev.target)}}</strong><small>{{formatDate(ev.timestamp)}}</small><span>{{ev.description}}</span>
+              </button>
+            </section>
+          </template>
+          <template v-else>
+          <form ref="catalogForm" class="card socno-card editor-card" @submit.prevent="submitWorkspace">
+            <fieldset :disabled="busy">
+              <template v-if="workspace === 'Catalog'">
+                <h2>{{ editing ? 'Edit' : 'Create' }} {{ words(entity.type) }}</h2>
+                <label v-if="editing && familyTypes.length" class="socno-field">Asserted class <small>rdf:type</small><select class="form-select" v-model="entity.type" @change="changeEditClass"><option v-for="t in familyTypes" :key="t" :value="t">{{ words(t) }}</option></select></label>
+                <p class="socno-muted">Saved in Fuseki under the SOCNO namespace.</p>
+                <label class="socno-field">Instance label <small>rdfs:label</small><input class="form-control" v-model="entity.label" maxlength="120" required /></label>
+                <label class="socno-field">Description <small>rdfs:comment</small><textarea class="form-control" v-model="entity.description" maxlength="800"></textarea></label>
+                <label v-if="isNodeType(entity.type) || entity.type === 'CommunicationLink'" class="socno-field">Network memberships <small>{{ entity.type === 'CommunicationLink' ? 'hasLink' : 'hasNode' }} · network → instance</small>
+                  <select class="form-select" multiple v-model="entity.networks"><option v-for="e in networks" :key="e.id" :value="e.id">{{ e.label }}</option></select>
+                </label>
+                <div v-for="field in classificationFields" :key="field.key" class="catalog-property">
+                  <h3>{{ field.label }}</h3><small>{{ field.key }}</small>
+                  <div class="catalog-options"><label v-for="v in state.catalog.choices[field.key]" :key="v" class="socno-check">
+                    <input class="form-check-input" type="checkbox" :checked="entity.properties[field.key].includes(v) || requiredValue(field.key,v)" :disabled="requiredValue(field.key,v)" @change="toggleValue(field.key,v)" />{{ words(v) }}
+                  </label></div>
+                </div>
+                <label v-if="mediaField" class="socno-field">{{mediaField.label}} <small>{{mediaField.property}}</small><select class="form-select" multiple v-model="entity.mediaRelations[mediaField.property]"><option v-for="item in mediaCandidates" :key="item.id" :value="item.id">{{item.label}}</option></select></label>
+                <p v-if="mediaField && !mediaCandidates.length" class="socno-hint">No compatible instances are available in the catalog.</p>
+                <p v-if="invalidMedia.length" class="socno-hint">Assignments outside the selected class definition: {{invalidMedia.map(labelFor).join(', ')}}. <button type="button" class="btn socno-btn" @click="entity.mediaRelations[mediaField.property]=entity.mediaRelations[mediaField.property].filter(id=>!invalidMedia.includes(id))">Clear incompatible assignments</button></p>
+                <details class="catalog-assertions"><summary>Ontology class definition</summary><p v-for="line in classDefinition" :key="line">{{line}}</p><p v-if="!classDefinition.length">No subclass or equivalence axioms are declared for this class.</p></details>
+                <details v-if="familyTypes.length" class="catalog-assertions"><summary>Additional asserted classes <small>rdf:type</small></summary>
+                  <label class="socno-field">Select known characteristics, such as Unmanned Vehicle or Robot Vehicle.
+                    <select class="form-select" multiple v-model="entity.extraTypes" @change="changeEditClass"><option v-for="t in familyTypes.filter(t => t !== entity.type)" :key="t" :value="t">{{ words(t) }}</option></select>
+                  </label>
+                </details>
+                <div v-if="familyTypes.length" class="socno-event-preview" aria-live="polite"><b>Inferred classes</b> <small>rdf:type</small>
+                  <div>{{ previewText }}</div>
+                </div>
+                <label v-if="entity.type === 'CommunicationLink'" class="socno-field">Supporting cable segment (optional) <small>carriedByCableSegment</small>
+                  <select class="form-select" v-model="entity.cable"><option value="">No cable assigned</option><option v-for="c in cables" :key="c.id" :value="c.id">{{ c.label }}</option></select>
+                </label>
+              </template>
+              <template v-else-if="workspace === 'Network' && networkMode === 'Route'">
+                <h2>Data route</h2>
+                <label class="socno-field">Data flow <small>hasCandidateRoute</small><select class="form-select" v-model="route.flow" @change="selectFlow(route.flow)"><option value="">Choose a flow</option><option v-for="f in flows" :key="f.id" :value="f.id">{{f.label}}</option></select></label>
+                <template v-if="routeFlow">
+                  <label class="socno-field">Candidate route <small>hasCandidateRoute</small><select class="form-select" :value="route.id" @change="loadRoute($event.target.value)"><option value="">New route</option><option v-for="r in routeFlow.routes" :key="r.id" :value="r.id">{{r.label}}</option></select></label>
+                  <div class="socno-form-grid"><label class="socno-field">Route label <small>rdfs:label</small><input class="form-control" v-model="route.label" maxlength="120" required /></label><label class="socno-field">Priority <small>routePriority</small><input class="form-control" v-model.number="route.priority" type="number" required min="1" max="999" /></label></div>
+                  <p class="route-goal">{{labelFor(routeFlow.source)}} → {{labelFor(routeFlow.target)}} <small>flowSourceNode → flowTargetNode</small></p>
+                  <b>Ordered hops</b> <small>hasRouteHop · hopIndex · hopLink</small>
+                  <ol class="hop-list"><li v-for="(id,i) in route.links" :key="i">{{labelFor(id)}} → {{labelFor(linkById.get(id)?.target)}}</li></ol>
+                  <p v-if="route.links.length" class="socno-hint">Click a selected link on the canvas to undo that hop and all later hops.</p>
+                  <button class="btn socno-btn socno-small" type="button" v-if="route.links.length" @click="undoRouteFrom(route.links.length - 1)">Undo last hop</button>
+                  <span v-if="routeComplete" class="connection-result">Destination reached</span>
+                </template>
+              </template>
+              <template v-else-if="workspace === 'Network' && connectionMode">
+                <h2>{{connectionDraft.id ? 'Edit' : 'Create'}} {{networkMode==='Link' ? 'communication link' : 'data flow'}}</h2>
+                <label class="socno-field">{{networkMode==='Link' ? 'Communication link' : 'Data flow'}}<select class="form-select" :value="connectionDraft.id || ''" @change="selectNetworkConnection($event.target.value)"><option value="">New {{networkMode.toLowerCase()}}</option><option v-for="item in (networkMode==='Link' ? links : flows)" :key="item.id" :value="item.id">{{item.label}}</option></select></label>
+                <label class="socno-field">{{networkMode}} label <small>rdfs:label</small><input class="form-control" v-model="connectionDraft.label" maxlength="120" required /></label>
+                <label class="socno-field">Description <small>rdfs:comment</small><textarea class="form-control" v-model="connectionDraft.description" maxlength="800"></textarea></label>
+                <template v-if="networkMode==='Link'">
+                  <label class="socno-field">Network memberships <small>hasLink · network → instance</small><select class="form-select" multiple v-model="connectionDraft.networks"><option v-for="n in networks" :value="n.id" :key="n.id">{{n.label}}</option></select></label>
+                  <label class="socno-field">Supporting cable segment (optional) <small>carriedByCableSegment</small><select class="form-select" v-model="connectionDraft.cable"><option value="">No cable assigned</option><option v-for="c in cables" :value="c.id" :key="c.id">{{c.label}}</option></select></label>
+                </template>
+                <p v-for="side in ['source','target']" :key="side">{{side==='source' ? 'Source' : 'Target'}}: <b>{{labelFor(connectionDraft[side])}}</b> <small>{{endpointProperty(connectionDraft.type,side)}}</small> <button v-if="connectionDraft[side]" type="button" class="btn socno-btn socno-small" @click="chooseEndpoint(side)">Choose another {{side}}</button></p>
+              </template>
+              <template v-else>
+                <h2>{{isDependency ? 'Model dependencies' : 'Connect existing instances'}}</h2>
+                <template v-if="isDependency">
+                  <label class="socno-field">Dependency type <small>dependencyType</small><select class="form-select" v-model="dependency.type"><option v-for="t in dependencyTypes" :key="t" :value="t">{{words(t)}}</option></select></label>
+                  <label class="socno-field">Dependency label <small>rdfs:label</small><input class="form-control" v-model="dependency.label" maxlength="120" placeholder="Use the two instance names" /></label>
+                  <label class="socno-check"><input class="form-check-input" type="checkbox" v-model="dependency.mandatory" /> Mandatory <small>isMandatory</small></label>
+                  <p class="socno-hint">{{dependency.mandatory ? 'Unavailability propagates from the required instance to the dependent instance.' : 'An optional dependency records the association without propagating unavailability.'}}</p>
+                </template>
+                <label v-else class="socno-field">Relationship<select class="form-select" v-model="relation.relation" @change="selectOwner('')"><option v-for="(rule,key) in relationshipOptions" :value="key" :key="key">{{workspace==='Relationships' && rule.endpoint ? rule.left + ' endpoints (' + key + ', ' + key.replace('Source','Target') + ')' : rule.label + ' (' + key + ')'}}</option></select></label>
+                <div v-if="workspace==='Relationships' && endpointSide">
+                  <label class="socno-field">{{ownerTitle}}<select class="form-select" :value="pairedDraft?.id || ''" @change="choosePaired($event.target.value)"><option value="">Select an instance</option><option v-for="e in ownerChoices" :value="e.id" :key="e.id">{{e.label}}</option></select></label>
+                  <div v-if="pairedDraft" class="membership-grid"><div v-for="side in ['source','target']" :key="side"><h3>{{side==='source' ? 'Source node' : 'Target node'}}</h3><small>{{endpointProperty(pairedDraft.type,side)}}</small>
+                    <div class="membership-list"><button type="button" v-for="n in sortedNodes.filter(n=>side==='source' || n.id!==pairedDraft.source)" :key="n.id" :disabled="side==='source' && n.id===pairedDraft.target" :aria-pressed="pairedDraft[side]===n.id" @click="pairedDraft[side]=pairedDraft[side]===n.id ? '' : n.id">{{n.label}}</button></div>
+                  </div></div>
+                  <button v-if="pairedDraft" type="button" class="btn socno-btn socno-primary" @click="savePaired">Save endpoints</button>
+                </div>
+                <div v-else-if="workspace !== 'Network'" class="membership-grid">
+                  <div><h3>{{ownerTitle}}</h3><small>{{isDependency ? 'dependentEntity' : relation.relation + ' · subject'}}</small>
+                    <div class="membership-list"><button v-for="e in ownerChoices" type="button" :key="e.id" :aria-pressed="ownerId===e.id" @click="selectOwner(e.id)">{{e.label}}</button></div>
+                  </div>
+                  <div><h3>{{memberTitle}}</h3><small>{{isDependency ? 'requiredEntity' : relation.relation + ' · object'}}</small>
+                    <p v-if="!ownerId" class="socno-hint">Select an instance on the left.</p>
+                    <div v-else-if="endpointSide" class="membership-list"><button v-for="row in memberRows" :key="row.key" type="button" :aria-pressed="!!row.record" @click="toggleMember(row)">{{row.item.label}}</button></div>
+                    <div v-else class="membership-list"><div v-for="row in memberRows" :key="row.key" class="member-row"><label class="member">
+                      <input class="form-check-input" type="checkbox" :disabled="!!dependencyEdit && isDependency" :checked="!!row.record" @change="toggleMember(row,$event)" /><span>{{row.item.label}}<small v-if="isDependency && row.record">{{row.record.label}} · {{row.record.mandatory ? 'Mandatory' : 'Optional'}}</small></span>
+                    </label><button v-if="isDependency && row.record" type="button" class="btn socno-btn socno-small" @click="startDependencyEdit(row.record)">Edit</button></div><p v-if="!memberRows.length" class="socno-hint">No compatible instances.</p></div>
+                  </div>
+                </div>
+                <template v-else>
+                  <p>{{ownerTitle}}: <b>{{labelFor(ownerId)}}</b> <button type="button" v-if="ownerId" class="btn socno-btn socno-small" @click="chooseEndpoint('source')">Choose another source</button> <small>{{isDependency ? 'dependentEntity' : relation.relation}}</small></p>
+                  <div v-if="graphTarget"><b>{{memberTitle}}: {{labelFor(graphTarget)}}</b> <button type="button" class="btn socno-btn socno-small" @click="chooseEndpoint('target')">Choose another target</button> <small>{{isDependency ? 'requiredEntity' : relation.relation}}</small>
+                    <div v-for="row in memberRows.filter(r=>r.item.id===graphTarget)" :key="row.key" class="net-row">
+                      <span v-if="isDependency && row.record">{{row.record.label}} · {{row.record.mandatory ? 'Mandatory' : 'Optional'}}</span>
+                      <button type="button" class="btn socno-btn"  :disabled="!!dependencyEdit && !row.record" @click="toggleMember(row)">{{row.record ? 'Remove connection' : 'Add connection'}}</button>
+                      <button v-if="isDependency && row.record" type="button" class="btn socno-btn" @click="startDependencyEdit(row.record)">Edit dependency</button>
+                    </div>
+                  </div>
+                </template>
+                <div v-if="isDependency && dependencyEdit" class="net-row"><strong>Editing {{dependencyEdit.label}}</strong><button type="button" class="btn socno-btn" :disabled="!dependency.label.trim()" @click="updateDependency">Save dependency changes</button><button type="button" class="btn socno-btn" @click="finishDependencyEdit">Cancel edit</button></div>
+              </template>
+              <p v-if="catalogEndpoints" class="socno-hint">Select a node in either column. Select it again to clear that endpoint.</p>
+              <div v-if="catalogEndpoints" class="membership-grid">
+                <div v-for="side in ['source','target']" :key="side"><h3>{{side==='source' ? 'Source node' : 'Target node'}}</h3><small>{{endpointProperty(entity.type,side)}}</small>
+                  <div class="membership-list"><button v-for="n in (side==='target' ? sortedNodes.filter(n=>n.id!==entity.source) : sortedNodes)" type="button" :key="n.id" :aria-pressed="entity[side]===n.id" :disabled="entity[side==='source' ? 'target' : 'source']===n.id" @click="entity[side]=entity[side]===n.id ? '' : n.id">{{n.label}}</button></div>
+                </div>
+              </div>
+              <button v-if="workspace === 'Catalog' || (workspace === 'Network' && ['Route','Link','Flow'].includes(networkMode))" type="submit" class="btn socno-btn socno-primary save-action" :disabled="busy || !canSubmit">{{ submitLabel }}</button>
+              <button v-if="workspace === 'Catalog' && editing" type="button" class="btn socno-btn" @click="editing = null">Cancel edit</button>
+            </fieldset>
+          </form>
+          <p v-if="workspace === 'Network'" class="socno-hint network-hint" aria-live="polite">{{networkHint}}</p>
+          <section v-if="workspace === 'Catalog' || networkDetails.length && workspace === 'Network'" ref="inventory" class="card socno-card inventory">
+              <h2 v-if="workspace === 'Network'">Instance details</h2>
+              <h2 v-else>Existing instances <span class="total">{{ visibleEntities.length }}</span></h2>
+              <p v-if="workspace === 'Catalog'" class="socno-muted">{{ words(concept) }} · {{ concept }}</p>
+              <details v-for="item in (workspace === 'Network' ? networkDetails : visibleEntities)" :key="item.id" class="inventory-item" :open="workspace === 'Network' || inspectedInstance === item.id">
+                <summary @click.prevent="workspace === 'Catalog' && (inspectedInstance = inspectedInstance === item.id ? '' : item.id)"><span><strong>{{ item.label }}</strong><small>{{ item.key }}</small></span><span :class="'socno-pill ' + stateClass(item.status)">{{ translateState(item.status) }}</span></summary>
+                <p>{{ item.description || 'No description' }}</p>
+                <p v-if="familyFor(item.type)" class="socno-muted">Classes <small>rdf:type</small> · {{ item.types.filter(t => familyFor(t)).map(words).join(', ') }}</p>
+                <dl v-if="item.catalog" class="instance-properties"><dt>rdf:type</dt><dd>{{ words(item.type) }}</dd>
+                  <template v-for="(values,property) in item.catalog.properties" :key="property"><template v-if="values.length"><dt>{{property}}</dt><dd>{{values.map(words).join(', ')}}</dd></template></template>
+                </dl>
+                <div class="catalog-actions">
+                  <button type="button" class="btn socno-btn socno-small" :disabled="busy" @click="editItem(item)">Edit instance</button>
+                  <button type="button" class="btn socno-btn socno-small socno-danger-outline" :disabled="busy || item.references.length > 0" @click="deleteItem(item)">Delete instance</button>
+                </div>
+                <details v-if="item.references.length" class="catalog-blockers"><summary>Deletion blocked · {{ item.references.length }} references</summary>
+                  <div v-for="r in item.references" :key="r.graph + r.subject + r.predicate + r.object" class="saved-item">
+                    <b>{{ r.subjectLabel }} → {{ r.objectLabel }}</b><small>{{ r.predicate.split('#').pop() }}<template v-if="r.routeLabel"> · {{ r.routeLabel }}</template></small>
+                    <button v-if="removalLabel(r)" class="btn socno-btn socno-small" :disabled="busy" @click="unlinkItem(item,r)">{{ removalLabel(r) }}</button>
+                    <small v-else>{{ r.graph === 'urn:socno:simulation' ? 'This reference belongs to the simulation history. Delete the relevant event in Simulation or reset the history.' : 'Remove this reference in its owning graph.' }}</small>
+                  </div>
+                </details>
+                <div v-if="(workspace === 'Network' || inspectedInstance === item.id) && neighbors.get(item.id)?.length" class="neighbor-list">
+                  <button type="button" v-for="edge in neighbors.get(item.id)" :key="edge.key" class="neighbor-card" @click="browseNeighbor(edge.other)">
+                    <small>{{ edge.direction }} {{ edge.label }}</small><strong>{{ labelFor(edge.other) }}</strong>
+                  </button>
+                </div>
+                <button type="button" class="btn socno-btn socno-small" @click="inspect(item.id)">Open inspector</button>
+              </details>
+              <p v-if="workspace === 'Catalog' && !visibleEntities.length" class="empty-list">No instances of this concept yet.</p>
+          </section>
+          </template>
+        </div>
+      </div>
+    </section>
+
+    <section v-else-if="tab === 'impact'" class="socno-two-col">
+      <div class="card socno-card socno-wide"><div class="socno-card-head"><div><h2>End-to-end data flows</h2><p>Routes are evaluated by connectivity. Link quality and QoS are outside this calculation.</p></div></div>
+        <div v-for="flow in flows" :key="flow.id" class="socno-flow"><div class="socno-flow-head"><div><strong>{{flow.label}}</strong><small>{{labelFor(flow.source)}} → {{labelFor(flow.target)}} · flowSourceNode → flowTargetNode</small></div><span :class="'socno-pill ' + flowClass(flow.status)">{{flowStatusName(flow.status)}}</span></div>
+          <p>{{flowExplanation(flow)}}</p><details><summary>Candidate routes ({{ flow.routes.length }}) <small>hasCandidateRoute</small></summary><div class="socno-routes"><div v-for="r in flow.routes" :key="r.id" :class="['socno-route', {'socno-route-active':flow.activeRoute === r.id}]"><div class="socno-route-head"><span><strong>{{r.label}}</strong> · Priority {{r.priority}} <small>routePriority</small></span><span :class="'socno-pill ' + (r.available ? 'socno-pill-ok' : 'socno-pill-failed')">{{r.available ? 'Available' : 'Disconnected'}}</span></div><small>hasRouteHop · hopIndex · hopLink</small><small>{{ r.hops.map(h => labelFor(h.link)).join('  →  ') }}</small><ul v-if="!r.available"><li v-for="reason in routeIssues(r)" :key="reason">{{reason}}</li></ul></div></div></details>
+        </div>
+        <p v-if="!flows.length" class="socno-muted">Create a data flow and add a route to see its connectivity.</p>
+      </div>
+      <div class="card socno-card"><h2>Impact of the latest event</h2><template v-if="events.length">
+        <strong>{{eventName(events[0].type)}} · {{labelFor(events[0].target)}}</strong><p>{{incidentEffect(events[0].type)}}</p>
+        <p v-if="!events[0].result">No before-and-after comparison was recorded for this event.</p>
+        <p v-else-if="!events[0].result.flows.length">This event did not change a configured flow’s active route or remove an available candidate.</p>
+        <div v-for="f in events[0].result?.flows || []" :key="f.id" class="socno-resource"><div><strong>{{f.label}}</strong><small v-for="name in f.lost" :key="name">Route lost · {{name}}</small><small>{{f.route ? 'Active route · '+f.route : 'No active route'}}</small></div></div>
+        <details v-if="affectedEntities.length"><summary>Instances in the affected area</summary><ul><li v-for="id in affectedEntities" :key="id">{{labelFor(id)}} · {{typeFor(id)}}</li></ul></details>
+      </template><p v-else class="socno-muted">No simulated events.</p></div>
+      <div class="card socno-card"><h2>Unreachable nodes</h2><p class="socno-muted">Nodes with no directed path to at least one configured flow destination.</p><div class="socno-row" v-for="id in unreachableNodes" :key="id"><strong>{{labelFor(id)}}</strong><span class="socno-pill socno-pill-failed">Unreachable</span></div><p v-if="!unreachableNodes.length" class="socno-muted">All evaluated nodes are reachable.</p></div>
+      <div class="card socno-card socno-wide"><h2>Topology alerts</h2><small v-if="alerts.length">rdfs:label · alertForEntity · alertRaisedAt</small><p class="socno-muted">A topology rule raises an alert when a flow becomes unreachable after an event. It uses simulated connectivity as its evidence.</p><div class="socno-row" v-for="a in alerts" :key="a.id"><div><strong>{{a.label}}</strong><small>{{labelFor(a.target)}} · {{formatDate(a.timestamp)}}</small></div><span class="socno-pill socno-pill-attention">Rule-based</span></div><p v-if="!alerts.length" class="socno-muted">No alerts.</p></div>
+    </section>
+    <teleport :to="fullscreenPanel ? $refs.fullscreenRoot : 'body'"><div v-if="confirmMessage" ref="confirmDialog" class="modal socno-confirm-modal" style="position:fixed;inset:0;z-index:3100" tabindex="-1" aria-labelledby="socno-confirm-title">
+      <div class="modal-dialog modal-dialog-centered"><div class="modal-content">
+        <div class="modal-header"><h2 id="socno-confirm-title" class="modal-title">Confirm change</h2></div>
+        <div class="modal-body">{{confirmMessage}}</div>
+        <div class="modal-footer"><button type="button" ref="cancelConfirm" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button><button type="button" class="btn btn-danger" @click="acceptConfirmation">Confirm</button></div>
+      </div></div>
+    </div></teleport>
+    <footer class="socno-footer"><a href="/red/" target="_blank" rel="noopener">Node-RED editor</a> · SOCNO namespace: https://www.w3id.org/SOCNO# · Fuseki Named Graphs · Node-RED Dashboard 2.0 · Model scope excludes geolocation, QoS metrics and SHACL</footer>
+  </div>

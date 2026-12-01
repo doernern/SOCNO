@@ -1,0 +1,5 @@
+SOCNO Docker Simulator
+Dashboard: http://localhost:1880/dashboard/simulator
+Node-RED editor: http://localhost:1880/red
+SPARQL endpoint: http://localhost:3030/socno/query
+Build/start: docker compose up --build -d

@@ -1,0 +1,916 @@
+[
+  {
+    "id": "socno_tab",
+    "type": "tab",
+    "label": "SOCNO – REST & Dashboard",
+    "disabled": false,
+    "info": "Backend: Node-RED Function Nodes call a simulator module in /data/lib/simulator.js. Fuseki stores the SOCNO ontology and scenario data in separate named graphs."
+  },
+  {
+    "id": "socno_ui_base",
+    "type": "ui-base",
+    "name": "SOCNO Simulator",
+    "path": "/dashboard",
+    "includeClientData": true,
+    "acceptsClientConfig": [
+      "ui-template"
+    ],
+    "showPathInSidebar": true,
+    "navigationStyle": "temporary",
+    "titleBarStyle": "fixed"
+  },
+  {
+    "id": "socno_ui_theme",
+    "type": "ui-theme",
+    "name": "SOCNO Deep Atlantic",
+    "colors": {
+      "surface": "#0f2f4a",
+      "primary": "#1f6f8b",
+      "bgPage": "#041426",
+      "groupBg": "#0f2f4a",
+      "groupOutline": "#a7d7e0"
+    },
+    "sizes": {
+      "density": "comfortable",
+      "pagePadding": "12px",
+      "groupGap": "12px",
+      "groupBorderRadius": "10px",
+      "widgetGap": "12px"
+    }
+  },
+  {
+    "id": "socno_ui_page",
+    "type": "ui-page",
+    "name": "Simulator",
+    "ui": "socno_ui_base",
+    "path": "/simulator",
+    "icon": "lan",
+    "layout": "grid",
+    "theme": "socno_ui_theme",
+    "order": 1,
+    "className": "",
+    "visible": "true",
+    "disabled": "false",
+    "breakpoints": [
+      {
+        "name": "Default",
+        "px": 0,
+        "cols": 3
+      },
+      {
+        "name": "Tablet",
+        "px": 576,
+        "cols": 6
+      },
+      {
+        "name": "Small Desktop",
+        "px": 768,
+        "cols": 9
+      },
+      {
+        "name": "Desktop",
+        "px": 1024,
+        "cols": 12
+      }
+    ]
+  },
+  {
+    "id": "socno_ui_group",
+    "type": "ui-group",
+    "name": "SOCNO",
+    "page": "socno_ui_page",
+    "width": "12",
+    "height": "1",
+    "order": 1,
+    "showTitle": false,
+    "className": "",
+    "visible": "true",
+    "disabled": "false"
+  },
+  {
+    "id": "socno_dashboard_reload",
+    "type": "inject",
+    "z": "socno_tab",
+    "name": "Reload dashboard files",
+    "props": [],
+    "repeat": "",
+    "crontab": "",
+    "once": true,
+    "onceDelay": 0.4,
+    "x": 140,
+    "y": 120,
+    "wires": [
+      [
+        "socno_dashboard_source"
+      ]
+    ]
+  },
+  {
+    "id": "socno_dashboard_source",
+    "type": "function",
+    "z": "socno_tab",
+    "name": "Load template, script and style",
+    "func": "msg.ui_update = { format: global.get('loadSocnoDashboard')() };\nreturn msg;",
+    "info": "Reads dashboard/simulator.html, simulator.js and simulator.css from the project mount.",
+    "outputs": 1,
+    "x": 410,
+    "y": 120,
+    "wires": [
+      [
+        "socno_ui_widget"
+      ]
+    ]
+  },
+  {
+    "id": "socno_ui_widget",
+    "type": "ui-template",
+    "z": "socno_tab",
+    "group": "socno_ui_group",
+    "page": "",
+    "ui": "",
+    "name": "SOCNO Simulator UI",
+    "order": 1,
+    "width": "12",
+    "height": "0",
+    "head": "",
+    "format": "<template><p role=\"status\">Loading simulator dashboard…</p></template>",
+    "storeOutMessages": false,
+    "passthru": false,
+    "resendOnRefresh": false,
+    "templateScope": "local",
+    "className": "",
+    "x": 690,
+    "y": 120,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "socno_http_health",
+    "type": "http in",
+    "z": "socno_tab",
+    "name": "GET health",
+    "url": "/api/socno/health",
+    "method": "get",
+    "upload": false,
+    "swaggerDoc": "",
+    "x": 130,
+    "y": 220,
+    "wires": [
+      [
+        "socno_fn_health"
+      ]
+    ]
+  },
+  {
+    "id": "socno_fn_health",
+    "type": "function",
+    "z": "socno_tab",
+    "name": "SOCNO: health",
+    "func": "const svc = global.get('socnoSimulator');\nPromise.resolve().then(() => svc.health()).then(result => {\n    msg.payload = result;\n    msg.statusCode = 200;\n    msg.headers = { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' };\n    node.send(msg);\n    node.done();\n}).catch(error => {\n    msg.statusCode = error.status || 500;\n    msg.payload = { error: error.message || 'Unknown simulator error' };\n    msg.headers = { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' };\n    node.warn(error.message);\n    node.send(msg);\n    node.done();\n});\nreturn null;",
+    "outputs": 1,
+    "timeout": 30,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 365,
+    "y": 220,
+    "wires": [
+      [
+        "socno_response_health"
+      ]
+    ]
+  },
+  {
+    "id": "socno_response_health",
+    "type": "http response",
+    "z": "socno_tab",
+    "name": "JSON",
+    "statusCode": "",
+    "headers": {},
+    "x": 585,
+    "y": 220,
+    "wires": []
+  },
+  {
+    "id": "socno_http_state",
+    "type": "http in",
+    "z": "socno_tab",
+    "name": "GET state",
+    "url": "/api/socno/state",
+    "method": "get",
+    "upload": false,
+    "swaggerDoc": "",
+    "x": 130,
+    "y": 280,
+    "wires": [
+      [
+        "socno_fn_state"
+      ]
+    ]
+  },
+  {
+    "id": "socno_fn_state",
+    "type": "function",
+    "z": "socno_tab",
+    "name": "SOCNO: getState",
+    "func": "const svc = global.get('socnoSimulator');\nPromise.resolve().then(() => svc.getState()).then(result => {\n    msg.payload = result;\n    msg.statusCode = 200;\n    msg.headers = { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' };\n    node.send(msg);\n    node.done();\n}).catch(error => {\n    msg.statusCode = error.status || 500;\n    msg.payload = { error: error.message || 'Unknown simulator error' };\n    msg.headers = { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' };\n    node.warn(error.message);\n    node.send(msg);\n    node.done();\n});\nreturn null;",
+    "outputs": 1,
+    "timeout": 30,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 365,
+    "y": 280,
+    "wires": [
+      [
+        "socno_response_state"
+      ]
+    ]
+  },
+  {
+    "id": "socno_response_state",
+    "type": "http response",
+    "z": "socno_tab",
+    "name": "JSON",
+    "statusCode": "",
+    "headers": {},
+    "x": 585,
+    "y": 280,
+    "wires": []
+  },
+  {
+    "id": "socno_http_entities",
+    "type": "http in",
+    "z": "socno_tab",
+    "name": "POST entities",
+    "url": "/api/socno/entities",
+    "method": "post",
+    "upload": false,
+    "swaggerDoc": "",
+    "x": 130,
+    "y": 340,
+    "wires": [
+      [
+        "socno_fn_entities"
+      ]
+    ]
+  },
+  {
+    "id": "socno_fn_entities",
+    "type": "function",
+    "z": "socno_tab",
+    "name": "SOCNO: addEntity",
+    "func": "const svc = global.get('socnoSimulator');\nPromise.resolve().then(() => svc.addEntity(msg.payload || {})).then(result => {\n    msg.payload = result;\n    msg.statusCode = 200;\n    msg.headers = { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' };\n    node.send(msg);\n    node.done();\n}).catch(error => {\n    msg.statusCode = error.status || 500;\n    msg.payload = { error: error.message || 'Unknown simulator error' };\n    msg.headers = { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' };\n    node.warn(error.message);\n    node.send(msg);\n    node.done();\n});\nreturn null;",
+    "outputs": 1,
+    "timeout": 30,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 365,
+    "y": 340,
+    "wires": [
+      [
+        "socno_response_entities"
+      ]
+    ]
+  },
+  {
+    "id": "socno_response_entities",
+    "type": "http response",
+    "z": "socno_tab",
+    "name": "JSON",
+    "statusCode": "",
+    "headers": {},
+    "x": 585,
+    "y": 340,
+    "wires": []
+  },
+  {
+    "id": "socno_http_routes",
+    "type": "http in",
+    "z": "socno_tab",
+    "name": "POST routes",
+    "url": "/api/socno/routes",
+    "method": "post",
+    "upload": false,
+    "swaggerDoc": "",
+    "x": 130,
+    "y": 400,
+    "wires": [
+      [
+        "socno_fn_routes"
+      ]
+    ]
+  },
+  {
+    "id": "socno_fn_routes",
+    "type": "function",
+    "z": "socno_tab",
+    "name": "SOCNO: addRoute",
+    "func": "const svc = global.get('socnoSimulator');\nPromise.resolve().then(() => svc.addRoute(msg.payload || {})).then(result => {\n    msg.payload = result;\n    msg.statusCode = 200;\n    msg.headers = { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' };\n    node.send(msg);\n    node.done();\n}).catch(error => {\n    msg.statusCode = error.status || 500;\n    msg.payload = { error: error.message || 'Unknown simulator error' };\n    msg.headers = { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' };\n    node.warn(error.message);\n    node.send(msg);\n    node.done();\n});\nreturn null;",
+    "outputs": 1,
+    "timeout": 30,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 365,
+    "y": 400,
+    "wires": [
+      [
+        "socno_response_routes"
+      ]
+    ]
+  },
+  {
+    "id": "socno_response_routes",
+    "type": "http response",
+    "z": "socno_tab",
+    "name": "JSON",
+    "statusCode": "",
+    "headers": {},
+    "x": 585,
+    "y": 400,
+    "wires": []
+  },
+  {
+    "id": "socno_http_dependencies",
+    "type": "http in",
+    "z": "socno_tab",
+    "name": "POST dependencies",
+    "url": "/api/socno/dependencies",
+    "method": "post",
+    "upload": false,
+    "swaggerDoc": "",
+    "x": 130,
+    "y": 460,
+    "wires": [
+      [
+        "socno_fn_dependencies"
+      ]
+    ]
+  },
+  {
+    "id": "socno_fn_dependencies",
+    "type": "function",
+    "z": "socno_tab",
+    "name": "SOCNO: addDependency",
+    "func": "const svc = global.get('socnoSimulator');\nPromise.resolve().then(() => svc.addDependency(msg.payload || {})).then(result => {\n    msg.payload = result;\n    msg.statusCode = 200;\n    msg.headers = { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' };\n    node.send(msg);\n    node.done();\n}).catch(error => {\n    msg.statusCode = error.status || 500;\n    msg.payload = { error: error.message || 'Unknown simulator error' };\n    msg.headers = { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' };\n    node.warn(error.message);\n    node.send(msg);\n    node.done();\n});\nreturn null;",
+    "outputs": 1,
+    "timeout": 30,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 365,
+    "y": 460,
+    "wires": [
+      [
+        "socno_response_dependencies"
+      ]
+    ]
+  },
+  {
+    "id": "socno_response_dependencies",
+    "type": "http response",
+    "z": "socno_tab",
+    "name": "JSON",
+    "statusCode": "",
+    "headers": {},
+    "x": 585,
+    "y": 460,
+    "wires": []
+  },
+  {
+    "id": "socno_http_relations",
+    "type": "http in",
+    "z": "socno_tab",
+    "name": "POST relations",
+    "url": "/api/socno/relations",
+    "method": "post",
+    "upload": false,
+    "swaggerDoc": "",
+    "x": 130,
+    "y": 490,
+    "wires": [
+      [
+        "socno_fn_relations"
+      ]
+    ]
+  },
+  {
+    "id": "socno_fn_relations",
+    "type": "function",
+    "z": "socno_tab",
+    "name": "SOCNO: addRelation",
+    "func": "const svc = global.get('socnoSimulator');\nPromise.resolve().then(() => svc.addRelation(msg.payload || {})).then(result => {\n    msg.payload = result;\n    msg.statusCode = 200;\n    msg.headers = { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' };\n    node.send(msg);\n    node.done();\n}).catch(error => {\n    msg.statusCode = error.status || 500;\n    msg.payload = { error: error.message || 'Unknown simulator error' };\n    msg.headers = { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' };\n    node.warn(error.message);\n    node.send(msg);\n    node.done();\n});\nreturn null;",
+    "outputs": 1,
+    "timeout": 30,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 365,
+    "y": 490,
+    "wires": [
+      [
+        "socno_response_relations"
+      ]
+    ]
+  },
+  {
+    "id": "socno_response_relations",
+    "type": "http response",
+    "z": "socno_tab",
+    "name": "JSON",
+    "statusCode": "",
+    "headers": {},
+    "x": 585,
+    "y": 490,
+    "wires": []
+  },
+  {
+    "id": "socno_http_events",
+    "type": "http in",
+    "z": "socno_tab",
+    "name": "POST events",
+    "url": "/api/socno/events",
+    "method": "post",
+    "upload": false,
+    "swaggerDoc": "",
+    "x": 130,
+    "y": 520,
+    "wires": [
+      [
+        "socno_fn_events"
+      ]
+    ]
+  },
+  {
+    "id": "socno_fn_events",
+    "type": "function",
+    "z": "socno_tab",
+    "name": "SOCNO: addEvent",
+    "func": "const svc = global.get('socnoSimulator');\nPromise.resolve().then(() => svc.addEvent(msg.payload || {})).then(result => {\n    msg.payload = result;\n    msg.statusCode = 200;\n    msg.headers = { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' };\n    node.send(msg);\n    node.done();\n}).catch(error => {\n    msg.statusCode = error.status || 500;\n    msg.payload = { error: error.message || 'Unknown simulator error' };\n    msg.headers = { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' };\n    node.warn(error.message);\n    node.send(msg);\n    node.done();\n});\nreturn null;",
+    "outputs": 1,
+    "timeout": 30,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 365,
+    "y": 520,
+    "wires": [
+      [
+        "socno_response_events"
+      ]
+    ]
+  },
+  {
+    "id": "socno_response_events",
+    "type": "http response",
+    "z": "socno_tab",
+    "name": "JSON",
+    "statusCode": "",
+    "headers": {},
+    "x": 585,
+    "y": 520,
+    "wires": []
+  },
+  {
+    "id": "socno_http_events_delete",
+    "type": "http in",
+    "z": "socno_tab",
+    "name": "POST events/delete",
+    "url": "/api/socno/events/delete",
+    "method": "post",
+    "upload": false,
+    "swaggerDoc": "",
+    "x": 130,
+    "y": 550,
+    "wires": [
+      [
+        "socno_fn_events_delete"
+      ]
+    ]
+  },
+  {
+    "id": "socno_fn_events_delete",
+    "type": "function",
+    "z": "socno_tab",
+    "name": "SOCNO: deleteEvent",
+    "func": "const svc = global.get('socnoSimulator');\nPromise.resolve().then(() => svc.deleteEvent(msg.payload || {})).then(result => {\n    msg.payload = result;\n    msg.statusCode = 200;\n    msg.headers = { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' };\n    node.send(msg);\n    node.done();\n}).catch(error => {\n    msg.statusCode = error.status || 500;\n    msg.payload = { error: error.message || 'Unknown simulator error' };\n    msg.headers = { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' };\n    node.warn(error.message);\n    node.send(msg);\n    node.done();\n});\nreturn null;",
+    "outputs": 1,
+    "timeout": 30,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 365,
+    "y": 550,
+    "wires": [
+      [
+        "socno_response_events_delete"
+      ]
+    ]
+  },
+  {
+    "id": "socno_response_events_delete",
+    "type": "http response",
+    "z": "socno_tab",
+    "name": "JSON",
+    "statusCode": "",
+    "headers": {},
+    "x": 585,
+    "y": 550,
+    "wires": []
+  },
+  {
+    "id": "socno_http_reset",
+    "type": "http in",
+    "z": "socno_tab",
+    "name": "POST reset",
+    "url": "/api/socno/reset",
+    "method": "post",
+    "upload": false,
+    "swaggerDoc": "",
+    "x": 130,
+    "y": 580,
+    "wires": [
+      [
+        "socno_fn_reset"
+      ]
+    ]
+  },
+  {
+    "id": "socno_fn_reset",
+    "type": "function",
+    "z": "socno_tab",
+    "name": "SOCNO: reset",
+    "func": "const svc = global.get('socnoSimulator');\nPromise.resolve().then(() => svc.reset(msg.payload || {})).then(result => {\n    msg.payload = result;\n    msg.statusCode = 200;\n    msg.headers = { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' };\n    node.send(msg);\n    node.done();\n}).catch(error => {\n    msg.statusCode = error.status || 500;\n    msg.payload = { error: error.message || 'Unknown simulator error' };\n    msg.headers = { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' };\n    node.warn(error.message);\n    node.send(msg);\n    node.done();\n});\nreturn null;",
+    "outputs": 1,
+    "timeout": 30,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 365,
+    "y": 580,
+    "wires": [
+      [
+        "socno_response_reset"
+      ]
+    ]
+  },
+  {
+    "id": "socno_response_reset",
+    "type": "http response",
+    "z": "socno_tab",
+    "name": "JSON",
+    "statusCode": "",
+    "headers": {},
+    "x": 585,
+    "y": 580,
+    "wires": []
+  },
+  {
+    "id": "socno_http_restore-example",
+    "type": "http in",
+    "z": "socno_tab",
+    "name": "POST restore-example",
+    "url": "/api/socno/restore-example",
+    "method": "post",
+    "upload": false,
+    "swaggerDoc": "",
+    "x": 130,
+    "y": 620,
+    "wires": [
+      [
+        "socno_fn_restore-example"
+      ]
+    ]
+  },
+  {
+    "id": "socno_fn_restore-example",
+    "type": "function",
+    "z": "socno_tab",
+    "name": "SOCNO: restoreExample",
+    "func": "const svc = global.get('socnoSimulator');\nPromise.resolve().then(() => svc.restoreExample(msg.payload || {})).then(result => {\n    msg.payload = result;\n    msg.statusCode = 200;\n    msg.headers = { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' };\n    node.send(msg);\n    node.done();\n}).catch(error => {\n    msg.statusCode = error.status || 500;\n    msg.payload = { error: error.message || 'Unknown simulator error' };\n    msg.headers = { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' };\n    node.warn(error.message);\n    node.send(msg);\n    node.done();\n});\nreturn null;",
+    "outputs": 1,
+    "timeout": 30,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 365,
+    "y": 620,
+    "wires": [
+      [
+        "socno_response_restore-example"
+      ]
+    ]
+  },
+  {
+    "id": "socno_response_restore-example",
+    "type": "http response",
+    "z": "socno_tab",
+    "name": "JSON",
+    "statusCode": "",
+    "headers": {},
+    "x": 585,
+    "y": 620,
+    "wires": []
+  },
+  {
+    "id": "socno_http_scenario_export",
+    "type": "http in",
+    "z": "socno_tab",
+    "name": "GET scenario/export",
+    "url": "/api/socno/scenario/export",
+    "method": "get",
+    "upload": false,
+    "swaggerDoc": "",
+    "x": 130,
+    "y": 900,
+    "wires": [
+      [
+        "socno_fn_scenario_export"
+      ]
+    ]
+  },
+  {
+    "id": "socno_fn_scenario_export",
+    "type": "function",
+    "z": "socno_tab",
+    "name": "SOCNO: exportScenario",
+    "func": "const svc = global.get('socnoSimulator');\nPromise.resolve().then(() => svc.exportScenario()).then(result => {\n    msg.payload = result;\n    msg.statusCode = 200;\n    msg.headers = { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' };\n    node.send(msg);\n    node.done();\n}).catch(error => {\n    msg.statusCode = error.status || 500;\n    msg.payload = { error: error.message || 'Unknown simulator error' };\n    msg.headers = { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' };\n    node.warn(error.message);\n    node.send(msg);\n    node.done();\n});\nreturn null;",
+    "outputs": 1,
+    "timeout": 30,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 365,
+    "y": 900,
+    "wires": [
+      [
+        "socno_response_scenario_export"
+      ]
+    ]
+  },
+  {
+    "id": "socno_response_scenario_export",
+    "type": "http response",
+    "z": "socno_tab",
+    "name": "JSON",
+    "statusCode": "",
+    "headers": {},
+    "x": 585,
+    "y": 900,
+    "wires": []
+  },
+  {
+    "id": "socno_http_scenario_import",
+    "type": "http in",
+    "z": "socno_tab",
+    "name": "POST scenario/import",
+    "url": "/api/socno/scenario/import",
+    "method": "post",
+    "upload": false,
+    "swaggerDoc": "",
+    "x": 130,
+    "y": 960,
+    "wires": [
+      [
+        "socno_fn_scenario_import"
+      ]
+    ]
+  },
+  {
+    "id": "socno_fn_scenario_import",
+    "type": "function",
+    "z": "socno_tab",
+    "name": "SOCNO: importScenario",
+    "func": "const svc = global.get('socnoSimulator');\nPromise.resolve().then(() => svc.importScenario(msg.payload || {})).then(result => {\n    msg.payload = result;\n    msg.statusCode = 200;\n    msg.headers = { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' };\n    node.send(msg);\n    node.done();\n}).catch(error => {\n    msg.statusCode = error.status || 500;\n    msg.payload = { error: error.message || 'Unknown simulator error' };\n    msg.headers = { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' };\n    node.warn(error.message);\n    node.send(msg);\n    node.done();\n});\nreturn null;",
+    "outputs": 1,
+    "timeout": 30,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 365,
+    "y": 960,
+    "wires": [
+      [
+        "socno_response_scenario_import"
+      ]
+    ]
+  },
+  {
+    "id": "socno_response_scenario_import",
+    "type": "http response",
+    "z": "socno_tab",
+    "name": "JSON",
+    "statusCode": "",
+    "headers": {},
+    "x": 585,
+    "y": 960,
+    "wires": []
+  },
+  {
+    "id": "socno_http_catalog_preview",
+    "type": "http in",
+    "z": "socno_tab",
+    "name": "POST catalog/preview",
+    "url": "/api/socno/catalog/preview",
+    "method": "post",
+    "upload": false,
+    "swaggerDoc": "",
+    "x": 130,
+    "y": 660,
+    "wires": [
+      [
+        "socno_fn_catalog_preview"
+      ]
+    ]
+  },
+  {
+    "id": "socno_fn_catalog_preview",
+    "type": "function",
+    "z": "socno_tab",
+    "name": "SOCNO: previewEntity",
+    "func": "const svc = global.get('socnoSimulator');\nPromise.resolve().then(() => svc.previewEntity(msg.payload || {})).then(result => {\n    msg.payload = result;\n    msg.statusCode = 200;\n    msg.headers = { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' };\n    node.send(msg);\n    node.done();\n}).catch(error => {\n    msg.statusCode = error.status || 500;\n    msg.payload = { error: error.message || 'Unknown simulator error' };\n    msg.headers = { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' };\n    node.warn(error.message);\n    node.send(msg);\n    node.done();\n});\nreturn null;",
+    "outputs": 1,
+    "timeout": 30,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 365,
+    "y": 660,
+    "wires": [
+      [
+        "socno_response_catalog_preview"
+      ]
+    ]
+  },
+  {
+    "id": "socno_response_catalog_preview",
+    "type": "http response",
+    "z": "socno_tab",
+    "name": "JSON",
+    "statusCode": "",
+    "headers": {},
+    "x": 585,
+    "y": 660,
+    "wires": []
+  },
+  {
+    "id": "socno_http_catalog_update",
+    "type": "http in",
+    "z": "socno_tab",
+    "name": "POST catalog/update",
+    "url": "/api/socno/catalog/update",
+    "method": "post",
+    "upload": false,
+    "swaggerDoc": "",
+    "x": 130,
+    "y": 720,
+    "wires": [
+      [
+        "socno_fn_catalog_update"
+      ]
+    ]
+  },
+  {
+    "id": "socno_fn_catalog_update",
+    "type": "function",
+    "z": "socno_tab",
+    "name": "SOCNO: editEntity",
+    "func": "const svc = global.get('socnoSimulator');\nPromise.resolve().then(() => svc.editEntity(msg.payload || {})).then(result => {\n    msg.payload = result;\n    msg.statusCode = 200;\n    msg.headers = { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' };\n    node.send(msg);\n    node.done();\n}).catch(error => {\n    msg.statusCode = error.status || 500;\n    msg.payload = { error: error.message || 'Unknown simulator error' };\n    msg.headers = { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' };\n    node.warn(error.message);\n    node.send(msg);\n    node.done();\n});\nreturn null;",
+    "outputs": 1,
+    "timeout": 30,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 365,
+    "y": 720,
+    "wires": [
+      [
+        "socno_response_catalog_update"
+      ]
+    ]
+  },
+  {
+    "id": "socno_response_catalog_update",
+    "type": "http response",
+    "z": "socno_tab",
+    "name": "JSON",
+    "statusCode": "",
+    "headers": {},
+    "x": 585,
+    "y": 720,
+    "wires": []
+  },
+  {
+    "id": "socno_http_catalog_delete",
+    "type": "http in",
+    "z": "socno_tab",
+    "name": "POST catalog/delete",
+    "url": "/api/socno/catalog/delete",
+    "method": "post",
+    "upload": false,
+    "swaggerDoc": "",
+    "x": 130,
+    "y": 780,
+    "wires": [
+      [
+        "socno_fn_catalog_delete"
+      ]
+    ]
+  },
+  {
+    "id": "socno_fn_catalog_delete",
+    "type": "function",
+    "z": "socno_tab",
+    "name": "SOCNO: deleteEntity",
+    "func": "const svc = global.get('socnoSimulator');\nPromise.resolve().then(() => svc.deleteEntity(msg.payload || {})).then(result => {\n    msg.payload = result;\n    msg.statusCode = 200;\n    msg.headers = { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' };\n    node.send(msg);\n    node.done();\n}).catch(error => {\n    msg.statusCode = error.status || 500;\n    msg.payload = { error: error.message || 'Unknown simulator error' };\n    msg.headers = { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' };\n    node.warn(error.message);\n    node.send(msg);\n    node.done();\n});\nreturn null;",
+    "outputs": 1,
+    "timeout": 30,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 365,
+    "y": 780,
+    "wires": [
+      [
+        "socno_response_catalog_delete"
+      ]
+    ]
+  },
+  {
+    "id": "socno_response_catalog_delete",
+    "type": "http response",
+    "z": "socno_tab",
+    "name": "JSON",
+    "statusCode": "",
+    "headers": {},
+    "x": 585,
+    "y": 780,
+    "wires": []
+  },
+  {
+    "id": "socno_http_catalog_unlink",
+    "type": "http in",
+    "z": "socno_tab",
+    "name": "POST catalog/unlink",
+    "url": "/api/socno/catalog/unlink",
+    "method": "post",
+    "upload": false,
+    "swaggerDoc": "",
+    "x": 130,
+    "y": 840,
+    "wires": [
+      [
+        "socno_fn_catalog_unlink"
+      ]
+    ]
+  },
+  {
+    "id": "socno_fn_catalog_unlink",
+    "type": "function",
+    "z": "socno_tab",
+    "name": "SOCNO: removeReference",
+    "func": "const svc = global.get('socnoSimulator');\nPromise.resolve().then(() => svc.removeReference(msg.payload || {})).then(result => {\n    msg.payload = result;\n    msg.statusCode = 200;\n    msg.headers = { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' };\n    node.send(msg);\n    node.done();\n}).catch(error => {\n    msg.statusCode = error.status || 500;\n    msg.payload = { error: error.message || 'Unknown simulator error' };\n    msg.headers = { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' };\n    node.warn(error.message);\n    node.send(msg);\n    node.done();\n});\nreturn null;",
+    "outputs": 1,
+    "timeout": 30,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 365,
+    "y": 840,
+    "wires": [
+      [
+        "socno_response_catalog_unlink"
+      ]
+    ]
+  },
+  {
+    "id": "socno_response_catalog_unlink",
+    "type": "http response",
+    "z": "socno_tab",
+    "name": "JSON",
+    "statusCode": "",
+    "headers": {},
+    "x": 585,
+    "y": 840,
+    "wires": []
+  }
+]

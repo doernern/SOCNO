@@ -1,0 +1,53 @@
+name: socno-simulator
+
+services:
+  fuseki:
+    build:
+      context: ./fuseki
+      args:
+        JENA_VERSION: "6.2.0"
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:3030:3030"
+    volumes:
+      - fuseki_data:/fuseki/databases
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsSG --data-urlencode 'query=ASK{}' -H 'Accept: application/sparql-results+json' http://127.0.0.1:3030/socno/query > /dev/null"]
+      interval: 10s
+      timeout: 5s
+      retries: 25
+      start_period: 30s
+
+  fuseki-init:
+    image: curlimages/curl:8.16.0
+    restart: "no"
+    depends_on:
+      fuseki:
+        condition: service_healthy
+    entrypoint: ["/bin/sh", "/init/load.sh"]
+    volumes:
+      - ./fuseki/init.sh:/init/load.sh:ro
+      - ./node-red/ontology/SOCNO.ttl:/init/SOCNO.ttl:ro
+      - ./demo/demo.ttl:/init/demo.ttl:ro
+
+  node-red:
+    build:
+      context: ./node-red
+    restart: unless-stopped
+    depends_on:
+      fuseki-init:
+        condition: service_completed_successfully
+    environment:
+      TZ: Europe/Berlin
+      FLOWS: state/flows.json
+      FUSEKI_URL: http://fuseki:3030/socno
+      NODE_RED_CREDENTIAL_SECRET: ${NODE_RED_CREDENTIAL_SECRET:-socno-local-demo-change-before-sharing}
+    ports:
+      - "127.0.0.1:1880:1880"
+    volumes:
+      - node_red_state:/data/state
+      - ./node-red/dashboard:/data/dashboard:ro
+
+volumes:
+  fuseki_data:
+  node_red_state:

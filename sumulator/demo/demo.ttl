@@ -1,0 +1,673 @@
+@prefix : <https://www.w3id.org/SOCNO#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Demo data (not an addition to the ontology schema).
+# C1 carries two logical links. Flow A has an alternative route via a buoy,
+# Flow B is disconnected when C1 fails.
+
+:Sim_Network a :CommunicationNetwork ;
+    rdfs:label "Subsea sensor network"@en ;
+    rdfs:comment "Demonstration network with a shared cable trunk and redundant relay path."@en ;
+    :hasNode :Sim_Sensor_A, :Sim_Sensor_B, :Sim_Gateway, :Sim_Relay, :Sim_Sink ;
+    :hasLink :Sim_Link_A_G, :Sim_Link_G_S, :Sim_Link_G_R, :Sim_Link_R_S, :Sim_Link_B_S .
+
+:Sim_Cable_C1 a :CableSegment ;
+    rdfs:label "Cable C1 – shared trunk"@en ;
+    rdfs:comment "Physical trunk carrying two directed logical communication links."@en ;
+    :hasOperationalState :Operational ;
+    :hasSecurityState :NoCompromiseKnown ;
+    :hasPhysicalTermination :Sim_Termination_C1_A, :Sim_Termination_C1_B .
+:Sim_Termination_C1_A a :PhysicalTermination ;
+    rdfs:label "C1 termination A"@en ;
+    rdfs:comment "Abstract physical termination on the cable trunk."@en .
+:Sim_Termination_C1_B a :PhysicalTermination ;
+    rdfs:label "C1 termination B"@en ;
+    rdfs:comment "Abstract physical termination on the cable trunk."@en .
+
+:Sim_Sensor_A a :SensorNode, :NetworkNode ;
+    rdfs:label "Sensor A – camera"@en ;
+    rdfs:comment "Sensor sending data through the gateway to the shore sink."@en ;
+    :hasOperationalState :Operational ; :hasSecurityState :NoCompromiseKnown .
+:Sim_Sensor_B a :SensorNode, :NetworkNode ;
+    rdfs:label "Sensor B – hydrophone"@en ;
+    rdfs:comment "Sensor using a single logical route over shared cable C1."@en ;
+    :hasOperationalState :Operational ; :hasSecurityState :NoCompromiseKnown .
+:Sim_Gateway a :GatewayNode, :NetworkNode ;
+    rdfs:label "Gateway G1"@en ;
+    rdfs:comment "Gateway for Sensor A and the alternative relay path."@en ;
+    :hasOperationalState :Operational ; :hasSecurityState :NoCompromiseKnown .
+:Sim_Relay a :GatewayNode, :NetworkNode ;
+    rdfs:label "Buoy relay R1"@en ;
+    rdfs:comment "Network relay installed on a surface buoy."@en ;
+    :hasOperationalState :Operational ; :hasSecurityState :NoCompromiseKnown .
+:Sim_Sink a :NetworkNode ;
+    rdfs:label "Shore sink S1"@en ;
+    rdfs:comment "Destination for both example data flows."@en ;
+    :hasOperationalState :Operational ; :hasSecurityState :NoCompromiseKnown .
+
+:Sim_Link_A_G a :CommunicationLink ;
+    rdfs:label "L1 Sensor A to Gateway"@en ;
+    rdfs:comment "First link of Sensor A data flow."@en ;
+    :linkSourceNode :Sim_Sensor_A ; :linkTargetNode :Sim_Gateway ;
+    :hasOperationalState :Operational .
+:Sim_Link_G_S a :CommunicationLink ;
+    rdfs:label "L2 Gateway to Shore (C1)"@en ;
+    rdfs:comment "Primary cable-borne logical link."@en ;
+    :linkSourceNode :Sim_Gateway ; :linkTargetNode :Sim_Sink ;
+    :carriedByCableSegment :Sim_Cable_C1 ;
+    :hasOperationalState :Operational .
+:Sim_Link_G_R a :CommunicationLink ;
+    rdfs:label "L3 Gateway to Relay"@en ;
+    rdfs:comment "First link of the alternative communications path."@en ;
+    :linkSourceNode :Sim_Gateway ; :linkTargetNode :Sim_Relay ;
+    :hasOperationalState :Operational .
+:Sim_Link_R_S a :CommunicationLink ;
+    rdfs:label "L4 Relay to Shore"@en ;
+    rdfs:comment "Second link of the alternative communications path."@en ;
+    :linkSourceNode :Sim_Relay ; :linkTargetNode :Sim_Sink ;
+    :hasOperationalState :Operational .
+:Sim_Link_B_S a :CommunicationLink ;
+    rdfs:label "L5 Sensor B to Shore (C1)"@en ;
+    rdfs:comment "Single cable-borne logical path for Sensor B."@en ;
+    :linkSourceNode :Sim_Sensor_B ; :linkTargetNode :Sim_Sink ;
+    :carriedByCableSegment :Sim_Cable_C1 ;
+    :hasOperationalState :Operational .
+
+:Sim_Flow_A a :DataFlow ;
+    rdfs:label "Flow A – camera stream"@en ;
+    rdfs:comment "Sensor A camera data to shore. Has a backup route."@en ;
+    :flowSourceNode :Sim_Sensor_A ; :flowTargetNode :Sim_Sink ;
+    :hasCandidateRoute :Sim_Route_A_Primary, :Sim_Route_A_Backup ;
+    :hasActiveRoute :Sim_Route_A_Primary .
+:Sim_Flow_B a :DataFlow ;
+    rdfs:label "Flow B – hydrophone stream"@en ;
+    rdfs:comment "Sensor B data to shore. No backup route is configured."@en ;
+    :flowSourceNode :Sim_Sensor_B ; :flowTargetNode :Sim_Sink ;
+    :hasCandidateRoute :Sim_Route_B_Primary ;
+    :hasActiveRoute :Sim_Route_B_Primary .
+
+:Sim_Route_A_Primary a :CommunicationRoute ;
+    rdfs:label "Flow A primary"@en ;
+    rdfs:comment "Sensor A to gateway to shore using cable C1."@en ;
+    :routePriority 1 ;
+    :hasRouteHop :Sim_RAH1, :Sim_RAH2 .
+:Sim_RAH1 a :RouteHop ; :hopIndex 1 ; :hopLink :Sim_Link_A_G .
+:Sim_RAH2 a :RouteHop ; :hopIndex 2 ; :hopLink :Sim_Link_G_S .
+
+:Sim_Route_A_Backup a :CommunicationRoute ;
+    rdfs:label "Flow A backup via buoy"@en ;
+    rdfs:comment "Sensor A to shore via the relay buoy, bypassing cable C1."@en ;
+    :routePriority 2 ;
+    :hasRouteHop :Sim_RBH1, :Sim_RBH2, :Sim_RBH3 .
+:Sim_RBH1 a :RouteHop ; :hopIndex 1 ; :hopLink :Sim_Link_A_G .
+:Sim_RBH2 a :RouteHop ; :hopIndex 2 ; :hopLink :Sim_Link_G_R .
+:Sim_RBH3 a :RouteHop ; :hopIndex 3 ; :hopLink :Sim_Link_R_S .
+
+:Sim_Route_B_Primary a :CommunicationRoute ;
+    rdfs:label "Flow B primary"@en ;
+    rdfs:comment "Single route over cable C1."@en ;
+    :routePriority 1 ;
+    :hasRouteHop :Sim_RCH1 .
+:Sim_RCH1 a :RouteHop ; :hopIndex 1 ; :hopLink :Sim_Link_B_S .
+
+:Sim_Buoy a :Buoy, :Platform ;
+    rdfs:label "Relay buoy RB-1"@en ;
+    rdfs:comment "Surface platform carrying relay node R1."@en ;
+    :supportsOperatingDomain :SurfaceDomain ;
+    :hasNetworkNode :Sim_Relay ;
+    :hasOperationalState :Operational .
+:Sim_AUV a :AUV, :Vehicle, :Platform ;
+    rdfs:label "AUV Explorer"@en ;
+    rdfs:comment "Underwater vehicle available for simple operating-domain filtering."@en ;
+    :supportsOperatingDomain :UnderwaterDomain ;
+    :hasOperationalState :Operational .
+:Sim_ROV a :ROV, :Vehicle, :Platform ;
+    rdfs:label "ROV Observer"@en ;
+    rdfs:comment "Remotely operated underwater vehicle, without capability ranking."@en ;
+    :supportsOperatingDomain :UnderwaterDomain ;
+    :hasOperationalState :Operational .
+:Sim_USV a :Vehicle, :Platform ;
+    rdfs:label "Surface vehicle SV-1"@en ;
+    rdfs:comment "Surface vehicle for simple operating-domain filtering."@en ;
+    :supportsOperatingDomain :SurfaceDomain ;
+    :hasOperationalState :Operational .
+
+# A second network for editing membership, endpoints and independent events.
+:Sim_Bench a :CommunicationNetwork ;
+    rdfs:label "Telemetry test bench"@en ;
+    :hasNode :Sim_BenchRouter, :Sim_Sink ; :hasLink :Sim_BenchLink .
+:Sim_BenchRouter a :NetworkNode, :RouterNode ;
+    rdfs:label "Bench router"@en ; :hasNetworkRole :RouterRole ;
+    :hasOperationalState :Operational ; :hasSecurityState :NoCompromiseKnown .
+:Sim_BenchCable a :CableSegment ;
+    rdfs:label "Bench patch cable"@en ; :hasOperationalState :Operational .
+:Sim_BenchLink a :CommunicationLink ;
+    rdfs:label "Bench telemetry uplink"@en ; rdfs:comment "Wired link from the bench router to the shared sink."@en ;
+    :linkSourceNode :Sim_BenchRouter ; :linkTargetNode :Sim_Sink ; :carriedByCableSegment :Sim_BenchCable ;
+    :hasOperationalState :Operational ; :hasSecurityState :NoCompromiseKnown .
+:Sim_BenchFlow a :DataFlow ;
+    rdfs:label "Bench temperature readings"@en ; :flowSourceNode :Sim_BenchRouter ; :flowTargetNode :Sim_Sink ;
+    :hasCandidateRoute :Sim_BenchRoute ; :hasActiveRoute :Sim_BenchRoute .
+:Sim_BenchRoute a :CommunicationRoute ; rdfs:label "Bench direct route"@en ; :routePriority 1 ; :hasRouteHop :Sim_BenchHop .
+:Sim_BenchHop a :RouteHop ; :hopIndex 1 ; :hopLink :Sim_BenchLink .
+:Sim_BenchMonitor a :NetworkDependency ;
+    rdfs:label "Optional telemetry monitoring"@en ; :dependentEntity :Sim_BenchRouter ;
+    :requiredEntity :Sim_Sensor_A ; :dependencyType :DataTransport ; :isMandatory false .
+:Sim_BenchPlatform a :Vehicle ;
+    rdfs:label "Bench service vehicle"@en ; :supportsOperatingDomain :LandDomain ;
+    :supportsControlMode :ManualControlMode ; :hasOperationalState :Operational .
+
+# A third network shares the shore sink. A cable cut switches the mooring
+# telemetry to the surface relay; losing both paths disconnects this flow.
+:Sim_MooringNetwork a :CommunicationNetwork ;
+    rdfs:label "Coastal mooring observatory"@en ;
+    :hasNode :Sim_MooringSensor, :Sim_MooringRouter, :Sim_SurfaceRelay, :Sim_Sink ;
+    :hasLink :Sim_MooringFeed, :Sim_MooringTrunk, :Sim_MooringRadio, :Sim_SurfaceBackhaul .
+:Sim_MooringSensor a :SensorNode, :NetworkNode ;
+    rdfs:label "Mooring CTD sensor"@en ; :hasNetworkRole :SensorRole ;
+    :hasOperationalState :Operational .
+:Sim_MooringRouter a :RouterNode, :NetworkNode ;
+    rdfs:label "Mooring junction router"@en ; :hasNetworkRole :RouterRole ;
+    :hasOperationalState :Operational .
+:Sim_SurfaceRelay a :RelayNode, :NetworkNode ;
+    rdfs:label "Coastal surface relay"@en ; :hasNetworkRole :RelayRole ;
+    :hasOperationalState :Operational .
+:Sim_MooringStation a :SeafloorPlatform, :Platform ;
+    rdfs:label "Mooring instrument frame"@en ; :supportsOperatingDomain :SeafloorDomain ;
+    :hasOperationalState :Operational ; :hasNetworkNode :Sim_MooringSensor, :Sim_MooringRouter .
+:Sim_CoastalBuoy a :SurfaceBuoy, :Buoy, :Platform ;
+    rdfs:label "Coastal relay buoy"@en ; :supportsOperatingDomain :SurfaceDomain ;
+    :hasOperationalState :Operational ; :hasNetworkNode :Sim_SurfaceRelay .
+:Sim_MooringPower a :NetworkDependency ;
+    rdfs:label "Junction powered by instrument frame"@en ; :dependentEntity :Sim_MooringRouter ;
+    :requiredEntity :Sim_MooringStation ; :dependencyType :PowerSupply ; :isMandatory true .
+:Sim_CoastalHosting a :NetworkDependency ;
+    rdfs:label "Surface relay mounted on coastal buoy"@en ; :dependentEntity :Sim_SurfaceRelay ;
+    :requiredEntity :Sim_CoastalBuoy ; :dependencyType :PhysicalAttachment ; :isMandatory true .
+:Sim_CoastalCable a :CableSegment ;
+    rdfs:label "Coastal shore cable"@en ; :hasOperationalState :Operational ;
+    :hasPhysicalTermination :Sim_CoastalWetEnd, :Sim_CoastalDryEnd .
+:Sim_CoastalWetEnd a :PhysicalTermination ; rdfs:label "Coastal cable wet end"@en .
+:Sim_CoastalDryEnd a :PhysicalTermination ; rdfs:label "Coastal cable shore end"@en .
+:Sim_MooringFeed a :CommunicationLink ; rdfs:label "CTD to junction"@en ;
+    :linkSourceNode :Sim_MooringSensor ; :linkTargetNode :Sim_MooringRouter ; :hasOperationalState :Operational .
+:Sim_MooringTrunk a :CommunicationLink ; rdfs:label "Junction to shore"@en ;
+    :linkSourceNode :Sim_MooringRouter ; :linkTargetNode :Sim_Sink ;
+    :carriedByCableSegment :Sim_CoastalCable ; :hasOperationalState :Operational .
+:Sim_MooringRadio a :CommunicationLink ; rdfs:label "CTD to surface relay"@en ;
+    :linkSourceNode :Sim_MooringSensor ; :linkTargetNode :Sim_SurfaceRelay ; :hasOperationalState :Operational .
+:Sim_SurfaceBackhaul a :CommunicationLink ; rdfs:label "Coastal relay to shore"@en ;
+    :linkSourceNode :Sim_SurfaceRelay ; :linkTargetNode :Sim_Sink ; :hasOperationalState :Operational .
+:Sim_MooringFlow a :DataFlow ; rdfs:label "Coastal CTD telemetry"@en ;
+    :flowSourceNode :Sim_MooringSensor ; :flowTargetNode :Sim_Sink ;
+    :hasCandidateRoute :Sim_MooringPrimary, :Sim_MooringBackup ; :hasActiveRoute :Sim_MooringPrimary .
+:Sim_MooringPrimary a :CommunicationRoute ; rdfs:label "Coastal wired path"@en ;
+    :routePriority 1 ; :hasRouteHop :Sim_MooringHop1, :Sim_MooringHop2 .
+:Sim_MooringBackup a :CommunicationRoute ; rdfs:label "Coastal surface path"@en ;
+    :routePriority 2 ; :hasRouteHop :Sim_SurfaceHop1, :Sim_SurfaceHop2 .
+:Sim_MooringHop1 a :RouteHop ; :hopIndex 1 ; :hopLink :Sim_MooringFeed .
+:Sim_MooringHop2 a :RouteHop ; :hopIndex 2 ; :hopLink :Sim_MooringTrunk .
+:Sim_SurfaceHop1 a :RouteHop ; :hopIndex 1 ; :hopLink :Sim_MooringRadio .
+:Sim_SurfaceHop2 a :RouteHop ; :hopIndex 2 ; :hopLink :Sim_SurfaceBackhaul .
+
+:Sim_Dep_Relay a :NetworkDependency ;
+    rdfs:label "Relay hosted by buoy"@en ;
+    rdfs:comment "The buoy physically hosts the relay node."@en ;
+    :dependentEntity :Sim_Relay ;
+    :requiredEntity :Sim_Buoy ;
+    :dependencyType :PhysicalAttachment ;
+    :isMandatory true .
+
+# The coastal wired path uses a fiber technology, channel and medium.
+:Sim_MooringTrunk :usesCommunicationTechnology :Sim_CoastalFiberTech .
+:Sim_MooringNetwork :usesNetworkTechnology :Sim_CoastalFiberTech .
+:Sim_CoastalFiberTech a :FiberOpticCommunicationTechnology ;
+    rdfs:label "Coastal fiber transmission"@en ; :usesCommunicationChannelType :Sim_CoastalFiberChannel .
+:Sim_CoastalFiberChannel a :OpticalFiberCommunicationChannel ;
+    rdfs:label "Coastal fiber channel"@en ; :usesCommunicationMedium :Sim_CoastalFiberMedium .
+:Sim_CoastalFiberMedium a :OpticalFiberMedium ; rdfs:label "Coastal optical fiber"@en .
+
+# Independent flow sharing the coastal backhaul, with a second available path.
+:Sim_MooringNetwork :hasLink :Sim_CoastalCrosslink .
+:Sim_CoastalCrosslink a :CommunicationLink ; rdfs:label "Coastal junction to relay"@en ;
+    :linkSourceNode :Sim_MooringRouter ; :linkTargetNode :Sim_SurfaceRelay ; :hasOperationalState :Operational .
+:Sim_JunctionFlow a :DataFlow ; rdfs:label "Coastal junction diagnostics"@en ;
+    :flowSourceNode :Sim_MooringRouter ; :flowTargetNode :Sim_Sink ;
+    :hasCandidateRoute :Sim_DiagnosticPrimary, :Sim_DiagnosticBackup ; :hasActiveRoute :Sim_DiagnosticPrimary .
+:Sim_DiagnosticPrimary a :CommunicationRoute ; rdfs:label "Diagnostics via relay"@en ;
+    :routePriority 1 ; :hasRouteHop :Sim_DiagnosticHop1, :Sim_DiagnosticHop2 .
+:Sim_DiagnosticHop1 a :RouteHop ; :hopIndex 1 ; :hopLink :Sim_CoastalCrosslink .
+:Sim_DiagnosticHop2 a :RouteHop ; :hopIndex 2 ; :hopLink :Sim_SurfaceBackhaul .
+:Sim_DiagnosticBackup a :CommunicationRoute ; rdfs:label "Diagnostics via cable"@en ;
+    :routePriority 2 ; :hasRouteHop :Sim_DiagnosticHop3 .
+:Sim_DiagnosticHop3 a :RouteHop ; :hopIndex 1 ; :hopLink :Sim_MooringTrunk .
+:Sim_SpareRelayBuoy a :Buoy ; rdfs:label "Spare relay buoy"@en ; :hasOperationalState :Operational .
+
+# Continental margin transect: three instruments share two offshore corridors and a landing.
+
+:Sim_TransectNetwork a :CommunicationNetwork ;
+    rdfs:label "Continental margin transect"@en ;
+    :hasNode :Sim_Sink, :Sim_TransectVent, :Sim_TransectSlope, :Sim_TransectShelf, :Sim_TransectCollector, :Sim_TransectWest, :Sim_TransectEast, :Sim_TransectRidge, :Sim_TransectShelfHub, :Sim_TransectBuoyRelay, :Sim_TransectHarbor, :Sim_TransectLanding ;
+    :hasLink :Sim_TransectVentToCollector, :Sim_TransectSlopeToCollector, :Sim_TransectShelfToShelfHub, :Sim_TransectCollectorToWest, :Sim_TransectWestToRidge, :Sim_TransectRidgeToShelfHub, :Sim_TransectShelfHubToLanding, :Sim_TransectLandingToSink, :Sim_TransectCollectorToEast, :Sim_TransectEastToBuoyRelay, :Sim_TransectBuoyRelayToHarbor, :Sim_TransectHarborToLanding, :Sim_TransectWestToEast, :Sim_TransectShelfHubToBuoyRelay, :Sim_TransectEastToRidge .
+
+:Sim_TransectVent a :NetworkNode, :SensorNode ;
+    rdfs:label "Vent chemistry sensor"@en ;
+    :hasNetworkRole :SensorRole ;
+    :hasOperationalState :Operational .
+
+:Sim_TransectSlope a :NetworkNode, :SensorNode ;
+    rdfs:label "Slope current meter"@en ;
+    :hasNetworkRole :SensorRole ;
+    :hasOperationalState :Operational .
+
+:Sim_TransectShelf a :NetworkNode, :SensorNode ;
+    rdfs:label "Shelf pressure sensor"@en ;
+    :hasNetworkRole :SensorRole ;
+    :hasOperationalState :Operational .
+
+:Sim_TransectCollector a :NetworkNode, :RouterNode ;
+    rdfs:label "Deep collector"@en ;
+    :hasNetworkRole :RouterRole ;
+    :hasOperationalState :Operational .
+
+:Sim_TransectWest a :NetworkNode, :RouterNode ;
+    rdfs:label "West junction"@en ;
+    :hasNetworkRole :RouterRole ;
+    :hasOperationalState :Operational .
+
+:Sim_TransectEast a :NetworkNode, :RouterNode ;
+    rdfs:label "East junction"@en ;
+    :hasNetworkRole :RouterRole ;
+    :hasOperationalState :Operational .
+
+:Sim_TransectRidge a :NetworkNode, :RelayNode ;
+    rdfs:label "Ridge repeater"@en ;
+    :hasNetworkRole :RelayRole ;
+    :hasOperationalState :Operational .
+
+:Sim_TransectShelfHub a :NetworkNode, :GatewayNode ;
+    rdfs:label "Shelf gateway"@en ;
+    :hasNetworkRole :GatewayRole ;
+    :hasOperationalState :Operational .
+
+:Sim_TransectBuoyRelay a :NetworkNode, :RelayNode ;
+    rdfs:label "Offshore relay"@en ;
+    :hasNetworkRole :RelayRole ;
+    :hasOperationalState :Operational .
+
+:Sim_TransectHarbor a :NetworkNode, :GatewayNode ;
+    rdfs:label "Harbor gateway"@en ;
+    :hasNetworkRole :GatewayRole ;
+    :hasOperationalState :Operational .
+
+:Sim_TransectLanding a :NetworkNode, :RouterNode ;
+    rdfs:label "Shore landing router"@en ;
+    :hasNetworkRole :RouterRole ;
+    :hasOperationalState :Operational .
+
+:Sim_TransectFrame a :Platform, :SeafloorPlatform ;
+    rdfs:label "Abyssal instrument frame"@en ;
+    :hasNetworkNode :Sim_TransectVent, :Sim_TransectCollector ;
+    :hasOperationalState :Operational .
+
+:Sim_TransectTower a :Platform, :SeafloorPlatform ;
+    rdfs:label "Ridge repeater tower"@en ;
+    :hasNetworkNode :Sim_TransectRidge ;
+    :hasOperationalState :Operational .
+
+:Sim_TransectRelayBuoy a :Platform, :Buoy ;
+    rdfs:label "Offshore telemetry buoy"@en ;
+    :hasNetworkNode :Sim_TransectBuoyRelay ;
+    :hasOperationalState :Operational .
+
+:Sim_TransectPier a :Platform, :ShoreStation ;
+    rdfs:label "Harbor receiver station"@en ;
+    :hasNetworkNode :Sim_TransectHarbor, :Sim_TransectLanding ;
+    :hasOperationalState :Operational .
+
+:Sim_TransectWestCable a :CableSegment ;
+    rdfs:label "Western trunk cable"@en ;
+    :hasOperationalState :Operational ;
+    :hasPhysicalTermination :Sim_TransectWestCableA, :Sim_TransectWestCableB .
+
+:Sim_TransectWestCableA a :PhysicalTermination ; rdfs:label "Western trunk cable end A"@en .
+
+:Sim_TransectWestCableB a :PhysicalTermination ; rdfs:label "Western trunk cable end B"@en .
+
+:Sim_TransectEastCable a :CableSegment ;
+    rdfs:label "Eastern trunk cable"@en ;
+    :hasOperationalState :Operational ;
+    :hasPhysicalTermination :Sim_TransectEastCableA, :Sim_TransectEastCableB .
+
+:Sim_TransectEastCableA a :PhysicalTermination ; rdfs:label "Eastern trunk cable end A"@en .
+
+:Sim_TransectEastCableB a :PhysicalTermination ; rdfs:label "Eastern trunk cable end B"@en .
+
+:Sim_TransectLandingCable a :CableSegment ;
+    rdfs:label "Shelf landing cable"@en ;
+    :hasOperationalState :Operational ;
+    :hasPhysicalTermination :Sim_TransectLandingCableA, :Sim_TransectLandingCableB .
+
+:Sim_TransectLandingCableA a :PhysicalTermination ; rdfs:label "Shelf landing cable end A"@en .
+
+:Sim_TransectLandingCableB a :PhysicalTermination ; rdfs:label "Shelf landing cable end B"@en .
+
+:Sim_TransectVentToCollector a :CommunicationLink ;
+    rdfs:label "Vent chemistry sensor to Deep collector"@en ;
+    :linkSourceNode :Sim_TransectVent ;
+    :linkTargetNode :Sim_TransectCollector ;
+    :hasOperationalState :Operational .
+
+:Sim_TransectSlopeToCollector a :CommunicationLink ;
+    rdfs:label "Slope current meter to Deep collector"@en ;
+    :linkSourceNode :Sim_TransectSlope ;
+    :linkTargetNode :Sim_TransectCollector ;
+    :hasOperationalState :Operational .
+
+:Sim_TransectShelfToShelfHub a :CommunicationLink ;
+    rdfs:label "Shelf pressure sensor to Shelf gateway"@en ;
+    :linkSourceNode :Sim_TransectShelf ;
+    :linkTargetNode :Sim_TransectShelfHub ;
+    :hasOperationalState :Operational .
+
+:Sim_TransectCollectorToWest a :CommunicationLink ;
+    rdfs:label "Deep collector to West junction"@en ;
+    :linkSourceNode :Sim_TransectCollector ;
+    :linkTargetNode :Sim_TransectWest ;
+    :hasOperationalState :Operational .
+
+:Sim_TransectWestToRidge a :CommunicationLink ;
+    rdfs:label "West junction to Ridge repeater"@en ;
+    :linkSourceNode :Sim_TransectWest ;
+    :linkTargetNode :Sim_TransectRidge ;
+    :hasOperationalState :Operational ;
+    :carriedByCableSegment :Sim_TransectWestCable ;
+    :usesCommunicationTechnology :Sim_CoastalFiberTech .
+
+:Sim_TransectRidgeToShelfHub a :CommunicationLink ;
+    rdfs:label "Ridge repeater to Shelf gateway"@en ;
+    :linkSourceNode :Sim_TransectRidge ;
+    :linkTargetNode :Sim_TransectShelfHub ;
+    :hasOperationalState :Operational ;
+    :carriedByCableSegment :Sim_TransectWestCable ;
+    :usesCommunicationTechnology :Sim_CoastalFiberTech .
+
+:Sim_TransectShelfHubToLanding a :CommunicationLink ;
+    rdfs:label "Shelf gateway to Shore landing router"@en ;
+    :linkSourceNode :Sim_TransectShelfHub ;
+    :linkTargetNode :Sim_TransectLanding ;
+    :hasOperationalState :Operational ;
+    :carriedByCableSegment :Sim_TransectLandingCable ;
+    :usesCommunicationTechnology :Sim_CoastalFiberTech .
+
+:Sim_TransectLandingToSink a :CommunicationLink ;
+    rdfs:label "Shore landing router to Shore sink"@en ;
+    :linkSourceNode :Sim_TransectLanding ;
+    :linkTargetNode :Sim_Sink ;
+    :hasOperationalState :Operational .
+
+:Sim_TransectCollectorToEast a :CommunicationLink ;
+    rdfs:label "Deep collector to East junction"@en ;
+    :linkSourceNode :Sim_TransectCollector ;
+    :linkTargetNode :Sim_TransectEast ;
+    :hasOperationalState :Operational .
+
+:Sim_TransectEastToBuoyRelay a :CommunicationLink ;
+    rdfs:label "East junction to Offshore relay"@en ;
+    :linkSourceNode :Sim_TransectEast ;
+    :linkTargetNode :Sim_TransectBuoyRelay ;
+    :hasOperationalState :Operational ;
+    :carriedByCableSegment :Sim_TransectEastCable ;
+    :usesCommunicationTechnology :Sim_CoastalFiberTech .
+
+:Sim_TransectBuoyRelayToHarbor a :CommunicationLink ;
+    rdfs:label "Offshore relay to Harbor gateway"@en ;
+    :linkSourceNode :Sim_TransectBuoyRelay ;
+    :linkTargetNode :Sim_TransectHarbor ;
+    :hasOperationalState :Operational .
+
+:Sim_TransectHarborToLanding a :CommunicationLink ;
+    rdfs:label "Harbor gateway to Shore landing router"@en ;
+    :linkSourceNode :Sim_TransectHarbor ;
+    :linkTargetNode :Sim_TransectLanding ;
+    :hasOperationalState :Operational .
+
+:Sim_TransectWestToEast a :CommunicationLink ;
+    rdfs:label "West junction to East junction"@en ;
+    :linkSourceNode :Sim_TransectWest ;
+    :linkTargetNode :Sim_TransectEast ;
+    :hasOperationalState :Operational .
+
+:Sim_TransectShelfHubToBuoyRelay a :CommunicationLink ;
+    rdfs:label "Shelf gateway to Offshore relay"@en ;
+    :linkSourceNode :Sim_TransectShelfHub ;
+    :linkTargetNode :Sim_TransectBuoyRelay ;
+    :hasOperationalState :Operational .
+
+:Sim_TransectEastToRidge a :CommunicationLink ;
+    rdfs:label "East junction to Ridge repeater"@en ;
+    :linkSourceNode :Sim_TransectEast ;
+    :linkTargetNode :Sim_TransectRidge ;
+    :hasOperationalState :Operational .
+
+:Sim_TransectChemFlow a :DataFlow ;
+    rdfs:label "Vent chemistry to shore"@en ;
+    :flowSourceNode :Sim_TransectVent ;
+    :flowTargetNode :Sim_Sink ;
+    :hasCandidateRoute :Sim_TransectChemR1, :Sim_TransectChemR2, :Sim_TransectChemR3 ;
+    :hasActiveRoute :Sim_TransectChemR1 .
+
+:Sim_TransectChemR1 a :CommunicationRoute ;
+    rdfs:label "Vent chemistry to shore – primary"@en ;
+    :routePriority 1 ;
+    :hasRouteHop :Sim_TransectChemR1H1, :Sim_TransectChemR1H2, :Sim_TransectChemR1H3, :Sim_TransectChemR1H4, :Sim_TransectChemR1H5, :Sim_TransectChemR1H6 .
+
+:Sim_TransectChemR1H1 a :RouteHop ; :hopIndex 1 ; :hopLink :Sim_TransectVentToCollector .
+
+:Sim_TransectChemR1H2 a :RouteHop ; :hopIndex 2 ; :hopLink :Sim_TransectCollectorToWest .
+
+:Sim_TransectChemR1H3 a :RouteHop ; :hopIndex 3 ; :hopLink :Sim_TransectWestToRidge .
+
+:Sim_TransectChemR1H4 a :RouteHop ; :hopIndex 4 ; :hopLink :Sim_TransectRidgeToShelfHub .
+
+:Sim_TransectChemR1H5 a :RouteHop ; :hopIndex 5 ; :hopLink :Sim_TransectShelfHubToLanding .
+
+:Sim_TransectChemR1H6 a :RouteHop ; :hopIndex 6 ; :hopLink :Sim_TransectLandingToSink .
+
+:Sim_TransectChemR2 a :CommunicationRoute ;
+    rdfs:label "Vent chemistry to shore – backup"@en ;
+    :routePriority 2 ;
+    :hasRouteHop :Sim_TransectChemR2H1, :Sim_TransectChemR2H2, :Sim_TransectChemR2H3, :Sim_TransectChemR2H4, :Sim_TransectChemR2H5, :Sim_TransectChemR2H6 .
+
+:Sim_TransectChemR2H1 a :RouteHop ; :hopIndex 1 ; :hopLink :Sim_TransectVentToCollector .
+
+:Sim_TransectChemR2H2 a :RouteHop ; :hopIndex 2 ; :hopLink :Sim_TransectCollectorToEast .
+
+:Sim_TransectChemR2H3 a :RouteHop ; :hopIndex 3 ; :hopLink :Sim_TransectEastToBuoyRelay .
+
+:Sim_TransectChemR2H4 a :RouteHop ; :hopIndex 4 ; :hopLink :Sim_TransectBuoyRelayToHarbor .
+
+:Sim_TransectChemR2H5 a :RouteHop ; :hopIndex 5 ; :hopLink :Sim_TransectHarborToLanding .
+
+:Sim_TransectChemR2H6 a :RouteHop ; :hopIndex 6 ; :hopLink :Sim_TransectLandingToSink .
+
+:Sim_TransectChemR3 a :CommunicationRoute ;
+    rdfs:label "Vent chemistry to shore – extended bypass"@en ;
+    :routePriority 3 ;
+    :hasRouteHop :Sim_TransectChemR3H1, :Sim_TransectChemR3H2, :Sim_TransectChemR3H3, :Sim_TransectChemR3H4, :Sim_TransectChemR3H5, :Sim_TransectChemR3H6, :Sim_TransectChemR3H7, :Sim_TransectChemR3H8, :Sim_TransectChemR3H9 .
+
+:Sim_TransectChemR3H1 a :RouteHop ; :hopIndex 1 ; :hopLink :Sim_TransectVentToCollector .
+
+:Sim_TransectChemR3H2 a :RouteHop ; :hopIndex 2 ; :hopLink :Sim_TransectCollectorToWest .
+
+:Sim_TransectChemR3H3 a :RouteHop ; :hopIndex 3 ; :hopLink :Sim_TransectWestToEast .
+
+:Sim_TransectChemR3H4 a :RouteHop ; :hopIndex 4 ; :hopLink :Sim_TransectEastToRidge .
+
+:Sim_TransectChemR3H5 a :RouteHop ; :hopIndex 5 ; :hopLink :Sim_TransectRidgeToShelfHub .
+
+:Sim_TransectChemR3H6 a :RouteHop ; :hopIndex 6 ; :hopLink :Sim_TransectShelfHubToBuoyRelay .
+
+:Sim_TransectChemR3H7 a :RouteHop ; :hopIndex 7 ; :hopLink :Sim_TransectBuoyRelayToHarbor .
+
+:Sim_TransectChemR3H8 a :RouteHop ; :hopIndex 8 ; :hopLink :Sim_TransectHarborToLanding .
+
+:Sim_TransectChemR3H9 a :RouteHop ; :hopIndex 9 ; :hopLink :Sim_TransectLandingToSink .
+
+:Sim_TransectCurrentFlow a :DataFlow ;
+    rdfs:label "Slope currents to shore"@en ;
+    :flowSourceNode :Sim_TransectSlope ;
+    :flowTargetNode :Sim_Sink ;
+    :hasCandidateRoute :Sim_TransectCurrentR1, :Sim_TransectCurrentR2 ;
+    :hasActiveRoute :Sim_TransectCurrentR1 .
+
+:Sim_TransectCurrentR1 a :CommunicationRoute ;
+    rdfs:label "Slope currents to shore – primary"@en ;
+    :routePriority 1 ;
+    :hasRouteHop :Sim_TransectCurrentR1H1, :Sim_TransectCurrentR1H2, :Sim_TransectCurrentR1H3, :Sim_TransectCurrentR1H4, :Sim_TransectCurrentR1H5, :Sim_TransectCurrentR1H6 .
+
+:Sim_TransectCurrentR1H1 a :RouteHop ; :hopIndex 1 ; :hopLink :Sim_TransectSlopeToCollector .
+
+:Sim_TransectCurrentR1H2 a :RouteHop ; :hopIndex 2 ; :hopLink :Sim_TransectCollectorToWest .
+
+:Sim_TransectCurrentR1H3 a :RouteHop ; :hopIndex 3 ; :hopLink :Sim_TransectWestToRidge .
+
+:Sim_TransectCurrentR1H4 a :RouteHop ; :hopIndex 4 ; :hopLink :Sim_TransectRidgeToShelfHub .
+
+:Sim_TransectCurrentR1H5 a :RouteHop ; :hopIndex 5 ; :hopLink :Sim_TransectShelfHubToLanding .
+
+:Sim_TransectCurrentR1H6 a :RouteHop ; :hopIndex 6 ; :hopLink :Sim_TransectLandingToSink .
+
+:Sim_TransectCurrentR2 a :CommunicationRoute ;
+    rdfs:label "Slope currents to shore – backup"@en ;
+    :routePriority 2 ;
+    :hasRouteHop :Sim_TransectCurrentR2H1, :Sim_TransectCurrentR2H2, :Sim_TransectCurrentR2H3, :Sim_TransectCurrentR2H4, :Sim_TransectCurrentR2H5, :Sim_TransectCurrentR2H6 .
+
+:Sim_TransectCurrentR2H1 a :RouteHop ; :hopIndex 1 ; :hopLink :Sim_TransectSlopeToCollector .
+
+:Sim_TransectCurrentR2H2 a :RouteHop ; :hopIndex 2 ; :hopLink :Sim_TransectCollectorToEast .
+
+:Sim_TransectCurrentR2H3 a :RouteHop ; :hopIndex 3 ; :hopLink :Sim_TransectEastToBuoyRelay .
+
+:Sim_TransectCurrentR2H4 a :RouteHop ; :hopIndex 4 ; :hopLink :Sim_TransectBuoyRelayToHarbor .
+
+:Sim_TransectCurrentR2H5 a :RouteHop ; :hopIndex 5 ; :hopLink :Sim_TransectHarborToLanding .
+
+:Sim_TransectCurrentR2H6 a :RouteHop ; :hopIndex 6 ; :hopLink :Sim_TransectLandingToSink .
+
+:Sim_TransectPressureFlow a :DataFlow ;
+    rdfs:label "Shelf pressure to shore"@en ;
+    :flowSourceNode :Sim_TransectShelf ;
+    :flowTargetNode :Sim_Sink ;
+    :hasCandidateRoute :Sim_TransectPressureR1, :Sim_TransectPressureR2 ;
+    :hasActiveRoute :Sim_TransectPressureR1 .
+
+:Sim_TransectPressureR1 a :CommunicationRoute ;
+    rdfs:label "Shelf pressure to shore – primary"@en ;
+    :routePriority 1 ;
+    :hasRouteHop :Sim_TransectPressureR1H1, :Sim_TransectPressureR1H2, :Sim_TransectPressureR1H3 .
+
+:Sim_TransectPressureR1H1 a :RouteHop ; :hopIndex 1 ; :hopLink :Sim_TransectShelfToShelfHub .
+
+:Sim_TransectPressureR1H2 a :RouteHop ; :hopIndex 2 ; :hopLink :Sim_TransectShelfHubToLanding .
+
+:Sim_TransectPressureR1H3 a :RouteHop ; :hopIndex 3 ; :hopLink :Sim_TransectLandingToSink .
+
+:Sim_TransectPressureR2 a :CommunicationRoute ;
+    rdfs:label "Shelf pressure to shore – backup"@en ;
+    :routePriority 2 ;
+    :hasRouteHop :Sim_TransectPressureR2H1, :Sim_TransectPressureR2H2, :Sim_TransectPressureR2H3, :Sim_TransectPressureR2H4, :Sim_TransectPressureR2H5 .
+
+:Sim_TransectPressureR2H1 a :RouteHop ; :hopIndex 1 ; :hopLink :Sim_TransectShelfToShelfHub .
+
+:Sim_TransectPressureR2H2 a :RouteHop ; :hopIndex 2 ; :hopLink :Sim_TransectShelfHubToBuoyRelay .
+
+:Sim_TransectPressureR2H3 a :RouteHop ; :hopIndex 3 ; :hopLink :Sim_TransectBuoyRelayToHarbor .
+
+:Sim_TransectPressureR2H4 a :RouteHop ; :hopIndex 4 ; :hopLink :Sim_TransectHarborToLanding .
+
+:Sim_TransectPressureR2H5 a :RouteHop ; :hopIndex 5 ; :hopLink :Sim_TransectLandingToSink .
+
+:Sim_TransectHealthFlow a :DataFlow ;
+    rdfs:label "East junction diagnostics"@en ;
+    :flowSourceNode :Sim_TransectEast ;
+    :flowTargetNode :Sim_Sink ;
+    :hasCandidateRoute :Sim_TransectHealthR1, :Sim_TransectHealthR2 ;
+    :hasActiveRoute :Sim_TransectHealthR1 .
+
+:Sim_TransectHealthR1 a :CommunicationRoute ;
+    rdfs:label "East junction diagnostics – primary"@en ;
+    :routePriority 1 ;
+    :hasRouteHop :Sim_TransectHealthR1H1, :Sim_TransectHealthR1H2, :Sim_TransectHealthR1H3, :Sim_TransectHealthR1H4 .
+
+:Sim_TransectHealthR1H1 a :RouteHop ; :hopIndex 1 ; :hopLink :Sim_TransectEastToRidge .
+
+:Sim_TransectHealthR1H2 a :RouteHop ; :hopIndex 2 ; :hopLink :Sim_TransectRidgeToShelfHub .
+
+:Sim_TransectHealthR1H3 a :RouteHop ; :hopIndex 3 ; :hopLink :Sim_TransectShelfHubToLanding .
+
+:Sim_TransectHealthR1H4 a :RouteHop ; :hopIndex 4 ; :hopLink :Sim_TransectLandingToSink .
+
+:Sim_TransectHealthR2 a :CommunicationRoute ;
+    rdfs:label "East junction diagnostics – backup"@en ;
+    :routePriority 2 ;
+    :hasRouteHop :Sim_TransectHealthR2H1, :Sim_TransectHealthR2H2, :Sim_TransectHealthR2H3, :Sim_TransectHealthR2H4 .
+
+:Sim_TransectHealthR2H1 a :RouteHop ; :hopIndex 1 ; :hopLink :Sim_TransectEastToBuoyRelay .
+
+:Sim_TransectHealthR2H2 a :RouteHop ; :hopIndex 2 ; :hopLink :Sim_TransectBuoyRelayToHarbor .
+
+:Sim_TransectHealthR2H3 a :RouteHop ; :hopIndex 3 ; :hopLink :Sim_TransectHarborToLanding .
+
+:Sim_TransectHealthR2H4 a :RouteHop ; :hopIndex 4 ; :hopLink :Sim_TransectLandingToSink .
+
+:Sim_TransectCollectorPowerSupply a :NetworkDependency ;
+    rdfs:label "Collector – PowerSupply"@en ;
+    :dependentEntity :Sim_TransectCollector ;
+    :requiredEntity :Sim_TransectFrame ;
+    :dependencyType :PowerSupply ;
+    :isMandatory true .
+
+:Sim_TransectVentPhysicalAttachment a :NetworkDependency ;
+    rdfs:label "Vent – PhysicalAttachment"@en ;
+    :dependentEntity :Sim_TransectVent ;
+    :requiredEntity :Sim_TransectFrame ;
+    :dependencyType :PhysicalAttachment ;
+    :isMandatory true .
+
+:Sim_TransectRidgePowerSupply a :NetworkDependency ;
+    rdfs:label "Ridge – PowerSupply"@en ;
+    :dependentEntity :Sim_TransectRidge ;
+    :requiredEntity :Sim_TransectTower ;
+    :dependencyType :PowerSupply ;
+    :isMandatory true .
+
+:Sim_TransectBuoyRelayPhysicalAttachment a :NetworkDependency ;
+    rdfs:label "BuoyRelay – PhysicalAttachment"@en ;
+    :dependentEntity :Sim_TransectBuoyRelay ;
+    :requiredEntity :Sim_TransectRelayBuoy ;
+    :dependencyType :PhysicalAttachment ;
+    :isMandatory true .
+
+:Sim_TransectHarborPowerSupply a :NetworkDependency ;
+    rdfs:label "Harbor – PowerSupply"@en ;
+    :dependentEntity :Sim_TransectHarbor ;
+    :requiredEntity :Sim_TransectPier ;
+    :dependencyType :PowerSupply ;
+    :isMandatory true .
+
+:Sim_TransectWestControlDependency a :NetworkDependency ;
+    rdfs:label "West – ControlDependency"@en ;
+    :dependentEntity :Sim_TransectWest ;
+    :requiredEntity :Sim_TransectCollector ;
+    :dependencyType :ControlDependency ;
+    :isMandatory false .
+
+:Sim_TransectEastDataTransport a :NetworkDependency ;
+    rdfs:label "East – DataTransport"@en ;
+    :dependentEntity :Sim_TransectEast ;
+    :requiredEntity :Sim_TransectShelfHub ;
+    :dependencyType :DataTransport ;
+    :isMandatory false .
