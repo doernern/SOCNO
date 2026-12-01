@@ -1,2 +1,10 @@
-.vscode
-SOCNO.code-workspace
+/.vscode/
+/SOCNO.code-workspace
+
+# Local Protégé catalog generated from the ontology files in this directory
+/catalog-v001.xml
+
+# Operating system metadata
+.DS_Store
+Thumbs.db
+Desktop.ini
