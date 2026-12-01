@@ -1,8 +1,9 @@
 /.vscode/
 /SOCNO.code-workspace
 
-# Local Protégé catalog generated from the ontology files in this directory
-/catalog-v001.xml
+# Local Protégé files generated from the ontology files in this directory
+/ontology/catalog-v001.xml
+/ontology/SOCNO.properties
 
 # Operating system metadata
 .DS_Store
