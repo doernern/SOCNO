@@ -8,7 +8,7 @@ Install Docker Engine or Docker Desktop with Compose V2. The first build needs i
 
 ```sh
 # From the repository root
-cd sumulator
+cd simulator
 cp .env.example .env
 # Optionally set NODE_RED_CREDENTIAL_SECRET in .env
 docker compose up --build -d
