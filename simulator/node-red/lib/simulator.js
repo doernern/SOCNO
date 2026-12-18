@@ -447,7 +447,14 @@ function createSimulator({ fusekiUrl }) {
       for (const affected of result.affectedEntities) triples.push(`${G(impactId)} ${iri('affectedEntity')} ${G(affected)} .`);
       for (const r of result.reachability) {
         const assessmentId = uid('Reach');
-        triples.push(`${G(assessmentId)} a ${iri('ReachabilityAssessment')}; ${G(RDFS + 'label')} ${literal('Reachability assessment')}; ${G(RDFS + 'comment')} ${literal('Directed reachability calculated after a simulated event.')}; ${iri('assessmentSource')} ${G(r.source)}; ${iri('assessmentTarget')} ${G(r.target)}; ${iri('hasReachabilityStatus')} ${iri(r.reachable ? 'Reachable' : 'Unreachable')}; ${iri('assessedAt')} ${literal(stamp)}^^${G(XSD + 'dateTime')} .`);
+        triples.push(`${G(assessmentId)} a ${iri('ReachabilityAssessment')};
+          ${G(RDFS + 'label')} ${literal('Reachability assessment')};
+          ${G(RDFS + 'comment')} ${literal('Directed reachability calculated after a simulated event.')};
+          ${iri('reachabilityForEvent')} ${G(eventId)};
+          ${iri('assessmentSource')} ${G(r.source)};
+          ${iri('assessmentTarget')} ${G(r.target)};
+          ${iri('hasReachabilityStatus')} ${iri(r.reachable ? 'Reachable' : 'Unreachable')};
+          ${iri('assessedAt')} ${literal(stamp)}^^${G(XSD + 'dateTime')} .`);
       }
       // These alerts reflect an observed loss of a configured flow, not cyber intrusion detection.
       for (const f of result.flows.filter((f) => f.status === 'unreachable')) {
@@ -888,7 +895,12 @@ function createSimulator({ fusekiUrl }) {
       const derived=[...model.keys()].filter(i=>replaced.has(first(model,i,'impactForEvent')));
       const times=new Set(derived.map(i=>first(model,i,'impactAssessedAt')));
       for (const i of model.keys()) {
-        const reach=hasType(model,i,['ReachabilityAssessment']) && times.has(first(model,i,'assessedAt','-'));
+        const linkedEvents = all(model, i, 'reachabilityForEvent');
+        // Assessments from older scenarios can be matched by their timestamp.
+        const reach = hasType(model, i, ['ReachabilityAssessment']) &&
+          (linkedEvents.length
+            ? linkedEvents.some(event => replaced.has(event))
+            : times.has(first(model, i, 'assessedAt', '-')));
         const alert=hasType(model,i,['DetectionAlert']) && times.has(first(model,i,'alertRaisedAt','-'));
         if (reach || alert) derived.push(i);
       }

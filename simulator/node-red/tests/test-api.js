@@ -1,7 +1,8 @@
 'use strict';
 const assert = require('node:assert/strict');
-const {createSimulator, NS} = require('../lib/simulator.js');
-const svc = createSimulator({ fusekiUrl: process.env.SOCNO_TEST_FUSEKI || 'http://127.0.0.1:3337/socno' });
+const {createSimulator, NS, SIM_GRAPH} = require('../lib/simulator.js');
+const fusekiUrl = (process.env.SOCNO_TEST_FUSEKI || 'http://127.0.0.1:3337/socno').replace(/\/$/, '');
+const svc = createSimulator({ fusekiUrl });
 (async () => {
   const health = await svc.health();
   assert.equal(health.ok, true);
@@ -9,6 +10,23 @@ const svc = createSimulator({ fusekiUrl: process.env.SOCNO_TEST_FUSEKI || 'http:
   assert.equal(initial.counts.disconnectedFlows, 0);
   const event = await svc.addEvent({type: 'CableCut', target: NS + 'Sim_Cable_C1'});
   assert.equal(event.analysis.disconnectedFlows, 1);
+  const reachability = await fetch(fusekiUrl + '/query', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/sparql-query',
+      Accept: 'application/sparql-results+json'
+    },
+    body: `PREFIX socno: <${NS}>
+      ASK { GRAPH <${SIM_GRAPH}> {
+        ?assessment a socno:ReachabilityAssessment ;
+          socno:reachabilityForEvent <${event.id}> ;
+          socno:assessmentSource socno:Sim_Sensor_B ;
+          socno:assessmentTarget socno:Sim_Sink ;
+          socno:hasReachabilityStatus socno:Unreachable .
+      } }`
+  });
+  assert.equal(reachability.ok, true);
+  assert.equal((await reachability.json()).boolean, true);
   const state = await svc.getState();
   assert.equal(state.counts.reroutedFlows, 1);
   assert.equal(state.events.length, 1);
