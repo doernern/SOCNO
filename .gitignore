@@ -9,3 +9,6 @@
 .DS_Store
 Thumbs.db
 Desktop.ini
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints
