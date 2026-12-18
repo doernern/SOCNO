@@ -1,6 +1,6 @@
 # SOCNO - Smart Ocean Communication Network Ontology
 
-[![Format](https://img.shields.io/badge/Format-JSON_LD-blue.svg)](https://doernern.github.io/SOCNO/documentation/ontology.jsonld) [![Format](https://img.shields.io/badge/Format-RDF/XML-blue.svg)](https://doernern.github.io/SOCNO/documentation/ontology.owl) [![Format](https://img.shields.io/badge/Format-N_Triples-blue.svg)](https://doernern.github.io/SOCNO/documentation/ontology.nt) [![Format](https://img.shields.io/badge/Format-TTL-blue.svg)](https://doernern.github.io/SOCNO/documentation/ontology.ttl)
+[![Format](https://img.shields.io/badge/Format-JSON_LD-blue.svg)](https://doernern.github.io/SOCNO/ontology/documentation/ontology.jsonld) [![Format](https://img.shields.io/badge/Format-RDF/XML-blue.svg)](https://doernern.github.io/SOCNO/ontology/documentation/ontology.owl) [![Format](https://img.shields.io/badge/Format-N_Triples-blue.svg)](https://doernern.github.io/SOCNO/ontology/documentation/ontology.nt) [![Format](https://img.shields.io/badge/Format-TTL-blue.svg)](https://doernern.github.io/SOCNO/ontology/documentation/ontology.ttl)
 
 SOCNO is an OWL ontology for describing maritime and underwater communication networks. It connects physical platforms and infrastructure to logical network nodes, communication links, and data flows. It also provides vocabulary for recording operational and security states and assessing how simulated events affect network reachability.
 
@@ -26,7 +26,7 @@ An Ontology Specification Draft was automatically generated with the help of the
 
 ## Visualization
 
-[![Visualize with](https://img.shields.io/badge/Visualize_with-WebVowl-blue.svg)](https://doernern.github.io/SOCNO/documentation/webvowl/index.html#)
+[![Visualize with](https://img.shields.io/badge/Visualize_with-WebVowl-blue.svg)](https://doernern.github.io/SOCNO/ontology/documentation/webvowl/index.html#)
 
 ## How to cite
 If you want to use this ontology in your own research, please cite as:
