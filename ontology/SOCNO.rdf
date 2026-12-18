@@ -17,7 +17,7 @@
         <owl:versionIRI rdf:resource="https://www.w3id.org/SOCNO/1.0"/>
         <owl:imports rdf:resource="http://www.w3.org/ns/sosa/"/>
         <owl:imports rdf:resource="http://www.w3.org/ns/ssn/"/>
-        <terms:abstract xml:lang="en">SOCNO Abstract</terms:abstract>
+        <terms:abstract xml:lang="en">SOCNO models communication networks in maritime and underwater environments. It connects physical platforms and infrastructure with logical network nodes, communication links and data routes, and provides vocabulary for describing operational and security states and the effects of simulated events.</terms:abstract>
         <terms:author rdf:resource="https://orcid.org/0000-0003-3458-4748"/>
         <terms:author rdf:resource="https://orcid.org/0009-0004-0088-8633"/>
         <terms:contributor rdf:resource="https://orcid.org/0000-0003-3458-4748"/>
@@ -25,17 +25,16 @@
         <terms:created rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-08-07</terms:created>
         <terms:creator rdf:resource="https://orcid.org/0000-0003-3458-4748"/>
         <terms:creator rdf:resource="https://orcid.org/0009-0004-0088-8633"/>
-        <terms:description xml:lang="en">SOCNO Description</terms:description>
+        <terms:description xml:lang="en">SOCNO is an OWL ontology for describing maritime platforms and vehicle operations, network nodes and their roles, communication systems and interfaces, and the technologies, channels and media used by communication networks. It reuses SOSA and SSN for observations, hosting and system composition. Its vocabulary relates directed links to physical infrastructure and dependencies, represents data flows with ordered candidate routes, and records operational and security states, reachability assessments, simulated events, alerts and assessed impacts.</terms:description>
         <terms:license rdf:resource="https://creativecommons.org/licenses/by-nc-sa/4.0/"/>
-        <terms:modified rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-08-07</terms:modified>
+        <terms:modified rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-12-18</terms:modified>
         <terms:subject xml:lang="en">Smart Ocean, Internet of Underwater Things, Subsea Internet of Things, Underwater Communication, Underwater Wireless Sensor Network, Ontology Engineering, Sensor Ontology, Semantic Sensor Network, Smart Sensor</terms:subject>
-        <terms:title xml:lang="en">SOCNO Ontology</terms:title>
+        <terms:title xml:lang="en">SOCNO - Smart Ocean Communication Network Ontology</terms:title>
         <vann:preferredNamespacePrefix xml:lang="en">socno</vann:preferredNamespacePrefix>
-        <vann:preferredNamespaceUri>https://www.w3id.org/SOCNO</vann:preferredNamespaceUri>
+        <vann:preferredNamespaceUri>https://www.w3id.org/SOCNO#</vann:preferredNamespaceUri>
         <schema:codeRepository rdf:resource="https://github.com/doernern/SOCNO/"/>
         <rdfs:label xml:lang="en">SOCNO</rdfs:label>
         <owl:versionInfo xml:lang="en">1.0</owl:versionInfo>
-        <skos:altLabel xml:lang="en">Smart Ocean Communication and Networking Ontology</skos:altLabel>
     </owl:Ontology>
     
 
@@ -797,6 +796,17 @@
     
 
 
+    <!-- https://www.w3id.org/SOCNO#reachabilityForEvent -->
+
+    <owl:ObjectProperty rdf:about="https://www.w3id.org/SOCNO#reachabilityForEvent">
+        <rdfs:domain rdf:resource="https://www.w3id.org/SOCNO#ReachabilityAssessment"/>
+        <rdfs:range rdf:resource="https://www.w3id.org/SOCNO#SimulatedEvent"/>
+        <rdfs:comment xml:lang="en">Identifies the simulated event after which a reachability assessment was made.</rdfs:comment>
+        <rdfs:label xml:lang="en">reachability assessment for event</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
     <!-- https://www.w3id.org/SOCNO#receivesDataFrom -->
 
     <owl:ObjectProperty rdf:about="https://www.w3id.org/SOCNO#receivesDataFrom">
@@ -1128,6 +1138,7 @@
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
+        <rdfs:comment xml:lang="en">An unmanned robotic vehicle that operates at the water surface and supports autonomous control.</rdfs:comment>
         <rdfs:label xml:lang="en">Autonomous surface vehicle</rdfs:label>
         <skos:altLabel xml:lang="en">ASV</skos:altLabel>
     </owl:Class>
@@ -1145,6 +1156,7 @@
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
+        <rdfs:comment xml:lang="en">An unmanned robotic vehicle that operates underwater and supports autonomous control.</rdfs:comment>
         <rdfs:label xml:lang="en">Autonomous underwater vehicle</rdfs:label>
         <skos:altLabel xml:lang="en">AUV</skos:altLabel>
     </owl:Class>
@@ -1155,6 +1167,7 @@
 
     <owl:Class rdf:about="https://www.w3id.org/SOCNO#AcousticCommunicationChannel">
         <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#WirelessCommunicationChannel"/>
+        <rdfs:comment xml:lang="en">A wireless channel that carries information as sound waves through a medium.</rdfs:comment>
         <rdfs:label xml:lang="en">Acoustic communication channel</rdfs:label>
     </owl:Class>
     
@@ -1174,6 +1187,7 @@
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
+        <rdfs:comment xml:lang="en">A wireless technology that uses at least one acoustic communication channel.</rdfs:comment>
         <rdfs:label xml:lang="en">Acoustic communication technology</rdfs:label>
     </owl:Class>
     
@@ -1213,6 +1227,7 @@
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
+        <rdfs:comment xml:lang="en">A vehicle capable of operating in the aerial domain.</rdfs:comment>
         <rdfs:label xml:lang="en">Aerial vehicle</rdfs:label>
     </owl:Class>
     
@@ -1232,6 +1247,7 @@
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
+        <rdfs:comment xml:lang="en">A vehicle that supports automated control, in which predefined procedures execute automatically.</rdfs:comment>
         <rdfs:label xml:lang="en">Automated vehicle</rdfs:label>
     </owl:Class>
     
@@ -1251,6 +1267,7 @@
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
+        <rdfs:comment xml:lang="en">A vehicle that supports autonomous control, in which its controller can make operational decisions without continuous human input.</rdfs:comment>
         <rdfs:label xml:lang="en">Autonomous vehicle</rdfs:label>
     </owl:Class>
     
@@ -1261,6 +1278,7 @@
     <owl:Class rdf:about="https://www.w3id.org/SOCNO#BenthicLander">
         <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#SeafloorPlatform"/>
         <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#UnderwaterStation"/>
+        <rdfs:comment xml:lang="en">An underwater station designed to descend to the seafloor and support instruments while resting there.</rdfs:comment>
         <rdfs:label xml:lang="en">Benthic lander</rdfs:label>
     </owl:Class>
     
@@ -1270,6 +1288,7 @@
 
     <owl:Class rdf:about="https://www.w3id.org/SOCNO#BionicPlatform">
         <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#Platform"/>
+        <rdfs:comment xml:lang="en">A platform whose design or function draws on features of biological organisms.</rdfs:comment>
         <rdfs:label xml:lang="en">Bionic platform</rdfs:label>
     </owl:Class>
     
@@ -1294,6 +1313,7 @@
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
+        <rdfs:comment xml:lang="en">A swarm of at least two bionic platforms in which every member is a bionic platform.</rdfs:comment>
         <rdfs:label xml:lang="en">Bionic platform swarm</rdfs:label>
     </owl:Class>
     
@@ -1304,6 +1324,7 @@
     <owl:Class rdf:about="https://www.w3id.org/SOCNO#BionicVehicle">
         <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#BionicPlatform"/>
         <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#Vehicle"/>
+        <rdfs:comment xml:lang="en">A vehicle whose design or function draws on features of biological organisms.</rdfs:comment>
         <rdfs:label xml:lang="en">Bionic vehicle</rdfs:label>
     </owl:Class>
     
@@ -1313,6 +1334,7 @@
 
     <owl:Class rdf:about="https://www.w3id.org/SOCNO#BrackishWaterMedium">
         <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#WaterMedium"/>
+        <rdfs:comment xml:lang="en">A water medium with salinity between typical freshwater and seawater.</rdfs:comment>
         <rdfs:label xml:lang="en">Brackish water communication medium</rdfs:label>
     </owl:Class>
     
@@ -1322,6 +1344,7 @@
 
     <owl:Class rdf:about="https://www.w3id.org/SOCNO#Buoy">
         <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#Platform"/>
+        <rdfs:comment xml:lang="en">A buoyant platform deployed in water to support equipment, mark a location, or relay information.</rdfs:comment>
         <rdfs:label xml:lang="en">Buoy</rdfs:label>
     </owl:Class>
     
@@ -1361,6 +1384,7 @@
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
+        <rdfs:comment xml:lang="en">A network node that acts as the head of a group of nodes, for example by organizing communication within the group or collecting its data.</rdfs:comment>
         <rdfs:label xml:lang="en">Cluster head node</rdfs:label>
     </owl:Class>
     
@@ -1477,6 +1501,7 @@
     <!-- https://www.w3id.org/SOCNO#ControlMode -->
 
     <owl:Class rdf:about="https://www.w3id.org/SOCNO#ControlMode">
+        <rdfs:comment xml:lang="en">A way in which control is exercised over a vehicle. A vehicle can support several modes, while an operation records the mode used.</rdfs:comment>
         <rdfs:label xml:lang="en">Control mode</rdfs:label>
     </owl:Class>
     
@@ -1493,6 +1518,7 @@
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
+        <rdfs:comment xml:lang="en">A station that acts as a controller for a vehicle.</rdfs:comment>
         <rdfs:label xml:lang="en">Control station</rdfs:label>
     </owl:Class>
     
@@ -1503,6 +1529,7 @@
     <owl:Class rdf:about="https://www.w3id.org/SOCNO#ControlSystem">
         <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/ssn/System"/>
         <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#Controller"/>
+        <rdfs:comment xml:lang="en">A technical system that issues or implements control actions for a vehicle.</rdfs:comment>
         <rdfs:label xml:lang="en">Control system</rdfs:label>
     </owl:Class>
     
@@ -1511,6 +1538,7 @@
     <!-- https://www.w3id.org/SOCNO#Controller -->
 
     <owl:Class rdf:about="https://www.w3id.org/SOCNO#Controller">
+        <rdfs:comment xml:lang="en">An agent or system that directs the behaviour of a vehicle.</rdfs:comment>
         <rdfs:label xml:lang="en">Controller</rdfs:label>
     </owl:Class>
     
@@ -1530,6 +1558,7 @@
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
+        <rdfs:comment xml:lang="en">A network node whose role is to organize communication or cooperation among other nodes.</rdfs:comment>
         <rdfs:label xml:lang="en">Coordinator node</rdfs:label>
     </owl:Class>
     
@@ -1549,6 +1578,7 @@
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
+        <rdfs:comment xml:lang="en">A wired channel that carries signals through a copper conductor.</rdfs:comment>
         <rdfs:label xml:lang="en">Copper cable communication channel</rdfs:label>
     </owl:Class>
     
@@ -1568,6 +1598,7 @@
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
+        <rdfs:comment xml:lang="en">A wired technology that uses at least one copper cable communication channel.</rdfs:comment>
         <rdfs:label xml:lang="en">Copper cable communication technology</rdfs:label>
     </owl:Class>
     
@@ -1577,6 +1608,7 @@
 
     <owl:Class rdf:about="https://www.w3id.org/SOCNO#CopperConductorMedium">
         <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#CableMedium"/>
+        <rdfs:comment xml:lang="en">A cable medium in which copper conducts the electrical signal.</rdfs:comment>
         <rdfs:label xml:lang="en">Copper conductor communication medium</rdfs:label>
     </owl:Class>
     
@@ -1624,6 +1656,7 @@
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
+        <rdfs:comment xml:lang="en">A network node that processes data close to where it is collected or enters the network, for example before forwarding it.</rdfs:comment>
         <rdfs:label xml:lang="en">Edge processing node</rdfs:label>
     </owl:Class>
     
@@ -1633,6 +1666,7 @@
 
     <owl:Class rdf:about="https://www.w3id.org/SOCNO#ElectromagneticCommunicationChannel">
         <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#WirelessCommunicationChannel"/>
+        <rdfs:comment xml:lang="en">A wireless channel that transfers information through electromagnetic fields or waves.</rdfs:comment>
         <rdfs:label xml:lang="en">Electromagnetic communication channel</rdfs:label>
     </owl:Class>
     
@@ -1652,6 +1686,7 @@
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
+        <rdfs:comment xml:lang="en">A wired technology that uses at least one optical fiber communication channel.</rdfs:comment>
         <rdfs:label xml:lang="en">Fiber-optic communication technology</rdfs:label>
     </owl:Class>
     
@@ -1661,6 +1696,7 @@
 
     <owl:Class rdf:about="https://www.w3id.org/SOCNO#FreshwaterMedium">
         <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#WaterMedium"/>
+        <rdfs:comment xml:lang="en">A water medium with a low concentration of dissolved salts.</rdfs:comment>
         <rdfs:label xml:lang="en">Freshwater communication medium</rdfs:label>
     </owl:Class>
     
@@ -1690,6 +1726,7 @@
 
     <owl:Class rdf:about="https://www.w3id.org/SOCNO#Glider">
         <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#Vehicle"/>
+        <rdfs:comment xml:lang="en">A vehicle that uses lift from motion through a fluid to glide.</rdfs:comment>
         <rdfs:label xml:lang="en">Glider vehicle</rdfs:label>
     </owl:Class>
     
@@ -1699,6 +1736,7 @@
 
     <owl:Class rdf:about="https://www.w3id.org/SOCNO#GroundBaseStation">
         <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#LandBasedStation"/>
+        <rdfs:comment xml:lang="en">A land-based station that supports the operation or communication of deployed vehicles or network nodes.</rdfs:comment>
         <rdfs:label xml:lang="en">Ground base station</rdfs:label>
     </owl:Class>
     
@@ -1708,6 +1746,7 @@
 
     <owl:Class rdf:about="https://www.w3id.org/SOCNO#HAUV">
         <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#AUV"/>
+        <rdfs:comment xml:lang="en">An autonomous underwater vehicle designed to hold position or hover in the water column.</rdfs:comment>
         <rdfs:label xml:lang="en">Hovering autonomous underwater vehicle</rdfs:label>
         <skos:altLabel xml:lang="en">HAUV</skos:altLabel>
     </owl:Class>
@@ -1725,6 +1764,7 @@
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
+        <rdfs:comment xml:lang="en">An underwater vehicle designed to operate with people on board.</rdfs:comment>
         <rdfs:label xml:lang="en">Human-occupied vehicle</rdfs:label>
         <skos:altLabel xml:lang="en">HOV</skos:altLabel>
     </owl:Class>
@@ -1742,6 +1782,7 @@
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
+        <rdfs:comment xml:lang="en">A hybrid vehicle capable of operating in the underwater domain.</rdfs:comment>
         <rdfs:label xml:lang="en">Hybrid underwater vehicle</rdfs:label>
         <skos:altLabel xml:lang="en">HUV</skos:altLabel>
     </owl:Class>
@@ -1752,6 +1793,7 @@
 
     <owl:Class rdf:about="https://www.w3id.org/SOCNO#HumanOperator">
         <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#Controller"/>
+        <rdfs:comment xml:lang="en">A person acting as a controller for a vehicle.</rdfs:comment>
         <rdfs:label xml:lang="en">Human operator</rdfs:label>
     </owl:Class>
     
@@ -1806,6 +1848,7 @@
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
+        <rdfs:comment xml:lang="en">A sensor network that qualifies as both an underwater wired sensor network and an underwater wireless sensor network.</rdfs:comment>
         <rdfs:label xml:lang="en">Hybrid underwater sensor network</rdfs:label>
     </owl:Class>
     
@@ -1815,6 +1858,7 @@
 
     <owl:Class rdf:about="https://www.w3id.org/SOCNO#HybridVehicle">
         <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#Vehicle"/>
+        <rdfs:comment xml:lang="en">A vehicle designed to combine distinct operating configurations, such as autonomous and remotely operated modes.</rdfs:comment>
         <rdfs:label xml:lang="en">Hybrid vehicle</rdfs:label>
     </owl:Class>
     
@@ -1842,6 +1886,7 @@
 
     <owl:Class rdf:about="https://www.w3id.org/SOCNO#InfraredCommunicationChannel">
         <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#OpticalCommunicationChannel"/>
+        <rdfs:comment xml:lang="en">An optical wireless channel that carries information using infrared radiation.</rdfs:comment>
         <rdfs:label xml:lang="en">Infrared communication channel</rdfs:label>
         <skos:altLabel xml:lang="en">IR channel</skos:altLabel>
     </owl:Class>
@@ -1862,6 +1907,7 @@
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
+        <rdfs:comment xml:lang="en">An optical wireless technology that uses at least one infrared communication channel.</rdfs:comment>
         <rdfs:label xml:lang="en">Infrared communication technology</rdfs:label>
         <skos:altLabel xml:lang="en">IR communication</skos:altLabel>
     </owl:Class>
@@ -1896,6 +1942,7 @@
 
     <owl:Class rdf:about="https://www.w3id.org/SOCNO#LAUV">
         <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#AUV"/>
+        <rdfs:comment xml:lang="en">An autonomous underwater vehicle designed for low mass and ease of deployment.</rdfs:comment>
         <rdfs:label xml:lang="en">Light autonomous underwater vehicle</rdfs:label>
         <skos:altLabel xml:lang="en">LAUV</skos:altLabel>
     </owl:Class>
@@ -1916,6 +1963,7 @@
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
+        <rdfs:comment xml:lang="en">A station capable of operating in the land domain.</rdfs:comment>
         <rdfs:label xml:lang="en">Land-based station</rdfs:label>
     </owl:Class>
     
@@ -1925,6 +1973,7 @@
 
     <owl:Class rdf:about="https://www.w3id.org/SOCNO#MagneticInductionCommunicationChannel">
         <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#ElectromagneticCommunicationChannel"/>
+        <rdfs:comment xml:lang="en">An electromagnetic wireless channel that transfers information by coupling through a varying magnetic field.</rdfs:comment>
         <rdfs:label xml:lang="en">Magnetic induction communication channel</rdfs:label>
         <skos:altLabel xml:lang="en">MI channel</skos:altLabel>
     </owl:Class>
@@ -1945,6 +1994,7 @@
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
+        <rdfs:comment xml:lang="en">A wireless technology that uses at least one magnetic induction communication channel.</rdfs:comment>
         <rdfs:label xml:lang="en">Magnetic induction communication technology</rdfs:label>
         <skos:altLabel xml:lang="en">MI communication</skos:altLabel>
     </owl:Class>
@@ -1955,6 +2005,7 @@
 
     <owl:Class rdf:about="https://www.w3id.org/SOCNO#MannedVehicle">
         <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#Vehicle"/>
+        <rdfs:comment xml:lang="en">A vehicle designed to operate with people on board.</rdfs:comment>
         <rdfs:label xml:lang="en">Manned vehicle</rdfs:label>
     </owl:Class>
     
@@ -1964,6 +2015,7 @@
 
     <owl:Class rdf:about="https://www.w3id.org/SOCNO#Modem">
         <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#Transceiver"/>
+        <rdfs:comment xml:lang="en">A transceiver that modulates signals for transmission and demodulates received signals to recover information.</rdfs:comment>
         <rdfs:label xml:lang="en">Communication modem</rdfs:label>
     </owl:Class>
     
@@ -1973,6 +2025,7 @@
 
     <owl:Class rdf:about="https://www.w3id.org/SOCNO#MotorizedVehicle">
         <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#Vehicle"/>
+        <rdfs:comment xml:lang="en">A vehicle equipped with a motor for propulsion.</rdfs:comment>
         <rdfs:label xml:lang="en">Motorized vehicle</rdfs:label>
     </owl:Class>
     
@@ -1989,6 +2042,7 @@
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
+        <rdfs:comment xml:lang="en">A vessel equipped with a motor for propulsion.</rdfs:comment>
         <rdfs:label xml:lang="en">Motorized vessel</rdfs:label>
     </owl:Class>
     
@@ -2091,6 +2145,7 @@
     <!-- https://www.w3id.org/SOCNO#OperatingDomain -->
 
     <owl:Class rdf:about="https://www.w3id.org/SOCNO#OperatingDomain">
+        <rdfs:comment xml:lang="en">A category of environment in which a platform or vehicle operation can occur, such as the water surface, the seafloor, or the water column.</rdfs:comment>
         <rdfs:label xml:lang="en">Operating domain</rdfs:label>
     </owl:Class>
     
@@ -2109,6 +2164,7 @@
 
     <owl:Class rdf:about="https://www.w3id.org/SOCNO#OpticalCommunicationChannel">
         <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#WirelessCommunicationChannel"/>
+        <rdfs:comment xml:lang="en">A wireless channel that carries information using optical radiation.</rdfs:comment>
         <rdfs:label xml:lang="en">Optical communication channel</rdfs:label>
     </owl:Class>
     
@@ -2128,6 +2184,7 @@
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
+        <rdfs:comment xml:lang="en">A wired channel that guides optical signals through an optical fiber.</rdfs:comment>
         <rdfs:label xml:lang="en">Optical fiber communication channel</rdfs:label>
     </owl:Class>
     
@@ -2137,6 +2194,7 @@
 
     <owl:Class rdf:about="https://www.w3id.org/SOCNO#OpticalFiberMedium">
         <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#CableMedium"/>
+        <rdfs:comment xml:lang="en">A cable medium that guides light through an optical fiber.</rdfs:comment>
         <rdfs:label xml:lang="en">Optical fiber communication medium</rdfs:label>
     </owl:Class>
     
@@ -2156,6 +2214,7 @@
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
+        <rdfs:comment xml:lang="en">A wireless technology that uses at least one optical communication channel.</rdfs:comment>
         <rdfs:label xml:lang="en">Optical wireless communication technology</rdfs:label>
         <skos:altLabel xml:lang="en">OWC</skos:altLabel>
     </owl:Class>
@@ -2186,6 +2245,7 @@
 
     <owl:Class rdf:about="https://www.w3id.org/SOCNO#Platform">
         <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/sosa/Platform"/>
+        <rdfs:comment xml:lang="en">A physical asset that can host equipment or support operations, such as a vehicle, buoy, or station.</rdfs:comment>
         <rdfs:label xml:lang="en">Platform</rdfs:label>
     </owl:Class>
     
@@ -2194,6 +2254,7 @@
     <!-- https://www.w3id.org/SOCNO#PlatformCollection -->
 
     <owl:Class rdf:about="https://www.w3id.org/SOCNO#PlatformCollection">
+        <rdfs:comment xml:lang="en">A grouping whose members are platforms, including collections organized as swarms.</rdfs:comment>
         <rdfs:label xml:lang="en">Platform collection</rdfs:label>
     </owl:Class>
     
@@ -2203,6 +2264,7 @@
 
     <owl:Class rdf:about="https://www.w3id.org/SOCNO#ROTV">
         <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#ROV"/>
+        <rdfs:comment xml:lang="en">A remotely operated unmanned underwater vehicle designed to be towed.</rdfs:comment>
         <rdfs:label xml:lang="en">Remotely operated towed vehicle</rdfs:label>
         <skos:altLabel xml:lang="en">ROTV</skos:altLabel>
     </owl:Class>
@@ -2220,6 +2282,7 @@
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
+        <rdfs:comment xml:lang="en">An unmanned robotic vehicle that operates underwater and supports remote control.</rdfs:comment>
         <rdfs:label xml:lang="en">Remotely operated vehicle</rdfs:label>
         <skos:altLabel xml:lang="en">ROV</skos:altLabel>
     </owl:Class>
@@ -2237,6 +2300,7 @@
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
+        <rdfs:comment xml:lang="en">An unmanned underwater vehicle that supports both remote and autonomous control.</rdfs:comment>
         <rdfs:label xml:lang="en">Remotely operated vehicle-autonomous underwater vehicle hybrid</rdfs:label>
         <skos:altLabel xml:lang="en">ROV-AUV</skos:altLabel>
     </owl:Class>
@@ -2247,6 +2311,7 @@
 
     <owl:Class rdf:about="https://www.w3id.org/SOCNO#RadioFrequencyCommunicationChannel">
         <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#ElectromagneticCommunicationChannel"/>
+        <rdfs:comment xml:lang="en">An electromagnetic wireless channel that carries information at radio frequencies.</rdfs:comment>
         <rdfs:label xml:lang="en">Radio-frequency communication channel</rdfs:label>
         <skos:altLabel xml:lang="en">RF channel</skos:altLabel>
     </owl:Class>
@@ -2267,6 +2332,7 @@
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
+        <rdfs:comment xml:lang="en">A wireless technology that uses at least one radio-frequency communication channel.</rdfs:comment>
         <rdfs:label xml:lang="en">Radio-frequency communication technology</rdfs:label>
         <skos:altLabel xml:lang="en">RF communication</skos:altLabel>
     </owl:Class>
@@ -2295,6 +2361,7 @@
 
     <owl:Class rdf:about="https://www.w3id.org/SOCNO#Receiver">
         <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#CommunicationInterface"/>
+        <rdfs:comment xml:lang="en">A communication interface that receives signals from a communication link.</rdfs:comment>
         <rdfs:label xml:lang="en">Communication receiver</rdfs:label>
     </owl:Class>
     
@@ -2324,6 +2391,7 @@
 
     <owl:Class rdf:about="https://www.w3id.org/SOCNO#RemoteControlStation">
         <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#ControlStation"/>
+        <rdfs:comment xml:lang="en">A control station from which a vehicle is operated at a distance.</rdfs:comment>
         <rdfs:label xml:lang="en">Remote control station</rdfs:label>
     </owl:Class>
     
@@ -2343,6 +2411,7 @@
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
+        <rdfs:comment xml:lang="en">A vehicle that supports remote operation, regardless of its operating domain or whether it carries people.</rdfs:comment>
         <rdfs:label xml:lang="en">Remotely operated vehicle</rdfs:label>
     </owl:Class>
     
@@ -2382,6 +2451,7 @@
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
+        <rdfs:comment xml:lang="en">A vehicle equipped with at least one robotic control system.</rdfs:comment>
         <rdfs:label xml:lang="en">Robot vehicle</rdfs:label>
     </owl:Class>
     
@@ -2391,6 +2461,7 @@
 
     <owl:Class rdf:about="https://www.w3id.org/SOCNO#RoboticControlSystem">
         <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#ControlSystem"/>
+        <rdfs:comment xml:lang="en">A control system that implements robotic vehicle functions, such as navigation or actuation.</rdfs:comment>
         <rdfs:label xml:lang="en">Robotic control system</rdfs:label>
     </owl:Class>
     
@@ -2429,6 +2500,7 @@
 
     <owl:Class rdf:about="https://www.w3id.org/SOCNO#SalineWaterMedium">
         <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#WaterMedium"/>
+        <rdfs:comment xml:lang="en">A water medium with a substantial concentration of dissolved salts, including seawater.</rdfs:comment>
         <rdfs:label xml:lang="en">Saline water communication medium</rdfs:label>
         <skos:altLabel xml:lang="en">Saltwater communication medium</skos:altLabel>
     </owl:Class>
@@ -2440,6 +2512,7 @@
     <owl:Class rdf:about="https://www.w3id.org/SOCNO#SeabedNode">
         <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#SeafloorPlatform"/>
         <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#UnderwaterStation"/>
+        <rdfs:comment xml:lang="en">A physical underwater station deployed on the seabed to host equipment or support local operations.</rdfs:comment>
         <rdfs:label xml:lang="en">Seabed node</rdfs:label>
     </owl:Class>
     
@@ -2461,6 +2534,7 @@
                 <owl:hasValue rdf:resource="https://www.w3id.org/SOCNO#UnderwaterDomain"/>
             </owl:Restriction>
         </rdfs:subClassOf>
+        <rdfs:comment xml:lang="en">A physical platform that supports operation in both the seafloor and underwater domains.</rdfs:comment>
         <rdfs:label xml:lang="en">Seafloor platform</rdfs:label>
     </owl:Class>
     
@@ -2470,6 +2544,7 @@
 
     <owl:Class rdf:about="https://www.w3id.org/SOCNO#SeawaterMedium">
         <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#SalineWaterMedium"/>
+        <rdfs:comment xml:lang="en">A saline water medium consisting of water from a sea or ocean.</rdfs:comment>
         <rdfs:label xml:lang="en">Seawater communication medium</rdfs:label>
     </owl:Class>
     
@@ -2508,6 +2583,7 @@
 
     <owl:Class rdf:about="https://www.w3id.org/SOCNO#ShoreStation">
         <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#LandBasedStation"/>
+        <rdfs:comment xml:lang="en">A land-based station on or near the shore that supports maritime or underwater operations.</rdfs:comment>
         <rdfs:label xml:lang="en">Shore station</rdfs:label>
     </owl:Class>
     
@@ -2545,6 +2621,7 @@
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
+        <rdfs:comment xml:lang="en">A network node that acts as a destination for data or observations.</rdfs:comment>
         <rdfs:label xml:lang="en">Sink node</rdfs:label>
     </owl:Class>
     
@@ -2564,6 +2641,7 @@
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
+        <rdfs:comment xml:lang="en">A network node that acts as a point of origin for data or observations.</rdfs:comment>
         <rdfs:label xml:lang="en">Source node</rdfs:label>
     </owl:Class>
     
@@ -2573,6 +2651,7 @@
 
     <owl:Class rdf:about="https://www.w3id.org/SOCNO#Station">
         <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#Platform"/>
+        <rdfs:comment xml:lang="en">A platform deployed at a location to host equipment or support operations.</rdfs:comment>
         <rdfs:label xml:lang="en">Station</rdfs:label>
     </owl:Class>
     
@@ -2592,6 +2671,7 @@
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
+        <rdfs:comment xml:lang="en">A buoy capable of operating below the water surface.</rdfs:comment>
         <rdfs:label xml:lang="en">Submerged buoy</rdfs:label>
         <skos:altLabel xml:lang="en">Underwater Buoy</skos:altLabel>
     </owl:Class>
@@ -2612,6 +2692,7 @@
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
+        <rdfs:comment xml:lang="en">A buoy capable of operating at the water surface.</rdfs:comment>
         <rdfs:label xml:lang="en">Surface buoy</rdfs:label>
     </owl:Class>
     
@@ -2628,6 +2709,7 @@
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
+        <rdfs:comment xml:lang="en">An autonomous unmanned surface vehicle that uses a gliding mode of locomotion.</rdfs:comment>
         <rdfs:label xml:lang="en">Surface glider</rdfs:label>
     </owl:Class>
     
@@ -2647,6 +2729,7 @@
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
+        <rdfs:comment xml:lang="en">A vehicle capable of operating at the water surface.</rdfs:comment>
         <rdfs:label xml:lang="en">Surface vehicle</rdfs:label>
     </owl:Class>
     
@@ -2663,6 +2746,7 @@
                 <owl:onClass rdf:resource="https://www.w3id.org/SOCNO#Platform"/>
             </owl:Restriction>
         </rdfs:subClassOf>
+        <rdfs:comment xml:lang="en">A platform collection with at least two member platforms that form a coordinated group.</rdfs:comment>
         <rdfs:label xml:lang="en">Platform swarm</rdfs:label>
     </owl:Class>
     
@@ -2679,6 +2763,7 @@
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
+        <rdfs:comment xml:lang="en">A communication interface that can both receive and transmit signals.</rdfs:comment>
         <rdfs:label xml:lang="en">Communication transceiver</rdfs:label>
     </owl:Class>
     
@@ -2688,6 +2773,7 @@
 
     <owl:Class rdf:about="https://www.w3id.org/SOCNO#Transmitter">
         <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#CommunicationInterface"/>
+        <rdfs:comment xml:lang="en">A communication interface that sends signals over a communication link.</rdfs:comment>
         <rdfs:label xml:lang="en">Communication transmitter</rdfs:label>
     </owl:Class>
     
@@ -2705,6 +2791,7 @@
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
+        <rdfs:comment xml:lang="en">An unmanned robotic vehicle capable of operating in the aerial domain.</rdfs:comment>
         <rdfs:label xml:lang="en">Unmanned aerial vehicle</rdfs:label>
         <skos:altLabel xml:lang="en">UAV</skos:altLabel>
     </owl:Class>
@@ -2722,6 +2809,7 @@
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
+        <rdfs:comment xml:lang="en">An unmanned robotic vehicle capable of operating both in the air and autonomously underwater.</rdfs:comment>
         <rdfs:label xml:lang="en">Unmanned aerial vehicle-autonomous underwater vehicle hybrid</rdfs:label>
         <skos:altLabel xml:lang="en">UAV-AUV</skos:altLabel>
     </owl:Class>
@@ -2739,6 +2827,7 @@
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
+        <rdfs:comment xml:lang="en">An underwater bionic vehicle equipped with a robotic control system.</rdfs:comment>
         <rdfs:label xml:lang="en">Underwater bionic robot</rdfs:label>
         <skos:altLabel xml:lang="en">UBR</skos:altLabel>
     </owl:Class>
@@ -2756,6 +2845,7 @@
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
+        <rdfs:comment xml:lang="en">A bionic vehicle capable of operating in the underwater domain.</rdfs:comment>
         <rdfs:label xml:lang="en">Underwater bionic vehicle</rdfs:label>
         <skos:altLabel xml:lang="en">UBV</skos:altLabel>
     </owl:Class>
@@ -2774,6 +2864,7 @@
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
+        <rdfs:comment xml:lang="en">An unmanned robotic vehicle capable of operating at the water surface.</rdfs:comment>
         <rdfs:label xml:lang="en">Unmanned surface vehicle</rdfs:label>
         <skos:altLabel xml:lang="en">USV</skos:altLabel>
     </owl:Class>
@@ -2792,6 +2883,7 @@
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
+        <rdfs:comment xml:lang="en">An unmanned robotic vehicle capable of operating in the underwater domain.</rdfs:comment>
         <rdfs:label xml:lang="en">Unmanned underwater vehicle</rdfs:label>
         <skos:altLabel xml:lang="en">UUV</skos:altLabel>
     </owl:Class>
@@ -2817,6 +2909,7 @@
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
+        <rdfs:comment xml:lang="en">A swarm of at least two unmanned underwater vehicles in which every member is an unmanned underwater vehicle.</rdfs:comment>
         <rdfs:label xml:lang="en">Unmanned underwater vehicle swarm</rdfs:label>
         <skos:altLabel xml:lang="en">UUVS</skos:altLabel>
     </owl:Class>
@@ -2834,6 +2927,7 @@
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
+        <rdfs:comment xml:lang="en">An underwater wireless channel that carries information as sound waves through water.</rdfs:comment>
         <rdfs:label xml:lang="en">Underwater acoustic communication channel</rdfs:label>
     </owl:Class>
     
@@ -2853,6 +2947,7 @@
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
+        <rdfs:comment xml:lang="en">An underwater wireless sensor network that uses at least one underwater wireless acoustic technology.</rdfs:comment>
         <rdfs:label xml:lang="en">Underwater acoustic sensor network</rdfs:label>
         <skos:altLabel xml:lang="en">UASN</skos:altLabel>
     </owl:Class>
@@ -2873,6 +2968,7 @@
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
+        <rdfs:comment xml:lang="en">A communication channel that supports signal transmission in the underwater domain.</rdfs:comment>
         <rdfs:label xml:lang="en">Underwater communication channel</rdfs:label>
     </owl:Class>
     
@@ -2937,6 +3033,7 @@
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
+        <rdfs:comment xml:lang="en">A communication technology that uses at least one channel that supports the underwater domain.</rdfs:comment>
         <rdfs:label xml:lang="en">Underwater communication technology</rdfs:label>
     </owl:Class>
     
@@ -2953,6 +3050,7 @@
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
+        <rdfs:comment xml:lang="en">An underwater wired channel that carries electrical signals through a copper conductor.</rdfs:comment>
         <rdfs:label xml:lang="en">Underwater copper cable communication channel</rdfs:label>
     </owl:Class>
     
@@ -2973,6 +3071,7 @@
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
+        <rdfs:comment xml:lang="en">An underwater wired technology that uses at least one underwater copper cable communication channel.</rdfs:comment>
         <rdfs:label xml:lang="en">Underwater copper cable communication technology</rdfs:label>
     </owl:Class>
     
@@ -3002,6 +3101,7 @@
 
     <owl:Class rdf:about="https://www.w3id.org/SOCNO#UnderwaterDockingStation">
         <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#UnderwaterStation"/>
+        <rdfs:comment xml:lang="en">An underwater station that provides an interface for a vehicle to dock.</rdfs:comment>
         <rdfs:label xml:lang="en">Underwater docking station</rdfs:label>
     </owl:Class>
     
@@ -3022,6 +3122,7 @@
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
+        <rdfs:comment xml:lang="en">An underwater wired technology that uses at least one underwater optical fiber communication channel.</rdfs:comment>
         <rdfs:label xml:lang="en">Underwater fiber-optic communication technology</rdfs:label>
     </owl:Class>
     
@@ -3058,6 +3159,7 @@
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
+        <rdfs:comment xml:lang="en">An autonomous underwater vehicle that uses a gliding mode of locomotion.</rdfs:comment>
         <rdfs:label xml:lang="en">Underwater glider</rdfs:label>
     </owl:Class>
     
@@ -3074,6 +3176,7 @@
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
+        <rdfs:comment xml:lang="en">An underwater optical wireless channel that carries information using infrared radiation.</rdfs:comment>
         <rdfs:label xml:lang="en">Underwater infrared communication channel</rdfs:label>
     </owl:Class>
     
@@ -3094,6 +3197,7 @@
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
+        <rdfs:comment xml:lang="en">An underwater wireless technology that uses at least one underwater infrared communication channel.</rdfs:comment>
         <rdfs:label xml:lang="en">Underwater infrared communication technology</rdfs:label>
         <skos:altLabel xml:lang="en">Underwater IR communication</skos:altLabel>
     </owl:Class>
@@ -3114,6 +3218,7 @@
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
+        <rdfs:comment xml:lang="en">An underwater optical wireless sensor network that uses at least one underwater infrared technology.</rdfs:comment>
         <rdfs:label xml:lang="en">Underwater infrared sensor network</rdfs:label>
     </owl:Class>
     
@@ -3130,6 +3235,7 @@
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
+        <rdfs:comment xml:lang="en">An underwater wireless channel that transfers information through magnetic induction.</rdfs:comment>
         <rdfs:label xml:lang="en">Underwater magnetic induction communication channel</rdfs:label>
     </owl:Class>
     
@@ -3150,6 +3256,7 @@
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
+        <rdfs:comment xml:lang="en">An underwater wireless technology that uses at least one underwater magnetic induction communication channel.</rdfs:comment>
         <rdfs:label xml:lang="en">Underwater magnetic induction communication technology</rdfs:label>
         <skos:altLabel xml:lang="en">Underwater MI communication</skos:altLabel>
     </owl:Class>
@@ -3170,6 +3277,7 @@
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
+        <rdfs:comment xml:lang="en">An underwater wireless sensor network that uses at least one underwater magnetic induction technology.</rdfs:comment>
         <rdfs:label xml:lang="en">Underwater magnetic induction sensor network</rdfs:label>
     </owl:Class>
     
@@ -3186,6 +3294,7 @@
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
+        <rdfs:comment xml:lang="en">An underwater wireless channel that carries information using optical radiation through water.</rdfs:comment>
         <rdfs:label xml:lang="en">Underwater optical communication channel</rdfs:label>
     </owl:Class>
     
@@ -3202,6 +3311,7 @@
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
+        <rdfs:comment xml:lang="en">An underwater wired channel that carries optical signals guided through an optical fiber.</rdfs:comment>
         <rdfs:label xml:lang="en">Underwater optical fiber communication channel</rdfs:label>
     </owl:Class>
     
@@ -3221,6 +3331,7 @@
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
+        <rdfs:comment xml:lang="en">An underwater wireless sensor network that uses at least one underwater wireless optical technology.</rdfs:comment>
         <rdfs:label xml:lang="en">Underwater optical wireless sensor network</rdfs:label>
         <skos:altLabel xml:lang="en">UOWSN</skos:altLabel>
     </owl:Class>
@@ -3238,6 +3349,7 @@
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
+        <rdfs:comment xml:lang="en">An underwater wireless channel that carries information at radio frequencies.</rdfs:comment>
         <rdfs:label xml:lang="en">Underwater radio-frequency communication channel</rdfs:label>
     </owl:Class>
     
@@ -3258,6 +3370,7 @@
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
+        <rdfs:comment xml:lang="en">An underwater wireless technology that uses at least one underwater radio-frequency communication channel.</rdfs:comment>
         <rdfs:label xml:lang="en">Underwater radio-frequency communication technology</rdfs:label>
         <skos:altLabel xml:lang="en">Underwater RF communication</skos:altLabel>
     </owl:Class>
@@ -3278,6 +3391,7 @@
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
+        <rdfs:comment xml:lang="en">An underwater wireless sensor network that uses at least one underwater radio-frequency technology.</rdfs:comment>
         <rdfs:label xml:lang="en">Underwater radio-frequency sensor network</rdfs:label>
     </owl:Class>
     
@@ -3287,6 +3401,7 @@
 
     <owl:Class rdf:about="https://www.w3id.org/SOCNO#UnderwaterSpaceStation">
         <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#UnderwaterStation"/>
+        <rdfs:comment xml:lang="en">A submerged station that provides a working or living environment for extended underwater activities.</rdfs:comment>
         <rdfs:label xml:lang="en">Underwater space station</rdfs:label>
     </owl:Class>
     
@@ -3306,6 +3421,7 @@
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
+        <rdfs:comment xml:lang="en">A station capable of operating in the underwater domain.</rdfs:comment>
         <rdfs:label xml:lang="en">Underwater station</rdfs:label>
     </owl:Class>
     
@@ -3325,6 +3441,7 @@
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
+        <rdfs:comment xml:lang="en">A vehicle capable of operating in the underwater domain.</rdfs:comment>
         <rdfs:label xml:lang="en">Underwater vehicle</rdfs:label>
     </owl:Class>
     
@@ -3341,6 +3458,7 @@
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
+        <rdfs:comment xml:lang="en">An underwater optical wireless channel that carries information using visible light.</rdfs:comment>
         <rdfs:label xml:lang="en">Underwater visible light communication channel</rdfs:label>
     </owl:Class>
     
@@ -3361,6 +3479,7 @@
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
+        <rdfs:comment xml:lang="en">An underwater optical wireless technology that uses at least one underwater visible light communication channel.</rdfs:comment>
         <rdfs:label xml:lang="en">Underwater visible light communication technology</rdfs:label>
         <skos:altLabel xml:lang="en">Underwater VLC</skos:altLabel>
     </owl:Class>
@@ -3381,6 +3500,7 @@
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
+        <rdfs:comment xml:lang="en">An underwater optical wireless sensor network that uses at least one underwater visible light technology.</rdfs:comment>
         <rdfs:label xml:lang="en">Underwater visible light sensor network</rdfs:label>
     </owl:Class>
     
@@ -3401,6 +3521,7 @@
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
+        <rdfs:comment xml:lang="en">An underwater channel that carries signals along a physical cable.</rdfs:comment>
         <rdfs:label xml:lang="en">Underwater wired communication channel</rdfs:label>
     </owl:Class>
     
@@ -3417,6 +3538,7 @@
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
+        <rdfs:comment xml:lang="en">A wired technology that also uses a communication channel supporting the underwater domain.</rdfs:comment>
         <rdfs:label xml:lang="en">Underwater wired communication technology</rdfs:label>
     </owl:Class>
     
@@ -3462,6 +3584,7 @@
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
+        <rdfs:comment xml:lang="en">A communication system with at least one interface that supports an underwater wireless acoustic technology.</rdfs:comment>
         <rdfs:label xml:lang="en">Underwater wireless acoustic communication system</rdfs:label>
         <skos:altLabel xml:lang="en">UWAC system</skos:altLabel>
     </owl:Class>
@@ -3506,6 +3629,7 @@
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
+        <rdfs:comment xml:lang="en">An underwater wireless channel in which signals propagate through water.</rdfs:comment>
         <rdfs:label xml:lang="en">Underwater wireless communication channel</rdfs:label>
     </owl:Class>
     
@@ -3522,6 +3646,7 @@
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
+        <rdfs:comment xml:lang="en">A wireless technology that also uses a communication channel supporting the underwater domain.</rdfs:comment>
         <rdfs:label xml:lang="en">Underwater wireless communication technology</rdfs:label>
         <skos:altLabel xml:lang="en">UWC</skos:altLabel>
     </owl:Class>
@@ -3547,6 +3672,7 @@
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
+        <rdfs:comment xml:lang="en">A communication system with at least one interface that supports an underwater wireless optical technology.</rdfs:comment>
         <rdfs:label xml:lang="en">Underwater wireless optical communication system</rdfs:label>
         <skos:altLabel xml:lang="en">UOWC system</skos:altLabel>
         <skos:altLabel xml:lang="en">UWOC system</skos:altLabel>
@@ -3604,6 +3730,7 @@
 
     <owl:Class rdf:about="https://www.w3id.org/SOCNO#UnmannedVehicle">
         <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#Vehicle"/>
+        <rdfs:comment xml:lang="en">A vehicle designed to operate without people on board.</rdfs:comment>
         <rdfs:label xml:lang="en">Unmanned vehicle</rdfs:label>
     </owl:Class>
     
@@ -3613,6 +3740,7 @@
 
     <owl:Class rdf:about="https://www.w3id.org/SOCNO#UnmotorizedVehicle">
         <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#Vehicle"/>
+        <rdfs:comment xml:lang="en">A vehicle whose propulsion does not rely on an onboard motor.</rdfs:comment>
         <rdfs:label xml:lang="en">Unmotorized vehicle</rdfs:label>
     </owl:Class>
     
@@ -3629,6 +3757,7 @@
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
+        <rdfs:comment xml:lang="en">A vessel whose propulsion does not rely on an onboard motor.</rdfs:comment>
         <rdfs:label xml:lang="en">Unmotorized vessel</rdfs:label>
     </owl:Class>
     
@@ -3639,6 +3768,7 @@
     <owl:Class rdf:about="https://www.w3id.org/SOCNO#Vehicle">
         <rdfs:subClassOf rdf:resource="http://schema.org/Vehicle"/>
         <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#Platform"/>
+        <rdfs:comment xml:lang="en">A mobile platform designed to travel through one or more operating domains.</rdfs:comment>
         <rdfs:label xml:lang="en">Vehicle</rdfs:label>
     </owl:Class>
     
@@ -3647,6 +3777,7 @@
     <!-- https://www.w3id.org/SOCNO#VehicleOperation -->
 
     <owl:Class rdf:about="https://www.w3id.org/SOCNO#VehicleOperation">
+        <rdfs:comment xml:lang="en">An instance of a vehicle carrying out an activity, which can record the control mode and operating domain used.</rdfs:comment>
         <rdfs:label xml:lang="en">Vehicle operation</rdfs:label>
     </owl:Class>
     
@@ -3656,6 +3787,7 @@
 
     <owl:Class rdf:about="https://www.w3id.org/SOCNO#Vessel">
         <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#Vehicle"/>
+        <rdfs:comment xml:lang="en">A vehicle designed to navigate in or on water.</rdfs:comment>
         <rdfs:label xml:lang="en">Vessel</rdfs:label>
     </owl:Class>
     
@@ -3665,6 +3797,7 @@
 
     <owl:Class rdf:about="https://www.w3id.org/SOCNO#VisibleLightCommunicationChannel">
         <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#OpticalCommunicationChannel"/>
+        <rdfs:comment xml:lang="en">An optical wireless channel that carries information using visible light.</rdfs:comment>
         <rdfs:label xml:lang="en">Visible light communication channel</rdfs:label>
         <skos:altLabel xml:lang="en">VLC channel</skos:altLabel>
     </owl:Class>
@@ -3685,6 +3818,7 @@
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
+        <rdfs:comment xml:lang="en">An optical wireless technology that uses at least one visible light communication channel.</rdfs:comment>
         <rdfs:label xml:lang="en">Visible light communication technology</rdfs:label>
         <skos:altLabel xml:lang="en">VLC</skos:altLabel>
     </owl:Class>
@@ -3695,6 +3829,7 @@
 
     <owl:Class rdf:about="https://www.w3id.org/SOCNO#WaterMedium">
         <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#CommunicationMedium"/>
+        <rdfs:comment xml:lang="en">A communication medium consisting of water, such as freshwater, brackish water, or seawater.</rdfs:comment>
         <rdfs:label xml:lang="en">Water communication medium</rdfs:label>
     </owl:Class>
     
@@ -3704,6 +3839,7 @@
 
     <owl:Class rdf:about="https://www.w3id.org/SOCNO#WiredCommunicationChannel">
         <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#CommunicationChannel"/>
+        <rdfs:comment xml:lang="en">A channel that guides signals along a physical connection such as a conductor or optical fiber.</rdfs:comment>
         <rdfs:label xml:lang="en">Wired communication channel</rdfs:label>
     </owl:Class>
     
@@ -3723,6 +3859,7 @@
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
+        <rdfs:comment xml:lang="en">A communication technology that uses at least one wired communication channel.</rdfs:comment>
         <rdfs:label xml:lang="en">Wired communication technology</rdfs:label>
     </owl:Class>
     
@@ -3756,6 +3893,7 @@
 
     <owl:Class rdf:about="https://www.w3id.org/SOCNO#WirelessCommunicationChannel">
         <rdfs:subClassOf rdf:resource="https://www.w3id.org/SOCNO#CommunicationChannel"/>
+        <rdfs:comment xml:lang="en">A channel that carries signals through the surrounding medium without a cable connecting the endpoints.</rdfs:comment>
         <rdfs:label xml:lang="en">Wireless communication channel</rdfs:label>
     </owl:Class>
     
@@ -3775,6 +3913,7 @@
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
+        <rdfs:comment xml:lang="en">A communication technology that uses at least one wireless communication channel.</rdfs:comment>
         <rdfs:label xml:lang="en">Wireless communication technology</rdfs:label>
     </owl:Class>
     

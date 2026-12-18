@@ -14,7 +14,7 @@
                               owl:versionIRI <https://www.w3id.org/SOCNO/1.0> ;
                               owl:imports sosa: ,
                                           ssn: ;
-                              <http://purl.org/dc/terms/abstract> "SOCNO Abstract"@en ;
+                              <http://purl.org/dc/terms/abstract> "SOCNO models communication networks in maritime and underwater environments. It connects physical platforms and infrastructure with logical network nodes, communication links and data routes, and provides vocabulary for describing operational and security states and the effects of simulated events."@en ;
                               <http://purl.org/dc/terms/author> <https://orcid.org/0000-0003-3458-4748> ,
                                                                 <https://orcid.org/0009-0004-0088-8633> ;
                               <http://purl.org/dc/terms/contributor> <https://orcid.org/0000-0003-3458-4748> ,
@@ -22,17 +22,16 @@
                               <http://purl.org/dc/terms/created> "2026-08-07"^^xsd:date ;
                               <http://purl.org/dc/terms/creator> <https://orcid.org/0000-0003-3458-4748> ,
                                                                  <https://orcid.org/0009-0004-0088-8633> ;
-                              <http://purl.org/dc/terms/description> "SOCNO Description"@en ;
+                              <http://purl.org/dc/terms/description> "SOCNO is an OWL ontology for describing maritime platforms and vehicle operations, network nodes and their roles, communication systems and interfaces, and the technologies, channels and media used by communication networks. It reuses SOSA and SSN for observations, hosting and system composition. Its vocabulary relates directed links to physical infrastructure and dependencies, represents data flows with ordered candidate routes, and records operational and security states, reachability assessments, simulated events, alerts and assessed impacts."@en ;
                               <http://purl.org/dc/terms/license> <https://creativecommons.org/licenses/by-nc-sa/4.0/> ;
-                              <http://purl.org/dc/terms/modified> "2026-08-07"^^xsd:date ;
+                              <http://purl.org/dc/terms/modified> "2026-12-18"^^xsd:date ;
                               <http://purl.org/dc/terms/subject> "Smart Ocean, Internet of Underwater Things, Subsea Internet of Things, Underwater Communication, Underwater Wireless Sensor Network, Ontology Engineering, Sensor Ontology, Semantic Sensor Network, Smart Sensor"@en ;
-                              <http://purl.org/dc/terms/title> "SOCNO Ontology"@en ;
+                              <http://purl.org/dc/terms/title> "SOCNO - Smart Ocean Communication Network Ontology"@en ;
                               <http://purl.org/vocab/vann/preferredNamespacePrefix> "socno"@en ;
-                              <http://purl.org/vocab/vann/preferredNamespaceUri> "https://www.w3id.org/SOCNO" ;
+                              <http://purl.org/vocab/vann/preferredNamespaceUri> "https://www.w3id.org/SOCNO#" ;
                               schema:codeRepository <https://github.com/doernern/SOCNO/> ;
                               rdfs:label "SOCNO"@en ;
-                              owl:versionInfo "1.0"@en ;
-                              skos:altLabel "Smart Ocean Communication and Networking Ontology"@en .
+                              owl:versionInfo "1.0"@en .
 
 #################################################################
 #    Annotation properties
@@ -569,6 +568,14 @@ xsd:date rdf:type rdfs:Datatype .
                    rdfs:label "performs operation"@en .
 
 
+###  https://www.w3id.org/SOCNO#reachabilityForEvent
+:reachabilityForEvent rdf:type owl:ObjectProperty ;
+                      rdfs:domain :ReachabilityAssessment ;
+                      rdfs:range :SimulatedEvent ;
+                      rdfs:comment "Identifies the simulated event after which a reachability assessment was made."@en ;
+                      rdfs:label "reachability assessment for event"@en .
+
+
 ###  https://www.w3id.org/SOCNO#receivesDataFrom
 :receivesDataFrom rdf:type owl:ObjectProperty ;
                   rdfs:domain :NetworkNode ;
@@ -799,6 +806,7 @@ schema:Vehicle rdf:type owl:Class .
                                               ) ;
                            rdf:type owl:Class
                          ] ;
+     rdfs:comment "An unmanned robotic vehicle that operates at the water surface and supports autonomous control."@en ;
      rdfs:label "Autonomous surface vehicle"@en ;
      skos:altLabel "ASV"@en .
 
@@ -810,6 +818,7 @@ schema:Vehicle rdf:type owl:Class .
                                               ) ;
                            rdf:type owl:Class
                          ] ;
+     rdfs:comment "An unmanned robotic vehicle that operates underwater and supports autonomous control."@en ;
      rdfs:label "Autonomous underwater vehicle"@en ;
      skos:altLabel "AUV"@en .
 
@@ -817,6 +826,7 @@ schema:Vehicle rdf:type owl:Class .
 ###  https://www.w3id.org/SOCNO#AcousticCommunicationChannel
 :AcousticCommunicationChannel rdf:type owl:Class ;
                               rdfs:subClassOf :WirelessCommunicationChannel ;
+                              rdfs:comment "A wireless channel that carries information as sound waves through a medium."@en ;
                               rdfs:label "Acoustic communication channel"@en .
 
 
@@ -830,6 +840,7 @@ schema:Vehicle rdf:type owl:Class .
                                                                           ) ;
                                                        rdf:type owl:Class
                                                      ] ;
+                                 rdfs:comment "A wireless technology that uses at least one acoustic communication channel."@en ;
                                  rdfs:label "Acoustic communication technology"@en .
 
 
@@ -857,6 +868,7 @@ schema:Vehicle rdf:type owl:Class .
                                                         ) ;
                                      rdf:type owl:Class
                                    ] ;
+               rdfs:comment "A vehicle capable of operating in the aerial domain."@en ;
                rdfs:label "Aerial vehicle"@en .
 
 
@@ -870,6 +882,7 @@ schema:Vehicle rdf:type owl:Class .
                                                            ) ;
                                         rdf:type owl:Class
                                       ] ;
+                  rdfs:comment "A vehicle that supports automated control, in which predefined procedures execute automatically."@en ;
                   rdfs:label "Automated vehicle"@en .
 
 
@@ -883,6 +896,7 @@ schema:Vehicle rdf:type owl:Class .
                                                             ) ;
                                          rdf:type owl:Class
                                        ] ;
+                   rdfs:comment "A vehicle that supports autonomous control, in which its controller can make operational decisions without continuous human input."@en ;
                    rdfs:label "Autonomous vehicle"@en .
 
 
@@ -890,12 +904,14 @@ schema:Vehicle rdf:type owl:Class .
 :BenthicLander rdf:type owl:Class ;
                rdfs:subClassOf :SeafloorPlatform ,
                                :UnderwaterStation ;
+               rdfs:comment "An underwater station designed to descend to the seafloor and support instruments while resting there."@en ;
                rdfs:label "Benthic lander"@en .
 
 
 ###  https://www.w3id.org/SOCNO#BionicPlatform
 :BionicPlatform rdf:type owl:Class ;
                 rdfs:subClassOf :Platform ;
+                rdfs:comment "A platform whose design or function draws on features of biological organisms."@en ;
                 rdfs:label "Bionic platform"@en .
 
 
@@ -914,6 +930,7 @@ schema:Vehicle rdf:type owl:Class .
                                                       ) ;
                                    rdf:type owl:Class
                                  ] ;
+             rdfs:comment "A swarm of at least two bionic platforms in which every member is a bionic platform."@en ;
              rdfs:label "Bionic platform swarm"@en .
 
 
@@ -921,18 +938,21 @@ schema:Vehicle rdf:type owl:Class .
 :BionicVehicle rdf:type owl:Class ;
                rdfs:subClassOf :BionicPlatform ,
                                :Vehicle ;
+               rdfs:comment "A vehicle whose design or function draws on features of biological organisms."@en ;
                rdfs:label "Bionic vehicle"@en .
 
 
 ###  https://www.w3id.org/SOCNO#BrackishWaterMedium
 :BrackishWaterMedium rdf:type owl:Class ;
                      rdfs:subClassOf :WaterMedium ;
+                     rdfs:comment "A water medium with salinity between typical freshwater and seawater."@en ;
                      rdfs:label "Brackish water communication medium"@en .
 
 
 ###  https://www.w3id.org/SOCNO#Buoy
 :Buoy rdf:type owl:Class ;
       rdfs:subClassOf :Platform ;
+      rdfs:comment "A buoyant platform deployed in water to support equipment, mark a location, or relay information."@en ;
       rdfs:label "Buoy"@en .
 
 
@@ -960,6 +980,7 @@ schema:Vehicle rdf:type owl:Class .
                                                           ) ;
                                        rdf:type owl:Class
                                      ] ;
+                 rdfs:comment "A network node that acts as the head of a group of nodes, for example by organizing communication within the group or collecting its data."@en ;
                  rdfs:label "Cluster head node"@en .
 
 
@@ -1041,6 +1062,7 @@ schema:Vehicle rdf:type owl:Class .
 
 ###  https://www.w3id.org/SOCNO#ControlMode
 :ControlMode rdf:type owl:Class ;
+             rdfs:comment "A way in which control is exercised over a vehicle. A vehicle can support several modes, while an operation records the mode used."@en ;
              rdfs:label "Control mode"@en .
 
 
@@ -1051,6 +1073,7 @@ schema:Vehicle rdf:type owl:Class .
                                                          ) ;
                                       rdf:type owl:Class
                                     ] ;
+                rdfs:comment "A station that acts as a controller for a vehicle."@en ;
                 rdfs:label "Control station"@en .
 
 
@@ -1058,11 +1081,13 @@ schema:Vehicle rdf:type owl:Class .
 :ControlSystem rdf:type owl:Class ;
                rdfs:subClassOf ssn:System ,
                                :Controller ;
+               rdfs:comment "A technical system that issues or implements control actions for a vehicle."@en ;
                rdfs:label "Control system"@en .
 
 
 ###  https://www.w3id.org/SOCNO#Controller
 :Controller rdf:type owl:Class ;
+            rdfs:comment "An agent or system that directs the behaviour of a vehicle."@en ;
             rdfs:label "Controller"@en .
 
 
@@ -1076,6 +1101,7 @@ schema:Vehicle rdf:type owl:Class .
                                                           ) ;
                                        rdf:type owl:Class
                                      ] ;
+                 rdfs:comment "A network node whose role is to organize communication or cooperation among other nodes."@en ;
                  rdfs:label "Coordinator node"@en .
 
 
@@ -1089,6 +1115,7 @@ schema:Vehicle rdf:type owl:Class .
                                                                           ) ;
                                                        rdf:type owl:Class
                                                      ] ;
+                                 rdfs:comment "A wired channel that carries signals through a copper conductor."@en ;
                                  rdfs:label "Copper cable communication channel"@en .
 
 
@@ -1102,12 +1129,14 @@ schema:Vehicle rdf:type owl:Class .
                                                                              ) ;
                                                           rdf:type owl:Class
                                                         ] ;
+                                    rdfs:comment "A wired technology that uses at least one copper cable communication channel."@en ;
                                     rdfs:label "Copper cable communication technology"@en .
 
 
 ###  https://www.w3id.org/SOCNO#CopperConductorMedium
 :CopperConductorMedium rdf:type owl:Class ;
                        rdfs:subClassOf :CableMedium ;
+                       rdfs:comment "A cable medium in which copper conducts the electrical signal."@en ;
                        rdfs:label "Copper conductor communication medium"@en .
 
 
@@ -1140,12 +1169,14 @@ schema:Vehicle rdf:type owl:Class .
                                                              ) ;
                                           rdf:type owl:Class
                                         ] ;
+                    rdfs:comment "A network node that processes data close to where it is collected or enters the network, for example before forwarding it."@en ;
                     rdfs:label "Edge processing node"@en .
 
 
 ###  https://www.w3id.org/SOCNO#ElectromagneticCommunicationChannel
 :ElectromagneticCommunicationChannel rdf:type owl:Class ;
                                      rdfs:subClassOf :WirelessCommunicationChannel ;
+                                     rdfs:comment "A wireless channel that transfers information through electromagnetic fields or waves."@en ;
                                      rdfs:label "Electromagnetic communication channel"@en .
 
 
@@ -1159,12 +1190,14 @@ schema:Vehicle rdf:type owl:Class .
                                                                             ) ;
                                                          rdf:type owl:Class
                                                        ] ;
+                                   rdfs:comment "A wired technology that uses at least one optical fiber communication channel."@en ;
                                    rdfs:label "Fiber-optic communication technology"@en .
 
 
 ###  https://www.w3id.org/SOCNO#FreshwaterMedium
 :FreshwaterMedium rdf:type owl:Class ;
                   rdfs:subClassOf :WaterMedium ;
+                  rdfs:comment "A water medium with a low concentration of dissolved salts."@en ;
                   rdfs:label "Freshwater communication medium"@en .
 
 
@@ -1185,18 +1218,21 @@ schema:Vehicle rdf:type owl:Class .
 ###  https://www.w3id.org/SOCNO#Glider
 :Glider rdf:type owl:Class ;
         rdfs:subClassOf :Vehicle ;
+        rdfs:comment "A vehicle that uses lift from motion through a fluid to glide."@en ;
         rdfs:label "Glider vehicle"@en .
 
 
 ###  https://www.w3id.org/SOCNO#GroundBaseStation
 :GroundBaseStation rdf:type owl:Class ;
                    rdfs:subClassOf :LandBasedStation ;
+                   rdfs:comment "A land-based station that supports the operation or communication of deployed vehicles or network nodes."@en ;
                    rdfs:label "Ground base station"@en .
 
 
 ###  https://www.w3id.org/SOCNO#HAUV
 :HAUV rdf:type owl:Class ;
       rdfs:subClassOf :AUV ;
+      rdfs:comment "An autonomous underwater vehicle designed to hold position or hover in the water column."@en ;
       rdfs:label "Hovering autonomous underwater vehicle"@en ;
       skos:altLabel "HAUV"@en .
 
@@ -1208,6 +1244,7 @@ schema:Vehicle rdf:type owl:Class .
                                               ) ;
                            rdf:type owl:Class
                          ] ;
+     rdfs:comment "An underwater vehicle designed to operate with people on board."@en ;
      rdfs:label "Human-occupied vehicle"@en ;
      skos:altLabel "HOV"@en .
 
@@ -1219,6 +1256,7 @@ schema:Vehicle rdf:type owl:Class .
                                               ) ;
                            rdf:type owl:Class
                          ] ;
+     rdfs:comment "A hybrid vehicle capable of operating in the underwater domain."@en ;
      rdfs:label "Hybrid underwater vehicle"@en ;
      skos:altLabel "HUV"@en .
 
@@ -1226,6 +1264,7 @@ schema:Vehicle rdf:type owl:Class .
 ###  https://www.w3id.org/SOCNO#HumanOperator
 :HumanOperator rdf:type owl:Class ;
                rdfs:subClassOf :Controller ;
+               rdfs:comment "A person acting as a controller for a vehicle."@en ;
                rdfs:label "Human operator"@en .
 
 
@@ -1262,12 +1301,14 @@ schema:Vehicle rdf:type owl:Class .
                                                                         ) ;
                                                      rdf:type owl:Class
                                                    ] ;
+                               rdfs:comment "A sensor network that qualifies as both an underwater wired sensor network and an underwater wireless sensor network."@en ;
                                rdfs:label "Hybrid underwater sensor network"@en .
 
 
 ###  https://www.w3id.org/SOCNO#HybridVehicle
 :HybridVehicle rdf:type owl:Class ;
                rdfs:subClassOf :Vehicle ;
+               rdfs:comment "A vehicle designed to combine distinct operating configurations, such as autonomous and remotely operated modes."@en ;
                rdfs:label "Hybrid vehicle"@en .
 
 
@@ -1286,6 +1327,7 @@ schema:Vehicle rdf:type owl:Class .
 ###  https://www.w3id.org/SOCNO#InfraredCommunicationChannel
 :InfraredCommunicationChannel rdf:type owl:Class ;
                               rdfs:subClassOf :OpticalCommunicationChannel ;
+                              rdfs:comment "An optical wireless channel that carries information using infrared radiation."@en ;
                               rdfs:label "Infrared communication channel"@en ;
                               skos:altLabel "IR channel"@en .
 
@@ -1300,6 +1342,7 @@ schema:Vehicle rdf:type owl:Class .
                                                                           ) ;
                                                        rdf:type owl:Class
                                                      ] ;
+                                 rdfs:comment "An optical wireless technology that uses at least one infrared communication channel."@en ;
                                  rdfs:label "Infrared communication technology"@en ;
                                  skos:altLabel "IR communication"@en .
 
@@ -1325,6 +1368,7 @@ schema:Vehicle rdf:type owl:Class .
 ###  https://www.w3id.org/SOCNO#LAUV
 :LAUV rdf:type owl:Class ;
       rdfs:subClassOf :AUV ;
+      rdfs:comment "An autonomous underwater vehicle designed for low mass and ease of deployment."@en ;
       rdfs:label "Light autonomous underwater vehicle"@en ;
       skos:altLabel "LAUV"@en .
 
@@ -1339,12 +1383,14 @@ schema:Vehicle rdf:type owl:Class .
                                                            ) ;
                                         rdf:type owl:Class
                                       ] ;
+                  rdfs:comment "A station capable of operating in the land domain."@en ;
                   rdfs:label "Land-based station"@en .
 
 
 ###  https://www.w3id.org/SOCNO#MagneticInductionCommunicationChannel
 :MagneticInductionCommunicationChannel rdf:type owl:Class ;
                                        rdfs:subClassOf :ElectromagneticCommunicationChannel ;
+                                       rdfs:comment "An electromagnetic wireless channel that transfers information by coupling through a varying magnetic field."@en ;
                                        rdfs:label "Magnetic induction communication channel"@en ;
                                        skos:altLabel "MI channel"@en .
 
@@ -1359,6 +1405,7 @@ schema:Vehicle rdf:type owl:Class .
                                                                                    ) ;
                                                                 rdf:type owl:Class
                                                               ] ;
+                                          rdfs:comment "A wireless technology that uses at least one magnetic induction communication channel."@en ;
                                           rdfs:label "Magnetic induction communication technology"@en ;
                                           skos:altLabel "MI communication"@en .
 
@@ -1366,18 +1413,21 @@ schema:Vehicle rdf:type owl:Class .
 ###  https://www.w3id.org/SOCNO#MannedVehicle
 :MannedVehicle rdf:type owl:Class ;
                rdfs:subClassOf :Vehicle ;
+               rdfs:comment "A vehicle designed to operate with people on board."@en ;
                rdfs:label "Manned vehicle"@en .
 
 
 ###  https://www.w3id.org/SOCNO#Modem
 :Modem rdf:type owl:Class ;
        rdfs:subClassOf :Transceiver ;
+       rdfs:comment "A transceiver that modulates signals for transmission and demodulates received signals to recover information."@en ;
        rdfs:label "Communication modem"@en .
 
 
 ###  https://www.w3id.org/SOCNO#MotorizedVehicle
 :MotorizedVehicle rdf:type owl:Class ;
                   rdfs:subClassOf :Vehicle ;
+                  rdfs:comment "A vehicle equipped with a motor for propulsion."@en ;
                   rdfs:label "Motorized vehicle"@en .
 
 
@@ -1388,6 +1438,7 @@ schema:Vehicle rdf:type owl:Class .
                                                           ) ;
                                        rdf:type owl:Class
                                      ] ;
+                 rdfs:comment "A vessel equipped with a motor for propulsion."@en ;
                  rdfs:label "Motorized vessel"@en .
 
 
@@ -1458,6 +1509,7 @@ schema:Vehicle rdf:type owl:Class .
 
 ###  https://www.w3id.org/SOCNO#OperatingDomain
 :OperatingDomain rdf:type owl:Class ;
+                 rdfs:comment "A category of environment in which a platform or vehicle operation can occur, such as the water surface, the seafloor, or the water column."@en ;
                  rdfs:label "Operating domain"@en .
 
 
@@ -1470,6 +1522,7 @@ schema:Vehicle rdf:type owl:Class .
 ###  https://www.w3id.org/SOCNO#OpticalCommunicationChannel
 :OpticalCommunicationChannel rdf:type owl:Class ;
                              rdfs:subClassOf :WirelessCommunicationChannel ;
+                             rdfs:comment "A wireless channel that carries information using optical radiation."@en ;
                              rdfs:label "Optical communication channel"@en .
 
 
@@ -1483,12 +1536,14 @@ schema:Vehicle rdf:type owl:Class .
                                                                            ) ;
                                                         rdf:type owl:Class
                                                       ] ;
+                                  rdfs:comment "A wired channel that guides optical signals through an optical fiber."@en ;
                                   rdfs:label "Optical fiber communication channel"@en .
 
 
 ###  https://www.w3id.org/SOCNO#OpticalFiberMedium
 :OpticalFiberMedium rdf:type owl:Class ;
                     rdfs:subClassOf :CableMedium ;
+                    rdfs:comment "A cable medium that guides light through an optical fiber."@en ;
                     rdfs:label "Optical fiber communication medium"@en .
 
 
@@ -1502,6 +1557,7 @@ schema:Vehicle rdf:type owl:Class .
                                                                                  ) ;
                                                               rdf:type owl:Class
                                                             ] ;
+                                        rdfs:comment "A wireless technology that uses at least one optical communication channel."@en ;
                                         rdfs:label "Optical wireless communication technology"@en ;
                                         skos:altLabel "OWC"@en .
 
@@ -1523,17 +1579,20 @@ schema:Vehicle rdf:type owl:Class .
 ###  https://www.w3id.org/SOCNO#Platform
 :Platform rdf:type owl:Class ;
           rdfs:subClassOf sosa:Platform ;
+          rdfs:comment "A physical asset that can host equipment or support operations, such as a vehicle, buoy, or station."@en ;
           rdfs:label "Platform"@en .
 
 
 ###  https://www.w3id.org/SOCNO#PlatformCollection
 :PlatformCollection rdf:type owl:Class ;
+                    rdfs:comment "A grouping whose members are platforms, including collections organized as swarms."@en ;
                     rdfs:label "Platform collection"@en .
 
 
 ###  https://www.w3id.org/SOCNO#ROTV
 :ROTV rdf:type owl:Class ;
       rdfs:subClassOf :ROV ;
+      rdfs:comment "A remotely operated unmanned underwater vehicle designed to be towed."@en ;
       rdfs:label "Remotely operated towed vehicle"@en ;
       skos:altLabel "ROTV"@en .
 
@@ -1545,6 +1604,7 @@ schema:Vehicle rdf:type owl:Class .
                                               ) ;
                            rdf:type owl:Class
                          ] ;
+     rdfs:comment "An unmanned robotic vehicle that operates underwater and supports remote control."@en ;
      rdfs:label "Remotely operated vehicle"@en ;
      skos:altLabel "ROV"@en .
 
@@ -1556,6 +1616,7 @@ schema:Vehicle rdf:type owl:Class .
                                                   ) ;
                                rdf:type owl:Class
                              ] ;
+         rdfs:comment "An unmanned underwater vehicle that supports both remote and autonomous control."@en ;
          rdfs:label "Remotely operated vehicle-autonomous underwater vehicle hybrid"@en ;
          skos:altLabel "ROV-AUV"@en .
 
@@ -1563,6 +1624,7 @@ schema:Vehicle rdf:type owl:Class .
 ###  https://www.w3id.org/SOCNO#RadioFrequencyCommunicationChannel
 :RadioFrequencyCommunicationChannel rdf:type owl:Class ;
                                     rdfs:subClassOf :ElectromagneticCommunicationChannel ;
+                                    rdfs:comment "An electromagnetic wireless channel that carries information at radio frequencies."@en ;
                                     rdfs:label "Radio-frequency communication channel"@en ;
                                     skos:altLabel "RF channel"@en .
 
@@ -1577,6 +1639,7 @@ schema:Vehicle rdf:type owl:Class .
                                                                                 ) ;
                                                              rdf:type owl:Class
                                                            ] ;
+                                       rdfs:comment "A wireless technology that uses at least one radio-frequency communication channel."@en ;
                                        rdfs:label "Radio-frequency communication technology"@en ;
                                        skos:altLabel "RF communication"@en .
 
@@ -1596,6 +1659,7 @@ schema:Vehicle rdf:type owl:Class .
 ###  https://www.w3id.org/SOCNO#Receiver
 :Receiver rdf:type owl:Class ;
           rdfs:subClassOf :CommunicationInterface ;
+          rdfs:comment "A communication interface that receives signals from a communication link."@en ;
           rdfs:label "Communication receiver"@en .
 
 
@@ -1616,6 +1680,7 @@ schema:Vehicle rdf:type owl:Class .
 ###  https://www.w3id.org/SOCNO#RemoteControlStation
 :RemoteControlStation rdf:type owl:Class ;
                       rdfs:subClassOf :ControlStation ;
+                      rdfs:comment "A control station from which a vehicle is operated at a distance."@en ;
                       rdfs:label "Remote control station"@en .
 
 
@@ -1629,6 +1694,7 @@ schema:Vehicle rdf:type owl:Class .
                                                                   ) ;
                                                rdf:type owl:Class
                                              ] ;
+                         rdfs:comment "A vehicle that supports remote operation, regardless of its operating domain or whether it carries people."@en ;
                          rdfs:label "Remotely operated vehicle"@en .
 
 
@@ -1656,12 +1722,14 @@ schema:Vehicle rdf:type owl:Class .
                                                        ) ;
                                     rdf:type owl:Class
                                   ] ;
+              rdfs:comment "A vehicle equipped with at least one robotic control system."@en ;
               rdfs:label "Robot vehicle"@en .
 
 
 ###  https://www.w3id.org/SOCNO#RoboticControlSystem
 :RoboticControlSystem rdf:type owl:Class ;
                       rdfs:subClassOf :ControlSystem ;
+                      rdfs:comment "A control system that implements robotic vehicle functions, such as navigation or actuation."@en ;
                       rdfs:label "Robotic control system"@en .
 
 
@@ -1688,6 +1756,7 @@ schema:Vehicle rdf:type owl:Class .
 ###  https://www.w3id.org/SOCNO#SalineWaterMedium
 :SalineWaterMedium rdf:type owl:Class ;
                    rdfs:subClassOf :WaterMedium ;
+                   rdfs:comment "A water medium with a substantial concentration of dissolved salts, including seawater."@en ;
                    rdfs:label "Saline water communication medium"@en ;
                    skos:altLabel "Saltwater communication medium"@en .
 
@@ -1696,6 +1765,7 @@ schema:Vehicle rdf:type owl:Class .
 :SeabedNode rdf:type owl:Class ;
             rdfs:subClassOf :SeafloorPlatform ,
                             :UnderwaterStation ;
+            rdfs:comment "A physical underwater station deployed on the seabed to host equipment or support local operations."@en ;
             rdfs:label "Seabed node"@en .
 
 
@@ -1710,12 +1780,14 @@ schema:Vehicle rdf:type owl:Class .
                                     owl:onProperty :supportsOperatingDomain ;
                                     owl:hasValue :UnderwaterDomain
                                   ] ;
+                  rdfs:comment "A physical platform that supports operation in both the seafloor and underwater domains."@en ;
                   rdfs:label "Seafloor platform"@en .
 
 
 ###  https://www.w3id.org/SOCNO#SeawaterMedium
 :SeawaterMedium rdf:type owl:Class ;
                 rdfs:subClassOf :SalineWaterMedium ;
+                rdfs:comment "A saline water medium consisting of water from a sea or ocean."@en ;
                 rdfs:label "Seawater communication medium"@en .
 
 
@@ -1742,6 +1814,7 @@ schema:Vehicle rdf:type owl:Class .
 ###  https://www.w3id.org/SOCNO#ShoreStation
 :ShoreStation rdf:type owl:Class ;
               rdfs:subClassOf :LandBasedStation ;
+              rdfs:comment "A land-based station on or near the shore that supports maritime or underwater operations."@en ;
               rdfs:label "Shore station"@en .
 
 
@@ -1767,6 +1840,7 @@ schema:Vehicle rdf:type owl:Class .
                                                    ) ;
                                 rdf:type owl:Class
                               ] ;
+          rdfs:comment "A network node that acts as a destination for data or observations."@en ;
           rdfs:label "Sink node"@en .
 
 
@@ -1780,12 +1854,14 @@ schema:Vehicle rdf:type owl:Class .
                                                      ) ;
                                   rdf:type owl:Class
                                 ] ;
+            rdfs:comment "A network node that acts as a point of origin for data or observations."@en ;
             rdfs:label "Source node"@en .
 
 
 ###  https://www.w3id.org/SOCNO#Station
 :Station rdf:type owl:Class ;
          rdfs:subClassOf :Platform ;
+         rdfs:comment "A platform deployed at a location to host equipment or support operations."@en ;
          rdfs:label "Station"@en .
 
 
@@ -1799,6 +1875,7 @@ schema:Vehicle rdf:type owl:Class .
                                                         ) ;
                                      rdf:type owl:Class
                                    ] ;
+               rdfs:comment "A buoy capable of operating below the water surface."@en ;
                rdfs:label "Submerged buoy"@en ;
                skos:altLabel "Underwater Buoy"@en .
 
@@ -1813,6 +1890,7 @@ schema:Vehicle rdf:type owl:Class .
                                                       ) ;
                                    rdf:type owl:Class
                                  ] ;
+             rdfs:comment "A buoy capable of operating at the water surface."@en ;
              rdfs:label "Surface buoy"@en .
 
 
@@ -1823,6 +1901,7 @@ schema:Vehicle rdf:type owl:Class .
                                                         ) ;
                                      rdf:type owl:Class
                                    ] ;
+               rdfs:comment "An autonomous unmanned surface vehicle that uses a gliding mode of locomotion."@en ;
                rdfs:label "Surface glider"@en .
 
 
@@ -1836,6 +1915,7 @@ schema:Vehicle rdf:type owl:Class .
                                                          ) ;
                                       rdf:type owl:Class
                                     ] ;
+                rdfs:comment "A vehicle capable of operating at the water surface."@en ;
                 rdfs:label "Surface vehicle"@en .
 
 
@@ -1847,6 +1927,7 @@ schema:Vehicle rdf:type owl:Class .
                          owl:minQualifiedCardinality "2"^^xsd:nonNegativeInteger ;
                          owl:onClass :Platform
                        ] ;
+       rdfs:comment "A platform collection with at least two member platforms that form a coordinated group."@en ;
        rdfs:label "Platform swarm"@en .
 
 
@@ -1857,12 +1938,14 @@ schema:Vehicle rdf:type owl:Class .
                                                       ) ;
                                    rdf:type owl:Class
                                  ] ;
+             rdfs:comment "A communication interface that can both receive and transmit signals."@en ;
              rdfs:label "Communication transceiver"@en .
 
 
 ###  https://www.w3id.org/SOCNO#Transmitter
 :Transmitter rdf:type owl:Class ;
              rdfs:subClassOf :CommunicationInterface ;
+             rdfs:comment "A communication interface that sends signals over a communication link."@en ;
              rdfs:label "Communication transmitter"@en .
 
 
@@ -1874,6 +1957,7 @@ schema:Vehicle rdf:type owl:Class .
                                               ) ;
                            rdf:type owl:Class
                          ] ;
+     rdfs:comment "An unmanned robotic vehicle capable of operating in the aerial domain."@en ;
      rdfs:label "Unmanned aerial vehicle"@en ;
      skos:altLabel "UAV"@en .
 
@@ -1885,6 +1969,7 @@ schema:Vehicle rdf:type owl:Class .
                                                   ) ;
                                rdf:type owl:Class
                              ] ;
+         rdfs:comment "An unmanned robotic vehicle capable of operating both in the air and autonomously underwater."@en ;
          rdfs:label "Unmanned aerial vehicle-autonomous underwater vehicle hybrid"@en ;
          skos:altLabel "UAV-AUV"@en .
 
@@ -1896,6 +1981,7 @@ schema:Vehicle rdf:type owl:Class .
                                               ) ;
                            rdf:type owl:Class
                          ] ;
+     rdfs:comment "An underwater bionic vehicle equipped with a robotic control system."@en ;
      rdfs:label "Underwater bionic robot"@en ;
      skos:altLabel "UBR"@en .
 
@@ -1907,6 +1993,7 @@ schema:Vehicle rdf:type owl:Class .
                                               ) ;
                            rdf:type owl:Class
                          ] ;
+     rdfs:comment "A bionic vehicle capable of operating in the underwater domain."@en ;
      rdfs:label "Underwater bionic vehicle"@en ;
      skos:altLabel "UBV"@en .
 
@@ -1919,6 +2006,7 @@ schema:Vehicle rdf:type owl:Class .
                                               ) ;
                            rdf:type owl:Class
                          ] ;
+     rdfs:comment "An unmanned robotic vehicle capable of operating at the water surface."@en ;
      rdfs:label "Unmanned surface vehicle"@en ;
      skos:altLabel "USV"@en .
 
@@ -1931,6 +2019,7 @@ schema:Vehicle rdf:type owl:Class .
                                               ) ;
                            rdf:type owl:Class
                          ] ;
+     rdfs:comment "An unmanned robotic vehicle capable of operating in the underwater domain."@en ;
      rdfs:label "Unmanned underwater vehicle"@en ;
      skos:altLabel "UUV"@en .
 
@@ -1950,6 +2039,7 @@ schema:Vehicle rdf:type owl:Class .
                                                ) ;
                             rdf:type owl:Class
                           ] ;
+      rdfs:comment "A swarm of at least two unmanned underwater vehicles in which every member is an unmanned underwater vehicle."@en ;
       rdfs:label "Unmanned underwater vehicle swarm"@en ;
       skos:altLabel "UUVS"@en .
 
@@ -1961,6 +2051,7 @@ schema:Vehicle rdf:type owl:Class .
                                                                                  ) ;
                                                               rdf:type owl:Class
                                                             ] ;
+                                        rdfs:comment "An underwater wireless channel that carries information as sound waves through water."@en ;
                                         rdfs:label "Underwater acoustic communication channel"@en .
 
 
@@ -1974,6 +2065,7 @@ schema:Vehicle rdf:type owl:Class .
                                                                           ) ;
                                                        rdf:type owl:Class
                                                      ] ;
+                                 rdfs:comment "An underwater wireless sensor network that uses at least one underwater wireless acoustic technology."@en ;
                                  rdfs:label "Underwater acoustic sensor network"@en ;
                                  skos:altLabel "UASN"@en .
 
@@ -1988,6 +2080,7 @@ schema:Vehicle rdf:type owl:Class .
                                                                          ) ;
                                                       rdf:type owl:Class
                                                     ] ;
+                                rdfs:comment "A communication channel that supports signal transmission in the underwater domain."@en ;
                                 rdfs:label "Underwater communication channel"@en .
 
 
@@ -2032,6 +2125,7 @@ schema:Vehicle rdf:type owl:Class .
                                                                             ) ;
                                                          rdf:type owl:Class
                                                        ] ;
+                                   rdfs:comment "A communication technology that uses at least one channel that supports the underwater domain."@en ;
                                    rdfs:label "Underwater communication technology"@en .
 
 
@@ -2042,6 +2136,7 @@ schema:Vehicle rdf:type owl:Class .
                                                                                     ) ;
                                                                  rdf:type owl:Class
                                                                ] ;
+                                           rdfs:comment "An underwater wired channel that carries electrical signals through a copper conductor."@en ;
                                            rdfs:label "Underwater copper cable communication channel"@en .
 
 
@@ -2056,6 +2151,7 @@ schema:Vehicle rdf:type owl:Class .
                                                                                        ) ;
                                                                     rdf:type owl:Class
                                                                   ] ;
+                                              rdfs:comment "An underwater wired technology that uses at least one underwater copper cable communication channel."@en ;
                                               rdfs:label "Underwater copper cable communication technology"@en .
 
 
@@ -2076,6 +2172,7 @@ schema:Vehicle rdf:type owl:Class .
 ###  https://www.w3id.org/SOCNO#UnderwaterDockingStation
 :UnderwaterDockingStation rdf:type owl:Class ;
                           rdfs:subClassOf :UnderwaterStation ;
+                          rdfs:comment "An underwater station that provides an interface for a vehicle to dock."@en ;
                           rdfs:label "Underwater docking station"@en .
 
 
@@ -2090,6 +2187,7 @@ schema:Vehicle rdf:type owl:Class .
                                                                                       ) ;
                                                                    rdf:type owl:Class
                                                                  ] ;
+                                             rdfs:comment "An underwater wired technology that uses at least one underwater optical fiber communication channel."@en ;
                                              rdfs:label "Underwater fiber-optic communication technology"@en .
 
 
@@ -2114,6 +2212,7 @@ schema:Vehicle rdf:type owl:Class .
                                                            ) ;
                                         rdf:type owl:Class
                                       ] ;
+                  rdfs:comment "An autonomous underwater vehicle that uses a gliding mode of locomotion."@en ;
                   rdfs:label "Underwater glider"@en .
 
 
@@ -2124,6 +2223,7 @@ schema:Vehicle rdf:type owl:Class .
                                                                                  ) ;
                                                               rdf:type owl:Class
                                                             ] ;
+                                        rdfs:comment "An underwater optical wireless channel that carries information using infrared radiation."@en ;
                                         rdfs:label "Underwater infrared communication channel"@en .
 
 
@@ -2138,6 +2238,7 @@ schema:Vehicle rdf:type owl:Class .
                                                                                     ) ;
                                                                  rdf:type owl:Class
                                                                ] ;
+                                           rdfs:comment "An underwater wireless technology that uses at least one underwater infrared communication channel."@en ;
                                            rdfs:label "Underwater infrared communication technology"@en ;
                                            skos:altLabel "Underwater IR communication"@en .
 
@@ -2152,6 +2253,7 @@ schema:Vehicle rdf:type owl:Class .
                                                                           ) ;
                                                        rdf:type owl:Class
                                                      ] ;
+                                 rdfs:comment "An underwater optical wireless sensor network that uses at least one underwater infrared technology."@en ;
                                  rdfs:label "Underwater infrared sensor network"@en .
 
 
@@ -2162,6 +2264,7 @@ schema:Vehicle rdf:type owl:Class .
                                                                                           ) ;
                                                                        rdf:type owl:Class
                                                                      ] ;
+                                                 rdfs:comment "An underwater wireless channel that transfers information through magnetic induction."@en ;
                                                  rdfs:label "Underwater magnetic induction communication channel"@en .
 
 
@@ -2176,6 +2279,7 @@ schema:Vehicle rdf:type owl:Class .
                                                                                              ) ;
                                                                           rdf:type owl:Class
                                                                         ] ;
+                                                    rdfs:comment "An underwater wireless technology that uses at least one underwater magnetic induction communication channel."@en ;
                                                     rdfs:label "Underwater magnetic induction communication technology"@en ;
                                                     skos:altLabel "Underwater MI communication"@en .
 
@@ -2190,6 +2294,7 @@ schema:Vehicle rdf:type owl:Class .
                                                                                    ) ;
                                                                 rdf:type owl:Class
                                                               ] ;
+                                          rdfs:comment "An underwater wireless sensor network that uses at least one underwater magnetic induction technology."@en ;
                                           rdfs:label "Underwater magnetic induction sensor network"@en .
 
 
@@ -2200,6 +2305,7 @@ schema:Vehicle rdf:type owl:Class .
                                                                                 ) ;
                                                              rdf:type owl:Class
                                                            ] ;
+                                       rdfs:comment "An underwater wireless channel that carries information using optical radiation through water."@en ;
                                        rdfs:label "Underwater optical communication channel"@en .
 
 
@@ -2210,6 +2316,7 @@ schema:Vehicle rdf:type owl:Class .
                                                                                      ) ;
                                                                   rdf:type owl:Class
                                                                 ] ;
+                                            rdfs:comment "An underwater wired channel that carries optical signals guided through an optical fiber."@en ;
                                             rdfs:label "Underwater optical fiber communication channel"@en .
 
 
@@ -2223,6 +2330,7 @@ schema:Vehicle rdf:type owl:Class .
                                                                                  ) ;
                                                               rdf:type owl:Class
                                                             ] ;
+                                        rdfs:comment "An underwater wireless sensor network that uses at least one underwater wireless optical technology."@en ;
                                         rdfs:label "Underwater optical wireless sensor network"@en ;
                                         skos:altLabel "UOWSN"@en .
 
@@ -2234,6 +2342,7 @@ schema:Vehicle rdf:type owl:Class .
                                                                                        ) ;
                                                                     rdf:type owl:Class
                                                                   ] ;
+                                              rdfs:comment "An underwater wireless channel that carries information at radio frequencies."@en ;
                                               rdfs:label "Underwater radio-frequency communication channel"@en .
 
 
@@ -2248,6 +2357,7 @@ schema:Vehicle rdf:type owl:Class .
                                                                                           ) ;
                                                                        rdf:type owl:Class
                                                                      ] ;
+                                                 rdfs:comment "An underwater wireless technology that uses at least one underwater radio-frequency communication channel."@en ;
                                                  rdfs:label "Underwater radio-frequency communication technology"@en ;
                                                  skos:altLabel "Underwater RF communication"@en .
 
@@ -2262,12 +2372,14 @@ schema:Vehicle rdf:type owl:Class .
                                                                                 ) ;
                                                              rdf:type owl:Class
                                                            ] ;
+                                       rdfs:comment "An underwater wireless sensor network that uses at least one underwater radio-frequency technology."@en ;
                                        rdfs:label "Underwater radio-frequency sensor network"@en .
 
 
 ###  https://www.w3id.org/SOCNO#UnderwaterSpaceStation
 :UnderwaterSpaceStation rdf:type owl:Class ;
                         rdfs:subClassOf :UnderwaterStation ;
+                        rdfs:comment "A submerged station that provides a working or living environment for extended underwater activities."@en ;
                         rdfs:label "Underwater space station"@en .
 
 
@@ -2281,6 +2393,7 @@ schema:Vehicle rdf:type owl:Class .
                                                             ) ;
                                          rdf:type owl:Class
                                        ] ;
+                   rdfs:comment "A station capable of operating in the underwater domain."@en ;
                    rdfs:label "Underwater station"@en .
 
 
@@ -2294,6 +2407,7 @@ schema:Vehicle rdf:type owl:Class .
                                                             ) ;
                                          rdf:type owl:Class
                                        ] ;
+                   rdfs:comment "A vehicle capable of operating in the underwater domain."@en ;
                    rdfs:label "Underwater vehicle"@en .
 
 
@@ -2304,6 +2418,7 @@ schema:Vehicle rdf:type owl:Class .
                                                                                      ) ;
                                                                   rdf:type owl:Class
                                                                 ] ;
+                                            rdfs:comment "An underwater optical wireless channel that carries information using visible light."@en ;
                                             rdfs:label "Underwater visible light communication channel"@en .
 
 
@@ -2318,6 +2433,7 @@ schema:Vehicle rdf:type owl:Class .
                                                                                         ) ;
                                                                      rdf:type owl:Class
                                                                    ] ;
+                                               rdfs:comment "An underwater optical wireless technology that uses at least one underwater visible light communication channel."@en ;
                                                rdfs:label "Underwater visible light communication technology"@en ;
                                                skos:altLabel "Underwater VLC"@en .
 
@@ -2332,6 +2448,7 @@ schema:Vehicle rdf:type owl:Class .
                                                                               ) ;
                                                            rdf:type owl:Class
                                                          ] ;
+                                     rdfs:comment "An underwater optical wireless sensor network that uses at least one underwater visible light technology."@en ;
                                      rdfs:label "Underwater visible light sensor network"@en .
 
 
@@ -2346,6 +2463,7 @@ schema:Vehicle rdf:type owl:Class .
                                                                               ) ;
                                                            rdf:type owl:Class
                                                          ] ;
+                                     rdfs:comment "An underwater channel that carries signals along a physical cable."@en ;
                                      rdfs:label "Underwater wired communication channel"@en .
 
 
@@ -2356,6 +2474,7 @@ schema:Vehicle rdf:type owl:Class .
                                                                                  ) ;
                                                               rdf:type owl:Class
                                                             ] ;
+                                        rdfs:comment "A wired technology that also uses a communication channel supporting the underwater domain."@en ;
                                         rdfs:label "Underwater wired communication technology"@en .
 
 
@@ -2387,6 +2506,7 @@ schema:Vehicle rdf:type owl:Class .
                                                                                         ) ;
                                                                      rdf:type owl:Class
                                                                    ] ;
+                                               rdfs:comment "A communication system with at least one interface that supports an underwater wireless acoustic technology."@en ;
                                                rdfs:label "Underwater wireless acoustic communication system"@en ;
                                                skos:altLabel "UWAC system"@en .
 
@@ -2419,6 +2539,7 @@ schema:Vehicle rdf:type owl:Class .
                                                                                  ) ;
                                                               rdf:type owl:Class
                                                             ] ;
+                                        rdfs:comment "An underwater wireless channel in which signals propagate through water."@en ;
                                         rdfs:label "Underwater wireless communication channel"@en .
 
 
@@ -2429,6 +2550,7 @@ schema:Vehicle rdf:type owl:Class .
                                                                                     ) ;
                                                                  rdf:type owl:Class
                                                                ] ;
+                                           rdfs:comment "A wireless technology that also uses a communication channel supporting the underwater domain."@en ;
                                            rdfs:label "Underwater wireless communication technology"@en ;
                                            skos:altLabel "UWC"@en .
 
@@ -2446,6 +2568,7 @@ schema:Vehicle rdf:type owl:Class .
                                                                                        ) ;
                                                                     rdf:type owl:Class
                                                                   ] ;
+                                              rdfs:comment "A communication system with at least one interface that supports an underwater wireless optical technology."@en ;
                                               rdfs:label "Underwater wireless optical communication system"@en ;
                                               skos:altLabel "UOWC system"@en ,
                                                             "UWOC system"@en .
@@ -2488,12 +2611,14 @@ schema:Vehicle rdf:type owl:Class .
 ###  https://www.w3id.org/SOCNO#UnmannedVehicle
 :UnmannedVehicle rdf:type owl:Class ;
                  rdfs:subClassOf :Vehicle ;
+                 rdfs:comment "A vehicle designed to operate without people on board."@en ;
                  rdfs:label "Unmanned vehicle"@en .
 
 
 ###  https://www.w3id.org/SOCNO#UnmotorizedVehicle
 :UnmotorizedVehicle rdf:type owl:Class ;
                     rdfs:subClassOf :Vehicle ;
+                    rdfs:comment "A vehicle whose propulsion does not rely on an onboard motor."@en ;
                     rdfs:label "Unmotorized vehicle"@en .
 
 
@@ -2504,6 +2629,7 @@ schema:Vehicle rdf:type owl:Class .
                                                             ) ;
                                          rdf:type owl:Class
                                        ] ;
+                   rdfs:comment "A vessel whose propulsion does not rely on an onboard motor."@en ;
                    rdfs:label "Unmotorized vessel"@en .
 
 
@@ -2511,23 +2637,27 @@ schema:Vehicle rdf:type owl:Class .
 :Vehicle rdf:type owl:Class ;
          rdfs:subClassOf schema:Vehicle ,
                          :Platform ;
+         rdfs:comment "A mobile platform designed to travel through one or more operating domains."@en ;
          rdfs:label "Vehicle"@en .
 
 
 ###  https://www.w3id.org/SOCNO#VehicleOperation
 :VehicleOperation rdf:type owl:Class ;
+                  rdfs:comment "An instance of a vehicle carrying out an activity, which can record the control mode and operating domain used."@en ;
                   rdfs:label "Vehicle operation"@en .
 
 
 ###  https://www.w3id.org/SOCNO#Vessel
 :Vessel rdf:type owl:Class ;
         rdfs:subClassOf :Vehicle ;
+        rdfs:comment "A vehicle designed to navigate in or on water."@en ;
         rdfs:label "Vessel"@en .
 
 
 ###  https://www.w3id.org/SOCNO#VisibleLightCommunicationChannel
 :VisibleLightCommunicationChannel rdf:type owl:Class ;
                                   rdfs:subClassOf :OpticalCommunicationChannel ;
+                                  rdfs:comment "An optical wireless channel that carries information using visible light."@en ;
                                   rdfs:label "Visible light communication channel"@en ;
                                   skos:altLabel "VLC channel"@en .
 
@@ -2542,6 +2672,7 @@ schema:Vehicle rdf:type owl:Class .
                                                                               ) ;
                                                            rdf:type owl:Class
                                                          ] ;
+                                     rdfs:comment "An optical wireless technology that uses at least one visible light communication channel."@en ;
                                      rdfs:label "Visible light communication technology"@en ;
                                      skos:altLabel "VLC"@en .
 
@@ -2549,12 +2680,14 @@ schema:Vehicle rdf:type owl:Class .
 ###  https://www.w3id.org/SOCNO#WaterMedium
 :WaterMedium rdf:type owl:Class ;
              rdfs:subClassOf :CommunicationMedium ;
+             rdfs:comment "A communication medium consisting of water, such as freshwater, brackish water, or seawater."@en ;
              rdfs:label "Water communication medium"@en .
 
 
 ###  https://www.w3id.org/SOCNO#WiredCommunicationChannel
 :WiredCommunicationChannel rdf:type owl:Class ;
                            rdfs:subClassOf :CommunicationChannel ;
+                           rdfs:comment "A channel that guides signals along a physical connection such as a conductor or optical fiber."@en ;
                            rdfs:label "Wired communication channel"@en .
 
 
@@ -2568,6 +2701,7 @@ schema:Vehicle rdf:type owl:Class .
                                                                        ) ;
                                                     rdf:type owl:Class
                                                   ] ;
+                              rdfs:comment "A communication technology that uses at least one wired communication channel."@en ;
                               rdfs:label "Wired communication technology"@en .
 
 
@@ -2592,6 +2726,7 @@ schema:Vehicle rdf:type owl:Class .
 ###  https://www.w3id.org/SOCNO#WirelessCommunicationChannel
 :WirelessCommunicationChannel rdf:type owl:Class ;
                               rdfs:subClassOf :CommunicationChannel ;
+                              rdfs:comment "A channel that carries signals through the surrounding medium without a cable connecting the endpoints."@en ;
                               rdfs:label "Wireless communication channel"@en .
 
 
@@ -2605,6 +2740,7 @@ schema:Vehicle rdf:type owl:Class .
                                                                           ) ;
                                                        rdf:type owl:Class
                                                      ] ;
+                                 rdfs:comment "A communication technology that uses at least one wireless communication channel."@en ;
                                  rdfs:label "Wireless communication technology"@en .
 
 

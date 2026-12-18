@@ -21,7 +21,7 @@
     <Import>http://www.w3.org/ns/ssn/</Import>
     <Annotation>
         <AnnotationProperty IRI="http://purl.org/dc/terms/abstract"/>
-        <Literal xml:lang="en">SOCNO Abstract</Literal>
+        <Literal xml:lang="en">SOCNO models communication networks in maritime and underwater environments. It connects physical platforms and infrastructure with logical network nodes, communication links and data routes, and provides vocabulary for describing operational and security states and the effects of simulated events.</Literal>
     </Annotation>
     <Annotation>
         <AnnotationProperty IRI="http://purl.org/dc/terms/author"/>
@@ -53,7 +53,7 @@
     </Annotation>
     <Annotation>
         <AnnotationProperty IRI="http://purl.org/dc/terms/description"/>
-        <Literal xml:lang="en">SOCNO Description</Literal>
+        <Literal xml:lang="en">SOCNO is an OWL ontology for describing maritime platforms and vehicle operations, network nodes and their roles, communication systems and interfaces, and the technologies, channels and media used by communication networks. It reuses SOSA and SSN for observations, hosting and system composition. Its vocabulary relates directed links to physical infrastructure and dependencies, represents data flows with ordered candidate routes, and records operational and security states, reachability assessments, simulated events, alerts and assessed impacts.</Literal>
     </Annotation>
     <Annotation>
         <AnnotationProperty IRI="http://purl.org/dc/terms/license"/>
@@ -61,7 +61,7 @@
     </Annotation>
     <Annotation>
         <AnnotationProperty IRI="http://purl.org/dc/terms/modified"/>
-        <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#date">2026-08-07</Literal>
+        <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#date">2026-12-18</Literal>
     </Annotation>
     <Annotation>
         <AnnotationProperty IRI="http://purl.org/dc/terms/subject"/>
@@ -69,7 +69,7 @@
     </Annotation>
     <Annotation>
         <AnnotationProperty IRI="http://purl.org/dc/terms/title"/>
-        <Literal xml:lang="en">SOCNO Ontology</Literal>
+        <Literal xml:lang="en">SOCNO - Smart Ocean Communication Network Ontology</Literal>
     </Annotation>
     <Annotation>
         <AnnotationProperty IRI="http://purl.org/vocab/vann/preferredNamespacePrefix"/>
@@ -77,7 +77,7 @@
     </Annotation>
     <Annotation>
         <AnnotationProperty IRI="http://purl.org/vocab/vann/preferredNamespaceUri"/>
-        <Literal>https://www.w3id.org/SOCNO</Literal>
+        <Literal>https://www.w3id.org/SOCNO#</Literal>
     </Annotation>
     <Annotation>
         <AnnotationProperty abbreviatedIRI="schema:codeRepository"/>
@@ -90,10 +90,6 @@
     <Annotation>
         <AnnotationProperty abbreviatedIRI="owl:versionInfo"/>
         <Literal xml:lang="en">1.0</Literal>
-    </Annotation>
-    <Annotation>
-        <AnnotationProperty abbreviatedIRI="skos:altLabel"/>
-        <Literal xml:lang="en">Smart Ocean Communication and Networking Ontology</Literal>
     </Annotation>
     <Declaration>
         <Class abbreviatedIRI="schema:Vehicle"/>
@@ -820,6 +816,9 @@
     </Declaration>
     <Declaration>
         <ObjectProperty IRI="#performsOperation"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#reachabilityForEvent"/>
     </Declaration>
     <Declaration>
         <ObjectProperty IRI="#receivesDataFrom"/>
@@ -2855,6 +2854,10 @@
         <Class IRI="#Vehicle"/>
     </ObjectPropertyDomain>
     <ObjectPropertyDomain>
+        <ObjectProperty IRI="#reachabilityForEvent"/>
+        <Class IRI="#ReachabilityAssessment"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyDomain>
         <ObjectProperty IRI="#receivesDataFrom"/>
         <Class IRI="#NetworkNode"/>
     </ObjectPropertyDomain>
@@ -3155,6 +3158,10 @@
         <Class IRI="#VehicleOperation"/>
     </ObjectPropertyRange>
     <ObjectPropertyRange>
+        <ObjectProperty IRI="#reachabilityForEvent"/>
+        <Class IRI="#SimulatedEvent"/>
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
         <ObjectProperty IRI="#receivesDataFrom"/>
         <Class IRI="#NetworkNode"/>
     </ObjectPropertyRange>
@@ -3327,6 +3334,11 @@
         <Literal>Niklas Doerner</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#ASV</IRI>
+        <Literal xml:lang="en">An unmanned robotic vehicle that operates at the water surface and supports autonomous control.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
         <IRI>#ASV</IRI>
         <Literal xml:lang="en">Autonomous surface vehicle</Literal>
@@ -3335,6 +3347,11 @@
         <AnnotationProperty abbreviatedIRI="skos:altLabel"/>
         <IRI>#ASV</IRI>
         <Literal xml:lang="en">ASV</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#AUV</IRI>
+        <Literal xml:lang="en">An unmanned robotic vehicle that operates underwater and supports autonomous control.</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
@@ -3347,9 +3364,19 @@
         <Literal xml:lang="en">AUV</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#AcousticCommunicationChannel</IRI>
+        <Literal xml:lang="en">A wireless channel that carries information as sound waves through a medium.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
         <IRI>#AcousticCommunicationChannel</IRI>
         <Literal xml:lang="en">Acoustic communication channel</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#AcousticCommunicationTechnology</IRI>
+        <Literal xml:lang="en">A wireless technology that uses at least one acoustic communication channel.</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
@@ -3382,6 +3409,11 @@
         <Literal xml:lang="en">Aerial operating domain</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#AerialVehicle</IRI>
+        <Literal xml:lang="en">A vehicle capable of operating in the aerial domain.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
         <IRI>#AerialVehicle</IRI>
         <Literal xml:lang="en">Aerial vehicle</Literal>
@@ -3390,6 +3422,11 @@
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
         <IRI>#AutomatedControlMode</IRI>
         <Literal xml:lang="en">Automated control mode</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#AutomatedVehicle</IRI>
+        <Literal xml:lang="en">A vehicle that supports automated control, in which predefined procedures execute automatically.</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
@@ -3402,9 +3439,19 @@
         <Literal xml:lang="en">Autonomous control mode</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#AutonomousVehicle</IRI>
+        <Literal xml:lang="en">A vehicle that supports autonomous control, in which its controller can make operational decisions without continuous human input.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
         <IRI>#AutonomousVehicle</IRI>
         <Literal xml:lang="en">Autonomous vehicle</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#BenthicLander</IRI>
+        <Literal xml:lang="en">An underwater station designed to descend to the seafloor and support instruments while resting there.</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
@@ -3412,9 +3459,19 @@
         <Literal xml:lang="en">Benthic lander</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#BionicPlatform</IRI>
+        <Literal xml:lang="en">A platform whose design or function draws on features of biological organisms.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
         <IRI>#BionicPlatform</IRI>
         <Literal xml:lang="en">Bionic platform</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#BionicSwarm</IRI>
+        <Literal xml:lang="en">A swarm of at least two bionic platforms in which every member is a bionic platform.</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
@@ -3422,14 +3479,29 @@
         <Literal xml:lang="en">Bionic platform swarm</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#BionicVehicle</IRI>
+        <Literal xml:lang="en">A vehicle whose design or function draws on features of biological organisms.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
         <IRI>#BionicVehicle</IRI>
         <Literal xml:lang="en">Bionic vehicle</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#BrackishWaterMedium</IRI>
+        <Literal xml:lang="en">A water medium with salinity between typical freshwater and seawater.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
         <IRI>#BrackishWaterMedium</IRI>
         <Literal xml:lang="en">Brackish water communication medium</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#Buoy</IRI>
+        <Literal xml:lang="en">A buoyant platform deployed in water to support equipment, mark a location, or relay information.</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
@@ -3465,6 +3537,11 @@
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
         <IRI>#CableSegment</IRI>
         <Literal xml:lang="en">Cable segment</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#ClusterHeadNode</IRI>
+        <Literal xml:lang="en">A network node that acts as the head of a group of nodes, for example by organizing communication within the group or collecting its data.</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
@@ -3602,9 +3679,19 @@
         <Literal xml:lang="en">Control dependency</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#ControlMode</IRI>
+        <Literal xml:lang="en">A way in which control is exercised over a vehicle. A vehicle can support several modes, while an operation records the mode used.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
         <IRI>#ControlMode</IRI>
         <Literal xml:lang="en">Control mode</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#ControlStation</IRI>
+        <Literal xml:lang="en">A station that acts as a controller for a vehicle.</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
@@ -3612,14 +3699,29 @@
         <Literal xml:lang="en">Control station</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#ControlSystem</IRI>
+        <Literal xml:lang="en">A technical system that issues or implements control actions for a vehicle.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
         <IRI>#ControlSystem</IRI>
         <Literal xml:lang="en">Control system</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#Controller</IRI>
+        <Literal xml:lang="en">An agent or system that directs the behaviour of a vehicle.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
         <IRI>#Controller</IRI>
         <Literal xml:lang="en">Controller</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#CoordinatorNode</IRI>
+        <Literal xml:lang="en">A network node whose role is to organize communication or cooperation among other nodes.</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
@@ -3637,14 +3739,29 @@
         <Literal xml:lang="en">Coordinator</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#CopperCableCommunicationChannel</IRI>
+        <Literal xml:lang="en">A wired channel that carries signals through a copper conductor.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
         <IRI>#CopperCableCommunicationChannel</IRI>
         <Literal xml:lang="en">Copper cable communication channel</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#CopperCableCommunicationTechnology</IRI>
+        <Literal xml:lang="en">A wired technology that uses at least one copper cable communication channel.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
         <IRI>#CopperCableCommunicationTechnology</IRI>
         <Literal xml:lang="en">Copper cable communication technology</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#CopperConductorMedium</IRI>
+        <Literal xml:lang="en">A cable medium in which copper conducts the electrical signal.</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
@@ -3702,6 +3819,11 @@
         <Literal xml:lang="en">Detection alert</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#EdgeProcessingNode</IRI>
+        <Literal xml:lang="en">A network node that processes data close to where it is collected or enters the network, for example before forwarding it.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
         <IRI>#EdgeProcessingNode</IRI>
         <Literal xml:lang="en">Edge processing node</Literal>
@@ -3715,6 +3837,11 @@
         <AnnotationProperty abbreviatedIRI="skos:altLabel"/>
         <IRI>#EdgeProcessingRole</IRI>
         <Literal xml:lang="en">Edge processor</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#ElectromagneticCommunicationChannel</IRI>
+        <Literal xml:lang="en">A wireless channel that transfers information through electromagnetic fields or waves.</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
@@ -3732,9 +3859,19 @@
         <Literal xml:lang="en">Failed</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#FiberOpticCommunicationTechnology</IRI>
+        <Literal xml:lang="en">A wired technology that uses at least one optical fiber communication channel.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
         <IRI>#FiberOpticCommunicationTechnology</IRI>
         <Literal xml:lang="en">Fiber-optic communication technology</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#FreshwaterMedium</IRI>
+        <Literal xml:lang="en">A water medium with a low concentration of dissolved salts.</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
@@ -3762,14 +3899,29 @@
         <Literal xml:lang="en">Gateway</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#Glider</IRI>
+        <Literal xml:lang="en">A vehicle that uses lift from motion through a fluid to glide.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
         <IRI>#Glider</IRI>
         <Literal xml:lang="en">Glider vehicle</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#GroundBaseStation</IRI>
+        <Literal xml:lang="en">A land-based station that supports the operation or communication of deployed vehicles or network nodes.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
         <IRI>#GroundBaseStation</IRI>
         <Literal xml:lang="en">Ground base station</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#HAUV</IRI>
+        <Literal xml:lang="en">An autonomous underwater vehicle designed to hold position or hover in the water column.</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
@@ -3782,6 +3934,11 @@
         <Literal xml:lang="en">HAUV</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#HOV</IRI>
+        <Literal xml:lang="en">An underwater vehicle designed to operate with people on board.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
         <IRI>#HOV</IRI>
         <Literal xml:lang="en">Human-occupied vehicle</Literal>
@@ -3792,6 +3949,11 @@
         <Literal xml:lang="en">HOV</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#HUV</IRI>
+        <Literal xml:lang="en">A hybrid vehicle capable of operating in the underwater domain.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
         <IRI>#HUV</IRI>
         <Literal xml:lang="en">Hybrid underwater vehicle</Literal>
@@ -3800,6 +3962,11 @@
         <AnnotationProperty abbreviatedIRI="skos:altLabel"/>
         <IRI>#HUV</IRI>
         <Literal xml:lang="en">HUV</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#HumanOperator</IRI>
+        <Literal xml:lang="en">A person acting as a controller for a vehicle.</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
@@ -3827,9 +3994,19 @@
         <Literal xml:lang="en">Hybrid underwater communication technology</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#HybridUnderwaterSensorNetwork</IRI>
+        <Literal xml:lang="en">A sensor network that qualifies as both an underwater wired sensor network and an underwater wireless sensor network.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
         <IRI>#HybridUnderwaterSensorNetwork</IRI>
         <Literal xml:lang="en">Hybrid underwater sensor network</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#HybridVehicle</IRI>
+        <Literal xml:lang="en">A vehicle designed to combine distinct operating configurations, such as autonomous and remotely operated modes.</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
@@ -3857,6 +4034,11 @@
         <Literal xml:lang="en">Incident type</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#InfraredCommunicationChannel</IRI>
+        <Literal xml:lang="en">An optical wireless channel that carries information using infrared radiation.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
         <IRI>#InfraredCommunicationChannel</IRI>
         <Literal xml:lang="en">Infrared communication channel</Literal>
@@ -3865,6 +4047,11 @@
         <AnnotationProperty abbreviatedIRI="skos:altLabel"/>
         <IRI>#InfraredCommunicationChannel</IRI>
         <Literal xml:lang="en">IR channel</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#InfraredCommunicationTechnology</IRI>
+        <Literal xml:lang="en">An optical wireless technology that uses at least one infrared communication channel.</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
@@ -3917,6 +4104,11 @@
         <Literal xml:lang="en">Intrusion</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#LAUV</IRI>
+        <Literal xml:lang="en">An autonomous underwater vehicle designed for low mass and ease of deployment.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
         <IRI>#LAUV</IRI>
         <Literal xml:lang="en">Light autonomous underwater vehicle</Literal>
@@ -3925,6 +4117,11 @@
         <AnnotationProperty abbreviatedIRI="skos:altLabel"/>
         <IRI>#LAUV</IRI>
         <Literal xml:lang="en">LAUV</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#LandBasedStation</IRI>
+        <Literal xml:lang="en">A station capable of operating in the land domain.</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
@@ -3947,6 +4144,11 @@
         <Literal xml:lang="en">Link disruption</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#MagneticInductionCommunicationChannel</IRI>
+        <Literal xml:lang="en">An electromagnetic wireless channel that transfers information by coupling through a varying magnetic field.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
         <IRI>#MagneticInductionCommunicationChannel</IRI>
         <Literal xml:lang="en">Magnetic induction communication channel</Literal>
@@ -3955,6 +4157,11 @@
         <AnnotationProperty abbreviatedIRI="skos:altLabel"/>
         <IRI>#MagneticInductionCommunicationChannel</IRI>
         <Literal xml:lang="en">MI channel</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#MagneticInductionCommunicationTechnology</IRI>
+        <Literal xml:lang="en">A wireless technology that uses at least one magnetic induction communication channel.</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
@@ -3967,6 +4174,11 @@
         <Literal xml:lang="en">MI communication</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#MannedVehicle</IRI>
+        <Literal xml:lang="en">A vehicle designed to operate with people on board.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
         <IRI>#MannedVehicle</IRI>
         <Literal xml:lang="en">Manned vehicle</Literal>
@@ -3977,14 +4189,29 @@
         <Literal xml:lang="en">Manual control mode</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#Modem</IRI>
+        <Literal xml:lang="en">A transceiver that modulates signals for transmission and demodulates received signals to recover information.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
         <IRI>#Modem</IRI>
         <Literal xml:lang="en">Communication modem</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#MotorizedVehicle</IRI>
+        <Literal xml:lang="en">A vehicle equipped with a motor for propulsion.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
         <IRI>#MotorizedVehicle</IRI>
         <Literal xml:lang="en">Motorized vehicle</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#MotorizedVessel</IRI>
+        <Literal xml:lang="en">A vessel equipped with a motor for propulsion.</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
@@ -4072,6 +4299,11 @@
         <Literal xml:lang="en">Node failure</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#OperatingDomain</IRI>
+        <Literal xml:lang="en">A category of environment in which a platform or vehicle operation can occur, such as the water surface, the seafloor, or the water column.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
         <IRI>#OperatingDomain</IRI>
         <Literal xml:lang="en">Operating domain</Literal>
@@ -4097,9 +4329,19 @@
         <Literal xml:lang="en">Operational state</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#OpticalCommunicationChannel</IRI>
+        <Literal xml:lang="en">A wireless channel that carries information using optical radiation.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
         <IRI>#OpticalCommunicationChannel</IRI>
         <Literal xml:lang="en">Optical communication channel</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#OpticalFiberCommunicationChannel</IRI>
+        <Literal xml:lang="en">A wired channel that guides optical signals through an optical fiber.</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
@@ -4107,9 +4349,19 @@
         <Literal xml:lang="en">Optical fiber communication channel</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#OpticalFiberMedium</IRI>
+        <Literal xml:lang="en">A cable medium that guides light through an optical fiber.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
         <IRI>#OpticalFiberMedium</IRI>
         <Literal xml:lang="en">Optical fiber communication medium</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#OpticalWirelessCommunicationTechnology</IRI>
+        <Literal xml:lang="en">A wireless technology that uses at least one optical communication channel.</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
@@ -4162,9 +4414,19 @@
         <Literal xml:lang="en">Physical termination</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#Platform</IRI>
+        <Literal xml:lang="en">A physical asset that can host equipment or support operations, such as a vehicle, buoy, or station.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
         <IRI>#Platform</IRI>
         <Literal xml:lang="en">Platform</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#PlatformCollection</IRI>
+        <Literal xml:lang="en">A grouping whose members are platforms, including collections organized as swarms.</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
@@ -4182,6 +4444,11 @@
         <Literal xml:lang="en">Power supply</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#ROTV</IRI>
+        <Literal xml:lang="en">A remotely operated unmanned underwater vehicle designed to be towed.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
         <IRI>#ROTV</IRI>
         <Literal xml:lang="en">Remotely operated towed vehicle</Literal>
@@ -4190,6 +4457,11 @@
         <AnnotationProperty abbreviatedIRI="skos:altLabel"/>
         <IRI>#ROTV</IRI>
         <Literal xml:lang="en">ROTV</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#ROV</IRI>
+        <Literal xml:lang="en">An unmanned robotic vehicle that operates underwater and supports remote control.</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
@@ -4202,6 +4474,11 @@
         <Literal xml:lang="en">ROV</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#ROV-AUV</IRI>
+        <Literal xml:lang="en">An unmanned underwater vehicle that supports both remote and autonomous control.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
         <IRI>#ROV-AUV</IRI>
         <Literal xml:lang="en">Remotely operated vehicle-autonomous underwater vehicle hybrid</Literal>
@@ -4212,6 +4489,11 @@
         <Literal xml:lang="en">ROV-AUV</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#RadioFrequencyCommunicationChannel</IRI>
+        <Literal xml:lang="en">An electromagnetic wireless channel that carries information at radio frequencies.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
         <IRI>#RadioFrequencyCommunicationChannel</IRI>
         <Literal xml:lang="en">Radio-frequency communication channel</Literal>
@@ -4220,6 +4502,11 @@
         <AnnotationProperty abbreviatedIRI="skos:altLabel"/>
         <IRI>#RadioFrequencyCommunicationChannel</IRI>
         <Literal xml:lang="en">RF channel</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#RadioFrequencyCommunicationTechnology</IRI>
+        <Literal xml:lang="en">A wireless technology that uses at least one radio-frequency communication channel.</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
@@ -4262,6 +4549,11 @@
         <Literal xml:lang="en">Reachable</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#Receiver</IRI>
+        <Literal xml:lang="en">A communication interface that receives signals from a communication link.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
         <IRI>#Receiver</IRI>
         <Literal xml:lang="en">Communication receiver</Literal>
@@ -4287,6 +4579,11 @@
         <Literal xml:lang="en">Relay</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#RemoteControlStation</IRI>
+        <Literal xml:lang="en">A control station from which a vehicle is operated at a distance.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
         <IRI>#RemoteControlStation</IRI>
         <Literal xml:lang="en">Remote control station</Literal>
@@ -4295,6 +4592,11 @@
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
         <IRI>#RemoteOperationMode</IRI>
         <Literal xml:lang="en">Remote operation mode</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#RemotelyOperatedVehicle</IRI>
+        <Literal xml:lang="en">A vehicle that supports remote operation, regardless of its operating domain or whether it carries people.</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
@@ -4322,9 +4624,19 @@
         <Literal xml:lang="en">Repeater</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#RobotVehicle</IRI>
+        <Literal xml:lang="en">A vehicle equipped with at least one robotic control system.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
         <IRI>#RobotVehicle</IRI>
         <Literal xml:lang="en">Robot vehicle</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#RoboticControlSystem</IRI>
+        <Literal xml:lang="en">A control system that implements robotic vehicle functions, such as navigation or actuation.</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
@@ -4362,6 +4674,11 @@
         <Literal xml:lang="en">Router</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#SalineWaterMedium</IRI>
+        <Literal xml:lang="en">A water medium with a substantial concentration of dissolved salts, including seawater.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
         <IRI>#SalineWaterMedium</IRI>
         <Literal xml:lang="en">Saline water communication medium</Literal>
@@ -4370,6 +4687,11 @@
         <AnnotationProperty abbreviatedIRI="skos:altLabel"/>
         <IRI>#SalineWaterMedium</IRI>
         <Literal xml:lang="en">Saltwater communication medium</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#SeabedNode</IRI>
+        <Literal xml:lang="en">A physical underwater station deployed on the seabed to host equipment or support local operations.</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
@@ -4382,9 +4704,19 @@
         <Literal xml:lang="en">Seafloor operating domain</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#SeafloorPlatform</IRI>
+        <Literal xml:lang="en">A physical platform that supports operation in both the seafloor and underwater domains.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
         <IRI>#SeafloorPlatform</IRI>
         <Literal xml:lang="en">Seafloor platform</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#SeawaterMedium</IRI>
+        <Literal xml:lang="en">A saline water medium consisting of water from a sea or ocean.</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
@@ -4422,6 +4754,11 @@
         <Literal xml:lang="en">Sensor</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#ShoreStation</IRI>
+        <Literal xml:lang="en">A land-based station on or near the shore that supports maritime or underwater operations.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
         <IRI>#ShoreStation</IRI>
         <Literal xml:lang="en">Shore station</Literal>
@@ -4447,6 +4784,11 @@
         <Literal xml:lang="en">Simulation run</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#SinkNode</IRI>
+        <Literal xml:lang="en">A network node that acts as a destination for data or observations.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
         <IRI>#SinkNode</IRI>
         <Literal xml:lang="en">Sink node</Literal>
@@ -4460,6 +4802,11 @@
         <AnnotationProperty abbreviatedIRI="skos:altLabel"/>
         <IRI>#SinkRole</IRI>
         <Literal xml:lang="en">Sink</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#SourceNode</IRI>
+        <Literal xml:lang="en">A network node that acts as a point of origin for data or observations.</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
@@ -4477,9 +4824,19 @@
         <Literal xml:lang="en">Source</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#Station</IRI>
+        <Literal xml:lang="en">A platform deployed at a location to host equipment or support operations.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
         <IRI>#Station</IRI>
         <Literal xml:lang="en">Station</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#SubmergedBuoy</IRI>
+        <Literal xml:lang="en">A buoy capable of operating below the water surface.</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
@@ -4492,6 +4849,11 @@
         <Literal xml:lang="en">Underwater Buoy</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#SurfaceBuoy</IRI>
+        <Literal xml:lang="en">A buoy capable of operating at the water surface.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
         <IRI>#SurfaceBuoy</IRI>
         <Literal xml:lang="en">Surface buoy</Literal>
@@ -4502,9 +4864,19 @@
         <Literal xml:lang="en">Water-surface operating domain</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#SurfaceGlider</IRI>
+        <Literal xml:lang="en">An autonomous unmanned surface vehicle that uses a gliding mode of locomotion.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
         <IRI>#SurfaceGlider</IRI>
         <Literal xml:lang="en">Surface glider</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#SurfaceVehicle</IRI>
+        <Literal xml:lang="en">A vehicle capable of operating at the water surface.</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
@@ -4522,9 +4894,19 @@
         <Literal xml:lang="en">Suspected compromise</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#Swarm</IRI>
+        <Literal xml:lang="en">A platform collection with at least two member platforms that form a coordinated group.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
         <IRI>#Swarm</IRI>
         <Literal xml:lang="en">Platform swarm</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#Transceiver</IRI>
+        <Literal xml:lang="en">A communication interface that can both receive and transmit signals.</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
@@ -4532,9 +4914,19 @@
         <Literal xml:lang="en">Communication transceiver</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#Transmitter</IRI>
+        <Literal xml:lang="en">A communication interface that sends signals over a communication link.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
         <IRI>#Transmitter</IRI>
         <Literal xml:lang="en">Communication transmitter</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#UAV</IRI>
+        <Literal xml:lang="en">An unmanned robotic vehicle capable of operating in the aerial domain.</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
@@ -4547,6 +4939,11 @@
         <Literal xml:lang="en">UAV</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#UAV-AUV</IRI>
+        <Literal xml:lang="en">An unmanned robotic vehicle capable of operating both in the air and autonomously underwater.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
         <IRI>#UAV-AUV</IRI>
         <Literal xml:lang="en">Unmanned aerial vehicle-autonomous underwater vehicle hybrid</Literal>
@@ -4555,6 +4952,11 @@
         <AnnotationProperty abbreviatedIRI="skos:altLabel"/>
         <IRI>#UAV-AUV</IRI>
         <Literal xml:lang="en">UAV-AUV</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#UBR</IRI>
+        <Literal xml:lang="en">An underwater bionic vehicle equipped with a robotic control system.</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
@@ -4567,6 +4969,11 @@
         <Literal xml:lang="en">UBR</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#UBV</IRI>
+        <Literal xml:lang="en">A bionic vehicle capable of operating in the underwater domain.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
         <IRI>#UBV</IRI>
         <Literal xml:lang="en">Underwater bionic vehicle</Literal>
@@ -4575,6 +4982,11 @@
         <AnnotationProperty abbreviatedIRI="skos:altLabel"/>
         <IRI>#UBV</IRI>
         <Literal xml:lang="en">UBV</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#USV</IRI>
+        <Literal xml:lang="en">An unmanned robotic vehicle capable of operating at the water surface.</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
@@ -4587,6 +4999,11 @@
         <Literal xml:lang="en">USV</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#UUV</IRI>
+        <Literal xml:lang="en">An unmanned robotic vehicle capable of operating in the underwater domain.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
         <IRI>#UUV</IRI>
         <Literal xml:lang="en">Unmanned underwater vehicle</Literal>
@@ -4595,6 +5012,11 @@
         <AnnotationProperty abbreviatedIRI="skos:altLabel"/>
         <IRI>#UUV</IRI>
         <Literal xml:lang="en">UUV</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#UUVS</IRI>
+        <Literal xml:lang="en">A swarm of at least two unmanned underwater vehicles in which every member is an unmanned underwater vehicle.</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
@@ -4607,9 +5029,19 @@
         <Literal xml:lang="en">UUVS</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#UnderwaterAcousticCommunicationChannel</IRI>
+        <Literal xml:lang="en">An underwater wireless channel that carries information as sound waves through water.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
         <IRI>#UnderwaterAcousticCommunicationChannel</IRI>
         <Literal xml:lang="en">Underwater acoustic communication channel</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#UnderwaterAcousticSensorNetwork</IRI>
+        <Literal xml:lang="en">An underwater wireless sensor network that uses at least one underwater wireless acoustic technology.</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
@@ -4620,6 +5052,11 @@
         <AnnotationProperty abbreviatedIRI="skos:altLabel"/>
         <IRI>#UnderwaterAcousticSensorNetwork</IRI>
         <Literal xml:lang="en">UASN</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#UnderwaterCommunicationChannel</IRI>
+        <Literal xml:lang="en">A communication channel that supports signal transmission in the underwater domain.</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
@@ -4647,14 +5084,29 @@
         <Literal xml:lang="en">Underwater communication system</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#UnderwaterCommunicationTechnology</IRI>
+        <Literal xml:lang="en">A communication technology that uses at least one channel that supports the underwater domain.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
         <IRI>#UnderwaterCommunicationTechnology</IRI>
         <Literal xml:lang="en">Underwater communication technology</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#UnderwaterCopperCableCommunicationChannel</IRI>
+        <Literal xml:lang="en">An underwater wired channel that carries electrical signals through a copper conductor.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
         <IRI>#UnderwaterCopperCableCommunicationChannel</IRI>
         <Literal xml:lang="en">Underwater copper cable communication channel</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#UnderwaterCopperCableCommunicationTechnology</IRI>
+        <Literal xml:lang="en">An underwater wired technology that uses at least one underwater copper cable communication channel.</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
@@ -4672,6 +5124,11 @@
         <Literal xml:lang="en">Underwater copper cable sensor network</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#UnderwaterDockingStation</IRI>
+        <Literal xml:lang="en">An underwater station that provides an interface for a vehicle to dock.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
         <IRI>#UnderwaterDockingStation</IRI>
         <Literal xml:lang="en">Underwater docking station</Literal>
@@ -4680,6 +5137,11 @@
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
         <IRI>#UnderwaterDomain</IRI>
         <Literal xml:lang="en">Underwater operating domain</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#UnderwaterFiberOpticCommunicationTechnology</IRI>
+        <Literal xml:lang="en">An underwater wired technology that uses at least one underwater optical fiber communication channel.</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
@@ -4697,14 +5159,29 @@
         <Literal xml:lang="en">Underwater fiber optic sensor network</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#UnderwaterGlider</IRI>
+        <Literal xml:lang="en">An autonomous underwater vehicle that uses a gliding mode of locomotion.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
         <IRI>#UnderwaterGlider</IRI>
         <Literal xml:lang="en">Underwater glider</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#UnderwaterInfraredCommunicationChannel</IRI>
+        <Literal xml:lang="en">An underwater optical wireless channel that carries information using infrared radiation.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
         <IRI>#UnderwaterInfraredCommunicationChannel</IRI>
         <Literal xml:lang="en">Underwater infrared communication channel</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#UnderwaterInfraredCommunicationTechnology</IRI>
+        <Literal xml:lang="en">An underwater wireless technology that uses at least one underwater infrared communication channel.</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
@@ -4717,14 +5194,29 @@
         <Literal xml:lang="en">Underwater IR communication</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#UnderwaterInfraredSensorNetwork</IRI>
+        <Literal xml:lang="en">An underwater optical wireless sensor network that uses at least one underwater infrared technology.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
         <IRI>#UnderwaterInfraredSensorNetwork</IRI>
         <Literal xml:lang="en">Underwater infrared sensor network</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#UnderwaterMagneticInductionCommunicationChannel</IRI>
+        <Literal xml:lang="en">An underwater wireless channel that transfers information through magnetic induction.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
         <IRI>#UnderwaterMagneticInductionCommunicationChannel</IRI>
         <Literal xml:lang="en">Underwater magnetic induction communication channel</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#UnderwaterMagneticInductionCommunicationTechnology</IRI>
+        <Literal xml:lang="en">An underwater wireless technology that uses at least one underwater magnetic induction communication channel.</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
@@ -4737,9 +5229,19 @@
         <Literal xml:lang="en">Underwater MI communication</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#UnderwaterMagneticInductionSensorNetwork</IRI>
+        <Literal xml:lang="en">An underwater wireless sensor network that uses at least one underwater magnetic induction technology.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
         <IRI>#UnderwaterMagneticInductionSensorNetwork</IRI>
         <Literal xml:lang="en">Underwater magnetic induction sensor network</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#UnderwaterOpticalCommunicationChannel</IRI>
+        <Literal xml:lang="en">An underwater wireless channel that carries information using optical radiation through water.</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
@@ -4747,9 +5249,19 @@
         <Literal xml:lang="en">Underwater optical communication channel</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#UnderwaterOpticalFiberCommunicationChannel</IRI>
+        <Literal xml:lang="en">An underwater wired channel that carries optical signals guided through an optical fiber.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
         <IRI>#UnderwaterOpticalFiberCommunicationChannel</IRI>
         <Literal xml:lang="en">Underwater optical fiber communication channel</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#UnderwaterOpticalWirelessSensorNetwork</IRI>
+        <Literal xml:lang="en">An underwater wireless sensor network that uses at least one underwater wireless optical technology.</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
@@ -4762,9 +5274,19 @@
         <Literal xml:lang="en">UOWSN</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#UnderwaterRadioFrequencyCommunicationChannel</IRI>
+        <Literal xml:lang="en">An underwater wireless channel that carries information at radio frequencies.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
         <IRI>#UnderwaterRadioFrequencyCommunicationChannel</IRI>
         <Literal xml:lang="en">Underwater radio-frequency communication channel</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#UnderwaterRadioFrequencyCommunicationTechnology</IRI>
+        <Literal xml:lang="en">An underwater wireless technology that uses at least one underwater radio-frequency communication channel.</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
@@ -4777,9 +5299,19 @@
         <Literal xml:lang="en">Underwater RF communication</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#UnderwaterRadioFrequencySensorNetwork</IRI>
+        <Literal xml:lang="en">An underwater wireless sensor network that uses at least one underwater radio-frequency technology.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
         <IRI>#UnderwaterRadioFrequencySensorNetwork</IRI>
         <Literal xml:lang="en">Underwater radio-frequency sensor network</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#UnderwaterSpaceStation</IRI>
+        <Literal xml:lang="en">A submerged station that provides a working or living environment for extended underwater activities.</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
@@ -4787,9 +5319,19 @@
         <Literal xml:lang="en">Underwater space station</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#UnderwaterStation</IRI>
+        <Literal xml:lang="en">A station capable of operating in the underwater domain.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
         <IRI>#UnderwaterStation</IRI>
         <Literal xml:lang="en">Underwater station</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#UnderwaterVehicle</IRI>
+        <Literal xml:lang="en">A vehicle capable of operating in the underwater domain.</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
@@ -4797,9 +5339,19 @@
         <Literal xml:lang="en">Underwater vehicle</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#UnderwaterVisibleLightCommunicationChannel</IRI>
+        <Literal xml:lang="en">An underwater optical wireless channel that carries information using visible light.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
         <IRI>#UnderwaterVisibleLightCommunicationChannel</IRI>
         <Literal xml:lang="en">Underwater visible light communication channel</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#UnderwaterVisibleLightCommunicationTechnology</IRI>
+        <Literal xml:lang="en">An underwater optical wireless technology that uses at least one underwater visible light communication channel.</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
@@ -4812,14 +5364,29 @@
         <Literal xml:lang="en">Underwater VLC</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#UnderwaterVisibleLightSensorNetwork</IRI>
+        <Literal xml:lang="en">An underwater optical wireless sensor network that uses at least one underwater visible light technology.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
         <IRI>#UnderwaterVisibleLightSensorNetwork</IRI>
         <Literal xml:lang="en">Underwater visible light sensor network</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#UnderwaterWiredCommunicationChannel</IRI>
+        <Literal xml:lang="en">An underwater channel that carries signals along a physical cable.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
         <IRI>#UnderwaterWiredCommunicationChannel</IRI>
         <Literal xml:lang="en">Underwater wired communication channel</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#UnderwaterWiredCommunicationTechnology</IRI>
+        <Literal xml:lang="en">A wired technology that also uses a communication channel supporting the underwater domain.</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
@@ -4835,6 +5402,11 @@
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
         <IRI>#UnderwaterWiredSensorNetwork</IRI>
         <Literal xml:lang="en">Underwater wired sensor network</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#UnderwaterWirelessAcousticCommunicationSystem</IRI>
+        <Literal xml:lang="en">A communication system with at least one interface that supports an underwater wireless acoustic technology.</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
@@ -4867,9 +5439,19 @@
         <Literal xml:lang="en">UWACs</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#UnderwaterWirelessCommunicationChannel</IRI>
+        <Literal xml:lang="en">An underwater wireless channel in which signals propagate through water.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
         <IRI>#UnderwaterWirelessCommunicationChannel</IRI>
         <Literal xml:lang="en">Underwater wireless communication channel</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#UnderwaterWirelessCommunicationTechnology</IRI>
+        <Literal xml:lang="en">A wireless technology that also uses a communication channel supporting the underwater domain.</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
@@ -4880,6 +5462,11 @@
         <AnnotationProperty abbreviatedIRI="skos:altLabel"/>
         <IRI>#UnderwaterWirelessCommunicationTechnology</IRI>
         <Literal xml:lang="en">UWC</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#UnderwaterWirelessOpticalCommunicationSystem</IRI>
+        <Literal xml:lang="en">A communication system with at least one interface that supports an underwater wireless optical technology.</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
@@ -4967,14 +5554,29 @@
         <Literal xml:lang="en">Unknown security state</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#UnmannedVehicle</IRI>
+        <Literal xml:lang="en">A vehicle designed to operate without people on board.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
         <IRI>#UnmannedVehicle</IRI>
         <Literal xml:lang="en">Unmanned vehicle</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#UnmotorizedVehicle</IRI>
+        <Literal xml:lang="en">A vehicle whose propulsion does not rely on an onboard motor.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
         <IRI>#UnmotorizedVehicle</IRI>
         <Literal xml:lang="en">Unmotorized vehicle</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#UnmotorizedVessel</IRI>
+        <Literal xml:lang="en">A vessel whose propulsion does not rely on an onboard motor.</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
@@ -5002,9 +5604,19 @@
         <Literal xml:lang="en">Unusual behavior</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#Vehicle</IRI>
+        <Literal xml:lang="en">A mobile platform designed to travel through one or more operating domains.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
         <IRI>#Vehicle</IRI>
         <Literal xml:lang="en">Vehicle</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#VehicleOperation</IRI>
+        <Literal xml:lang="en">An instance of a vehicle carrying out an activity, which can record the control mode and operating domain used.</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
@@ -5012,9 +5624,19 @@
         <Literal xml:lang="en">Vehicle operation</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#Vessel</IRI>
+        <Literal xml:lang="en">A vehicle designed to navigate in or on water.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
         <IRI>#Vessel</IRI>
         <Literal xml:lang="en">Vessel</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#VisibleLightCommunicationChannel</IRI>
+        <Literal xml:lang="en">An optical wireless channel that carries information using visible light.</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
@@ -5027,6 +5649,11 @@
         <Literal xml:lang="en">VLC channel</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#VisibleLightCommunicationTechnology</IRI>
+        <Literal xml:lang="en">An optical wireless technology that uses at least one visible light communication channel.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
         <IRI>#VisibleLightCommunicationTechnology</IRI>
         <Literal xml:lang="en">Visible light communication technology</Literal>
@@ -5037,14 +5664,29 @@
         <Literal xml:lang="en">VLC</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#WaterMedium</IRI>
+        <Literal xml:lang="en">A communication medium consisting of water, such as freshwater, brackish water, or seawater.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
         <IRI>#WaterMedium</IRI>
         <Literal xml:lang="en">Water communication medium</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#WiredCommunicationChannel</IRI>
+        <Literal xml:lang="en">A channel that guides signals along a physical connection such as a conductor or optical fiber.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
         <IRI>#WiredCommunicationChannel</IRI>
         <Literal xml:lang="en">Wired communication channel</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#WiredCommunicationTechnology</IRI>
+        <Literal xml:lang="en">A communication technology that uses at least one wired communication channel.</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
@@ -5062,9 +5704,19 @@
         <Literal xml:lang="en">Wired sensor network</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#WirelessCommunicationChannel</IRI>
+        <Literal xml:lang="en">A channel that carries signals through the surrounding medium without a cable connecting the endpoints.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
         <IRI>#WirelessCommunicationChannel</IRI>
         <Literal xml:lang="en">Wireless communication channel</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#WirelessCommunicationTechnology</IRI>
+        <Literal xml:lang="en">A communication technology that uses at least one wireless communication channel.</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
@@ -5665,6 +6317,16 @@
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
         <IRI>#performsOperation</IRI>
         <Literal xml:lang="en">performs operation</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#reachabilityForEvent</IRI>
+        <Literal xml:lang="en">Identifies the simulated event after which a reachability assessment was made.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#reachabilityForEvent</IRI>
+        <Literal xml:lang="en">reachability assessment for event</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
